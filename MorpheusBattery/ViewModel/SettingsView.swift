@@ -54,6 +54,7 @@ struct GeneralView: View {
     @AppStorage("showDebug") var showDebug: Bool = false
     @State private var debugCount: Int = 0
     @State private var cltInstalled: Bool = false
+    @State private var appLanguage: String = AppLanguage.current
     
     var body: some View {
         SForm {
@@ -90,6 +91,19 @@ struct GeneralView: View {
                     if newValue == "dock" || newValue == "both" {
                         _ = createAlert(title: "MorpheusBattery Tips".local, message: "Displaying MorpheusBattery on the Dock will consume more power, it is better to use Menu Bar mode or Widgets.".local, button1: "OK").runModal()
                     }
+                }
+            }
+            SGroupBox(label: "Language") {
+                SPicker("App Language", selection: $appLanguage, tips: "MorpheusBattery switches the language after a relaunch. Widgets always follow the macOS language.") {
+                    Text("System Default").tag(AppLanguage.system)
+                    // Sprachnamen stehen immer in der eigenen Sprache
+                    ForEach(AppLanguage.languages, id: \.code) { language in
+                        Text(verbatim: language.name).tag(language.code)
+                    }
+                }.onChange(of: appLanguage) { newValue in
+                    AppLanguage.set(newValue)
+                    let alert = createAlert(level: .informational, title: "Relaunch Required", message: "Relaunch MorpheusBattery to apply this change", button1: "Relaunch Now", button2: "Later")
+                    if alert.runModal() == .alertFirstButtonReturn { AppLanguage.relaunch() }
                 }
             }
             SGroupBox {
@@ -571,5 +585,43 @@ struct DebugView: View {
             })
             .padding(.top, -6)
         }
+    }
+}
+
+/// Sprache der App, unabhängig von der Sprache von macOS
+enum AppLanguage {
+    static let system = "system"
+    static let languages: [(code: String, name: String)] = [
+        ("de", "Deutsch"),
+        ("en", "English"),
+        ("zh-Hans", "简体中文"),
+        ("zh-Hant", "繁體中文"),
+    ]
+
+    /// Gewählte Sprache oder `system`, wenn die App der Sprache von macOS folgt
+    static var current: String {
+        // Nur die Einstellung der App selbst zählt, nicht die globale von macOS
+        guard let domain = Bundle.main.bundleIdentifier,
+              let own = UserDefaults.standard.persistentDomain(forName: domain)?["AppleLanguages"] as? [String],
+              let first = own.first, languages.contains(where: { $0.code == first }) else { return system }
+        return first
+    }
+
+    static func set(_ code: String) {
+        if code == system {
+            ud.removeObject(forKey: "AppleLanguages")
+        } else {
+            ud.set([code], forKey: "AppleLanguages")
+        }
+        ud.synchronize()
+    }
+
+    static func relaunch() {
+        let path = Bundle.main.bundlePath
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", path]
+        try? task.run()
+        NSApp.terminate(nil)
     }
 }

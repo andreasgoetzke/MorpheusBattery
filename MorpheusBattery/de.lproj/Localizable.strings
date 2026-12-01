@@ -178,3 +178,8 @@
 "Transfer to..." = "Übertragen an…";
 "Unpin This Device" = "Nicht mehr in der Menüleiste anzeigen";
 "Open" = "Öffnen";
+"Language" = "Sprache";
+"App Language" = "Sprache der App";
+"MorpheusBattery switches the language after a relaunch. Widgets always follow the macOS language." = "MorpheusBattery wechselt die Sprache nach einem Neustart. Widgets folgen immer der Sprache von macOS.";
+"Relaunch Now" = "Jetzt neu starten";
+"Later" = "Später";

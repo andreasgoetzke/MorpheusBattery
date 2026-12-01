@@ -157,3 +157,8 @@
 "After installation, you can run \"morpheusbattery\" in your terminal to list all devices." = "安装此工具后, 在命令行中执行\"morpheusbattery\"即可列出所有设备.";
 "Discover Logitech devices" = "扫描罗技设备";
 "Get the battery usage of Logitech keyboards and mice, e.g. MX Keys S or MX Master 4, connected via Logi Bolt receiver, Unifying receiver or Bluetooth." = "获取通过 Logi Bolt 接收器、Unifying 接收器或蓝牙连接的罗技键盘和鼠标 (例如 MX Keys S 或 MX Master 4) 的电量信息.";
+"Language" = "语言";
+"App Language" = "程序语言";
+"MorpheusBattery switches the language after a relaunch. Widgets always follow the macOS language." = "MorpheusBattery 将在重启后切换语言. 小组件始终跟随 macOS 的语言.";
+"Relaunch Now" = "立即重启";
+"Later" = "稍后";
