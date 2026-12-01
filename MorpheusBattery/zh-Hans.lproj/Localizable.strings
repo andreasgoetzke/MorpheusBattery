@@ -205,7 +205,7 @@
 "iPhone, iPad, Watch, AirPods and more" = "iPhone、iPad、手表、AirPods 等";
 "Logitech too" = "也支持罗技";
 "MX keyboards and mice via receiver" = "通过接收器连接的 MX 键盘和鼠标";
-"Alerts in time" = "及时提醒";
+"Battery alerts" = "电量提醒";
 "Before a battery runs empty" = "在电池耗尽之前";
 "1 device found" = "发现 1 台设备";
 "%lld devices found" = "发现 %lld 台设备";
