@@ -154,6 +154,6 @@
 "Command Line Tool" = "命令列工具";
 "Uninstall" = "解除安裝";
 "Install" = "安裝";
-"After installation, you can run \"airbattery\" in yor terminal to list all devices." = "安裝此工具後, 在命令列中執行\"airbattery\"即可列出所有裝置.";
+"After installation, you can run \"morpheusbattery\" in your terminal to list all devices." = "安裝此工具後, 在命令列中執行\"morpheusbattery\"即可列出所有裝置.";
 "Discover Logitech devices" = "掃描羅技裝置";
 "Get the battery usage of Logitech keyboards and mice, e.g. MX Keys S or MX Master 4, connected via Logi Bolt receiver, Unifying receiver or Bluetooth." = "取得透過 Logi Bolt 接收器、Unifying 接收器或藍芽連接的羅技鍵盤和滑鼠 (例如 MX Keys S 或 MX Master 4) 的電量資訊.";

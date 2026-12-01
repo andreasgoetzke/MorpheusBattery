@@ -9,7 +9,7 @@
 			<string>de.morpheusbattery.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>airbattery</string>
+				<string>morpheusbattery</string>
 			</array>
 		</dict>
 	</array>

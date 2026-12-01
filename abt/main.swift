@@ -42,8 +42,8 @@ struct item: Codable, Equatable {
 }
 
 
-struct airbattery: ParsableCommand {
-    static var configuration = CommandConfiguration(version: "0.1.0")
+struct MorpheusBatteryCommand: ParsableCommand {
+    static var configuration = CommandConfiguration(commandName: "morpheusbattery", version: "0.1.0")
     
     @Flag(name: .shortAndLong, help: "Including Nearcast devices")
     var nearcast: Bool = false
@@ -63,7 +63,7 @@ struct airbattery: ParsableCommand {
     }
 
     mutating func run() throws {
-        if let url = URL(string: "airbattery://writedata") {
+        if let url = URL(string: "morpheusbattery://writedata") {
             let config = NSWorkspace.OpenConfiguration()
             config.activates = false
             NSWorkspace.shared.open(url, configuration: config)
@@ -123,4 +123,4 @@ struct airbattery: ParsableCommand {
     }
 }
 
-airbattery.main()
+MorpheusBatteryCommand.main()

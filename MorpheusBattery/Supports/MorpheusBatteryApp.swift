@@ -17,7 +17,7 @@ let ud = UserDefaults.standard
 var updaterController: SPUStandardUpdaterController!
 var statusBarItem: NSStatusItem!
 var pinnedItems = [NSStatusItem]()
-var netcastService: MultipeerService = MultipeerService(serviceType: "airbattery-nc")
+var netcastService: MultipeerService = MultipeerService(serviceType: "morpheusbat-nc")
 let ncFolder = fd.urls(for: .libraryDirectory, in: .userDomainMask).first!.appendingPathComponent("Containers/\(MorpheusBatteryModel.key)/Data/Documents/NearcastData")
 let systemUUID = getMacDeviceUUID()
 var dockWindow = AutoHideWindow()
@@ -405,7 +405,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     @objc func handleURLEvent(_ event: NSAppleEventDescriptor, replyEvent: NSAppleEventDescriptor) {
         if let urlString = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue,
            let url = URL(string: urlString) {
-            if url.scheme == "airbattery"{
+            if url.scheme == "morpheusbattery"{
                 switch url.host {
                 case "writedata" :
                     print("Writing data to disk...")

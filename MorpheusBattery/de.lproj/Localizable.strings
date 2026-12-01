@@ -151,7 +151,7 @@
 "Command Line Tool" = "Befehlszeilenwerkzeug";
 "Uninstall" = "Entfernen";
 "Install" = "Installieren";
-"After installation, you can run \"airbattery\" in yor terminal to list all devices." = "Danach zeigt der Befehl „airbattery“ im Terminal alle Geräte an.";
+"After installation, you can run \"morpheusbattery\" in your terminal to list all devices." = "Danach zeigt der Befehl „morpheusbattery“ im Terminal alle Geräte an.";
 "Discover Logitech devices" = "Logitech-Geräte suchen";
 "Get the battery usage of Logitech keyboards and mice, e.g. MX Keys S or MX Master 4, connected via Logi Bolt receiver, Unifying receiver or Bluetooth." = "Liest den Akkustand von Logitech-Tastaturen und -Mäusen wie MX Keys S oder MX Master 4, die über einen Logi-Bolt- oder Unifying-Empfänger oder per Bluetooth verbunden sind.";
 
