@@ -143,10 +143,9 @@ struct mainBatteryView: View {
                     }.compositingGroup()
                 }
             } else {
-                Image("bolt.square.fill")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 16, height: 16)
+                Image(systemName: "minus.plus.batteryblock")
+                    .font(.system(size: 14, weight: .regular))
+                    .accessibilityLabel("MorpheusBattery")
             }
         }
         .onReceive(dockTimer) { t in refeshPinnedBar() }

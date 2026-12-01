@@ -20,8 +20,8 @@ var pinnedItems = [NSStatusItem]()
 var netcastService: MultipeerService = MultipeerService(serviceType: "morpheusbat-nc")
 let ncFolder = fd.urls(for: .libraryDirectory, in: .userDomainMask).first!.appendingPathComponent("Containers/\(MorpheusBatteryModel.key)/Data/Documents/NearcastData")
 let systemUUID = getMacDeviceUUID()
-var dockWindow = AutoHideWindow()
-var menuPopover = NSPopover()
+let deviceMenu = DeviceMenuController()
+let dockMenu = DeviceMenuController(forDock: true)
 let bleBattery = BLEBattery()
 let btdBattery = BTDBattery()
 var updateDelay = 1
@@ -41,21 +41,6 @@ struct MorpheusBatteryApp: App {
     var body: some Scene {
         Settings {
             SettingsView()
-                .background(
-                    WindowAccessor(
-                        onWindowOpen: { w in
-                            if let w = w {
-                                //w.level = .floating
-                                w.titlebarSeparatorStyle = .none
-                                guard let nsSplitView = findNSSplitVIew(view: w.contentView),
-                                      let controller = nsSplitView.delegate as? NSSplitViewController else { return }
-                                controller.splitViewItems.first?.canCollapse = false
-                                controller.splitViewItems.first?.minimumThickness = 175
-                                controller.splitViewItems.first?.maximumThickness = 175
-                                w.orderFront(nil)
-                            }
-                        })
-                )
         }
     }
 }
@@ -84,7 +69,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     @AppStorage("fullyLevel") var fullyLevel = 100
     
     //var statusMenu: NSMenu = NSMenu()
-    var menu: NSMenu = NSMenu()
     var startTime = Date()
     let nc = NSWorkspace.shared.notificationCenter
     
@@ -98,76 +82,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     }
     
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        // 用户点击 Dock 图标时会调用这个方法
-        if showOn == "sbar" || showOn == "none" {
-            openSettingPanel()
-            return false
-        }
-        if dockWindow.isVisible {
-            dockWindow.orderOut(nil)
-        } else {
-            var allDevices = MorpheusBatteryModel.getAll()
-            let ibStatus = InternalBattery.status
-            if ibStatus.hasBattery { allDevices.insert(ib2ab(ibStatus), at: 0) }
-            let contentViewSwiftUI = popover(fromDock: true, allDevice: allDevices)
-            let contentView = NSHostingView(rootView: contentViewSwiftUI)
-            let hiddenRow = MorpheusBatteryModel.getBlackList().count > 0 ? 1 : 0
-            let allNearcast = getFiles(withExtension: "json", in: ncFolder)
-            var ncCount = 0
-            var ncDeviceCount = 0
-            for jsonUrl in allNearcast {
-                let count = MorpheusBatteryModel.ncGetAll(url: jsonUrl).count
-                if count != 0 {
-                    ncCount += 7
-                    ncDeviceCount += count
-                }
-            }
-            let menuHeight = CGFloat((max(max(allDevices.count,1)+ncDeviceCount,1)+hiddenRow)*37+30+ncCount)
-            let mouse = NSEvent.mouseLocation
-            var menuX = mouse.x
-            var menuY = mouse.y
-            if let screen = NSScreen.screens.first(where: { NSMouseInRect(mouse, $0.frame, false) }) {
-                let visibleFrame = screen.visibleFrame
-                var dockOrientation = "bottom"
-                if let defaults = UserDefaults(suiteName: "com.apple.dock"), let orientation = defaults.string(forKey: "orientation") { dockOrientation = orientation }
-                switch dockOrientation {
-                case "bottom":
-                    // Dock 位于屏幕底部
-                    //menuX = menuX + 186 > visibleFrame.maxX ? visibleFrame.maxX - 362 : menuX - 176
-                    if menuX + 186 > visibleFrame.maxX {
-                        menuX = visibleFrame.maxX - 362
-                    } else if menuX - 166 < visibleFrame.minX {
-                        menuX = visibleFrame.minX + 10
-                    } else {
-                        menuX = menuX - 176
-                    }
-                    menuY = max(menuY, visibleFrame.origin.y) + 20
-                case "right":
-                    // Dock 位于屏幕右侧
-                    menuX = menuX + 352 > visibleFrame.maxX ? visibleFrame.maxX - 372 : menuX + 10
-                    menuY = max(menuY - menuHeight/2, visibleFrame.origin.y)
-                case "left":
-                    // Dock 位于屏幕左侧
-                    menuX = menuX + 352 > visibleFrame.maxX ? visibleFrame.maxX - 372 : menuX
-                    menuX = menuX < visibleFrame.origin.x ? visibleFrame.origin.x + 20 : menuX + 10
-                    menuY = max(menuY - menuHeight/2, visibleFrame.origin.y)
-                default:
-                    print("⚠️ Failed to get Dock orientation!")
-                }
-            }
-            contentView.frame = NSRect(x: menuX, y: menuY, width: 352, height: menuHeight)
-            dockWindow = AutoHideWindow(contentRect: contentView.frame, styleMask: [.fullSizeContentView], backing: .buffered, defer: false)
-            dockWindow.title = "MorpheusBattery Dock Window"
-            dockWindow.level = .popUpMenu
-            dockWindow.contentView = contentView
-            dockWindow.isOpaque = false
-            dockWindow.backgroundColor = NSColor.clear
-            dockWindow.contentView?.wantsLayer = true
-            dockWindow.contentView?.layer?.cornerRadius = 7
-            dockWindow.contentView?.layer?.masksToBounds = true
-            dockWindow.makeKeyAndOrderFront(nil)
-        }
-        return true
+        // Klick aufs Dock-Symbol öffnet das Fenster „Geräte“
+        DevicesWindowController.shared.show()
+        return false
     }
     
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -198,8 +115,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         
         if showOn == "dock" || showOn == "both" { NSApp.setActivationPolicy(.regular) }
         isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds, .withTimeZone]
-        menu.addItem(withTitle:"Settings...".local, action: #selector(openSetting), keyEquivalent: "")
-        menu.addItem(withTitle:"About MorpheusBattery".local, action: #selector(openAbout), keyEquivalent: "")
         
         //处理旧版偏好设置
         if let alertList = (ud.object(forKey: "alertList") ?? []) as? [String] {
@@ -266,8 +181,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             button.image = NSImage()
             button.addSubview(iconView)
             button.frame = iconView.frame
-            button.action = #selector(togglePopover(_ :))
+            button.setAccessibilityLabel("MorpheusBattery")
         }
+        statusBarItem.menu = deviceMenu.menu
         statusBarItem.isVisible = !(showOn == "dock" || showOn == "none")
         NSApp.dockTile.contentView = NSHostingView(rootView: MultiBatteryView())
         NSApp.dockTile.display()
@@ -282,22 +198,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         let opts: ProcessInfo.ActivityOptions = [.automaticTerminationDisabled, .suddenTerminationDisabled]
         keepAliveActivity = ProcessInfo.processInfo.beginActivity(options: opts, reason: "MorpheusBattery menu bar monitoring")
 
-        if showOn == "dock" || showOn == "both" {
-            let tipID = "ab.docktile-power.note"
-            let never = ud.object(forKey: "neverRemindMe") as! [String]
-            if !never.contains(tipID) {
-                let alert = createAlert(title: "MorpheusBattery Tips".local, message: "Displaying MorpheusBattery on the Dock will consume more power, it is better to use Menu Bar mode or Widgets.".local, button1: "Don't remind me again", button2: "OK")
-                if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
-            }
-        }
-        
         if readBTHID {
-            let tipID = "ab.third-party-device.note"
-            let never = ud.object(forKey: "neverRemindMe") as! [String]
-            if !never.contains(tipID) {
-                let alert = createAlert(title: "MorpheusBattery Tips".local, message: "If some of your devices shows battery level in the Bluetooth menu, but MorpheusBattery doesn't find it. Try disconnecting and reconnecting it, and wait a few minutes.".local, button1: "Don't remind me again", button2: "OK")
-                if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
-            }
             // Bootstrap Enhanced HID scan incrementally with a short initial window
             DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
                 LogReader.shared.run(.bootstrap)
@@ -360,48 +261,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
     }
     
-    /*func menuWillOpen(_ menu: NSMenu) {
-        dockWindow.orderOut(nil)
-        var allDevices = MorpheusBatteryModel.getAll()
-        let ibStatus = InternalBattery.status
-        if ibStatus.hasBattery { allDevices.insert(ib2ab(ibStatus), at: 0) }
-        let contentViewSwiftUI = popover(fromDock: false, allDevice: allDevices)
-        let contentView = NSHostingView(rootView: contentViewSwiftUI)
-        let hiddenRow = MorpheusBatteryModel.getBlackList().count > 0 ? 1 : 0
-        let allNearcast = getFiles(withExtension: "json", in: ncFolder)
-        var ncCount = 0
-        var ncDeviceCount = 0
-        for jsonUrl in allNearcast {
-            let count = MorpheusBatteryModel.ncGetAll(url: jsonUrl).count
-            if count != 0 {
-                ncCount += 7
-                ncDeviceCount += count
-            }
-        }
-        contentView.frame = NSRect(x: 0, y: 0, width: 352, height: (max(max(allDevices.count,1)+ncDeviceCount,1)+hiddenRow)*37+20+ncCount)
-        let menuItem = NSMenuItem()
-        menuItem.view = contentView
-        statusMenu.removeAllItems()
-        statusMenu.addItem(menuItem)
-    }*/
-    
-    @objc func togglePopover(_ sender: Any?) {
-        if let button = statusBarItem.button, !menuPopover.isShown {
-            var allDevices = MorpheusBatteryModel.getAll()
-            let ibStatus = InternalBattery.status
-            if ibStatus.hasBattery { allDevices.insert(ib2ab(ibStatus), at: 0) }
-            let contentView = NSHostingController(rootView: popover(fromDock: false, allDevice: allDevices))
-            menuPopover.setValue(true, forKeyPath: "shouldHideAnchor")
-            menuPopover.contentViewController = contentView
-            menuPopover.behavior = .transient
-            var bound = button.bounds
-            if getMenuBarHeight() == 24.0 { bound.origin.y -= 6 }
-            menuPopover.show(relativeTo: bound, of: button, preferredEdge: .minY)
-            //menuPopover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
-            menuPopover.contentViewController?.view.window?.makeKeyAndOrderFront(nil)
-        }
-    }
-    
     @objc func handleURLEvent(_ event: NSAppleEventDescriptor, replyEvent: NSAppleEventDescriptor) {
         if let urlString = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue,
            let url = URL(string: urlString) {
@@ -429,25 +288,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     }
     
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
-        dockWindow.orderOut(nil)
-        return menu
+        dockMenu.rebuild()
+        return dockMenu.menu
     }
 }
 
 class NNSWindow: NSWindow {
     override var canBecomeKey: Bool {
         return true
-    }
-}
-
-class AutoHideWindow: NSWindow {
-    override var canBecomeKey: Bool {
-        return true
-    }
-    
-    override func resignKey() {
-        super.resignKey()
-        self.orderOut(nil)
     }
 }
 

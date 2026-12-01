@@ -351,15 +351,11 @@ func getPowerState() -> iBattery {
 }
 
 func getPowerColor(_ device: Device) -> String {
+    // Wie bei macOS: gelb im Stromsparmodus, rot ab 20 % abwärts
     if device.lowPower { return "my_yellow" }
-    
-    var colorName = "my_green"
-    if device.batteryLevel <= 10 {
-        colorName = "my_red"
-    } else if device.batteryLevel <= 20 {
-        colorName = "my_yellow"
-    }
-    return colorName
+    let charging = device.isCharging != 0 && device.isCharging != 5
+    if device.batteryLevel <= 20 && !charging { return "my_red" }
+    return "my_green"
 }
 
 func getDarkMode() -> Bool {

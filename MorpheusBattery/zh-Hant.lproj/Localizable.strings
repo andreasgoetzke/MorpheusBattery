@@ -46,7 +46,7 @@
 "Displays the battery usage of a specific device" = "顯示某臺特定裝置的電量資訊";
 "Batteries" = "電量資訊";
 "Launch at Login" = "登入時啟動";
-"General" = "一般設定";
+"General" = "一般";
 "Blocklist" = "遮蔽裝置";
 "MorpheusBattery Settings" = "MorpheusBattery 設定";
 "Hidden Device:" = "已隱藏的裝置:";
@@ -162,3 +162,37 @@
 "MorpheusBattery switches the language after a relaunch. Widgets always follow the macOS language." = "MorpheusBattery 將在重新啟動後切換語言. 小工具始終跟隨 macOS 的語言.";
 "Relaunch Now" = "立即重新啟動";
 "Later" = "稍後";
+
+/* Überarbeitete Oberfläche */
+"Devices" = "裝置";
+"Display" = "外觀";
+"Widgets" = "小工具";
+"Other Macs" = "其他 Mac";
+"Installed" = "已安裝";
+"Not Installed" = "未安裝";
+"Your iPhone and iPad must trust this Mac." = "iPhone 和 iPad 需要信任這台 Mac.";
+"Only iPhone and iPad with cellular." = "僅限 iPhone 和行動網路版 iPad.";
+"Mouse, keyboard, headphones and more." = "滑鼠、鍵盤、耳機等.";
+"Updates when a device connects or the Mac wakes up." = "在裝置連接或 Mac 喚醒時更新.";
+"Via Logi Bolt or Unifying receiver and Bluetooth." = "透過 Logi Bolt 或 Unifying 接收器以及藍芽.";
+"Beta. Also finds devices that aren't yours. Hide them below." = "測試版. 也會發現不屬於您的裝置, 可在下方封鎖.";
+"Beta. May drain your iPad's battery faster." = "測試版. 可能會加速 iPad 電池耗盡.";
+"%lld min" = "%lld 分鐘";
+"Updating" = "更新";
+"No hidden devices" = "沒有隱藏的裝置";
+"Show" = "顯示";
+"Hidden Devices" = "已隱藏的裝置";
+"Devices you hide in the menu appear here." = "在選單中隱藏的裝置會顯示在這裡.";
+"These settings apply to Macs with a built-in battery." = "這些設定僅適用於內建電池的 Mac.";
+"Copied" = "已拷貝";
+"Level" = "電量";
+"Device Name" = "裝置名稱";
+"Device Type" = "裝置類型";
+"This Mac" = "這台 Mac";
+"Accessories" = "配件";
+"iPhone, iPad and Watch" = "iPhone、iPad 和手錶";
+"Updated %lld min ago" = "%lld 分鐘前更新";
+"%@, %lld percent" = "%@, 百分之 %lld";
+"charging" = "正在充電";
+"Battery Alert…" = "電量提醒…";
+"Debug" = "除錯";

@@ -149,6 +149,7 @@ struct doubleRowBatteryWidgetEntryView: View {
                                                 .trim(from: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.001)), to: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.0005)))
                                                 .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                                 .foregroundColor(Color(getPowerColor(item)))
+                                                .widgetAccentable()
                                                 .shadow(color: .black, radius: lineWidth*0.76, x: 0, y: 0)
                                                 .clipShape(
                                                     Circle()
@@ -160,6 +161,7 @@ struct doubleRowBatteryWidgetEntryView: View {
                                                 .trim(from: 0.0, to: Double(item.batteryLevel)/100.0*0.78)
                                                 .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                                 .foregroundColor(Color(getPowerColor(item)))
+                                                .widgetAccentable()
                                         }.rotationEffect(Angle(degrees: 129.6))
                                         Image(getDeviceIcon(item))
                                             .resizable()
@@ -203,6 +205,7 @@ struct doubleRowBatteryWidgetEntryView: View {
                                                 .trim(from: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.001)), to: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.0005)))
                                                 .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                                 .foregroundColor(Color(getPowerColor(item)))
+                                                .widgetAccentable()
                                                 .shadow(color: .black, radius: lineWidth*0.76, x: 0, y: 0)
                                                 .clipShape(
                                                     Circle()
@@ -214,6 +217,7 @@ struct doubleRowBatteryWidgetEntryView: View {
                                                 .trim(from: 0.0, to: Double(item.batteryLevel)/100.0*0.78)
                                                 .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                                 .foregroundColor(Color(getPowerColor(item)))
+                                                .widgetAccentable()
                                         }.rotationEffect(Angle(degrees: 129.6))
                                         
                                         Image(getDeviceIcon(item))
@@ -277,6 +281,7 @@ struct singleBatteryWidgetEntryView: View {
                                     .trim(from: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.8, 0.8))-0.001)), to: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.8, 0.8))-0.0005)))
                                     .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                     .foregroundColor(Color(getPowerColor(item)))
+                                    .widgetAccentable()
                                     .shadow(color: .black, radius: lineWidth*0.76, x: 0, y: 0)
                                     .clipShape(
                                         Circle()
@@ -288,6 +293,7 @@ struct singleBatteryWidgetEntryView: View {
                                     .trim(from: 0.0, to: Double(item.batteryLevel)/100.0*0.8)
                                     .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                     .foregroundColor(Color(getPowerColor(item)))
+                                    .widgetAccentable()
                             }.rotationEffect(Angle(degrees: 126))
                             Image(getDeviceIcon(item))
                                 .resizable()

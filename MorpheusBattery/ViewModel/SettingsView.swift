@@ -2,7 +2,8 @@
 //  SettingsView.swift
 //  MorpheusBattery
 //
-//  Created by apple on 2023/9/7.
+//  Einstellungsfenster nach den macOS-Vorgaben: Tabs in der Symbolleiste,
+//  gruppierte Formulare, Erklärungen als Fußzeile unter dem Abschnitt.
 //
 
 import SwiftUI
@@ -10,130 +11,129 @@ import ServiceManagement
 import WidgetKit
 
 struct SettingsView: View {
-    @State private var selectedItem: String? = "General"
     @AppStorage("showDebug") var showDebug: Bool = false
-    
+
     var body: some View {
-        NavigationView {
-            List(selection: $selectedItem) {
-                NavigationLink(destination: GeneralView(), tag: "General", selection: $selectedItem) {
-                    Label("General", image: "gear")
-                }
-                NavigationLink(destination: DisplayView(), tag: "Display", selection: $selectedItem) {
-                    Label("Menu Bar & Dock", image: "dock")
-                }
-                NavigationLink(destination: NearbilityView(), tag: "Nearbility", selection: $selectedItem) {
-                    Label("Nearbility", image: "nearbility")
-                }
-                NavigationLink(destination: NearcastView(), tag: "Nearcast", selection: $selectedItem) {
-                    Label("Nearcast", image: "nearcast")
-                }
-                NavigationLink(destination: WidgetView(), tag: "Widget", selection: $selectedItem) {
-                    Label("Widget", image: "widget")
-                }
-                NavigationLink(destination: BlacklistView(), tag: "Blocklist", selection: $selectedItem) {
-                    Label("Blocklist", image: "blacklist")
-                }
-                if showDebug {
-                    NavigationLink(destination: DebugView(selectedItem: $selectedItem), tag: "Debug", selection: $selectedItem) {
-                        Label("Debug", image: "debug")
-                    }
-                }
+        TabView {
+            GeneralView()
+                .tabItem { Label("General", systemImage: "gearshape") }
+            DevicesView()
+                .tabItem { Label("Devices", systemImage: "keyboard.badge.ellipsis") }
+            DisplayView()
+                .tabItem { Label("Display", systemImage: "menubar.dock.rectangle") }
+            WidgetView()
+                .tabItem { Label("Widgets", systemImage: "square.grid.2x2") }
+            NearcastView()
+                .tabItem { Label("Other Macs", systemImage: "macbook.and.iphone") }
+            if showDebug {
+                DebugView()
+                    .tabItem { Label("Debug", systemImage: "ladybug") }
             }
-            .listStyle(.sidebar)
-            .padding(.top, 9)
         }
-        .frame(width: 600, height: 440)
-        .navigationTitle("MorpheusBattery Settings")
+        .frame(width: 560)
     }
 }
+
+// MARK: - Allgemein
 
 struct GeneralView: View {
     @AppStorage("showOn") var showOn = "sbar"
     @AppStorage("launchAtLogin") var launchAtLogin = false
     @AppStorage("showDebug") var showDebug: Bool = false
     @State private var debugCount: Int = 0
-    @State private var cltInstalled: Bool = false
+    @State private var cltInstalled: Bool = CommandLineTool.isInstalled()
     @State private var appLanguage: String = AppLanguage.current
-    
+
     var body: some View {
-        SForm {
-            SGroupBox(label: "Startup") {
-                SToggle("Launch at Login", isOn: $launchAtLogin)
+        Form {
+            Section {
+                Toggle("Launch at Login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { newValue in
                         SMLoginItemSetEnabled("de.morpheusbattery.helper" as CFString, newValue)
                     }
-                Divider().opacity(0.5)
-                SPicker("Show MorpheusBattery", selection: $showOn) {
-                    Text("Dock").tag("dock")
+                Picker("Show MorpheusBattery", selection: $showOn) {
                     Text("Menu Bar").tag("sbar")
+                    Text("Dock").tag("dock")
                     Text("Both").tag("both")
                     Text("None").tag("none")
-                }.onChange(of: showOn) { newValue in
-                    switch newValue {
-                    case "sbar":
-                        statusBarItem.isVisible = true
-                        for i in pinnedItems { i.isVisible = true }
-                        NSApp.setActivationPolicy(.accessory)
-                    case "both":
-                        statusBarItem.isVisible = true
-                        for i in pinnedItems { i.isVisible = true }
-                        NSApp.setActivationPolicy(.regular)
-                    case "dock":
-                        statusBarItem.isVisible = false
-                        for i in pinnedItems { i.isVisible = false }
-                        NSApp.setActivationPolicy(.regular)
-                    default:
-                        statusBarItem.isVisible = false
-                        for i in pinnedItems { i.isVisible = false }
-                        NSApp.setActivationPolicy(.accessory)
-                    }
-                    if newValue == "dock" || newValue == "both" {
-                        _ = createAlert(title: "MorpheusBattery Tips".local, message: "Displaying MorpheusBattery on the Dock will consume more power, it is better to use Menu Bar mode or Widgets.".local, button1: "OK").runModal()
-                    }
+                }
+                .onChange(of: showOn) { newValue in applyShowOn(newValue) }
+            } header: {
+                Text("Startup")
+            } footer: {
+                if showOn == "dock" || showOn == "both" {
+                    Text("Displaying MorpheusBattery on the Dock will consume more power, it is better to use Menu Bar mode or Widgets.")
+                        .foregroundStyle(.secondary)
                 }
             }
-            SGroupBox(label: "Language") {
-                SPicker("App Language", selection: $appLanguage, tips: "MorpheusBattery switches the language after a relaunch. Widgets always follow the macOS language.") {
+
+            Section {
+                Picker("App Language", selection: $appLanguage) {
                     Text("System Default").tag(AppLanguage.system)
+                    Divider()
                     // Sprachnamen stehen immer in der eigenen Sprache
                     ForEach(AppLanguage.languages, id: \.code) { language in
                         Text(verbatim: language.name).tag(language.code)
                     }
-                }.onChange(of: appLanguage) { newValue in
+                }
+                .onChange(of: appLanguage) { newValue in
                     AppLanguage.set(newValue)
                     let alert = createAlert(level: .informational, title: "Relaunch Required", message: "Relaunch MorpheusBattery to apply this change", button1: "Relaunch Now", button2: "Later")
                     if alert.runModal() == .alertFirstButtonReturn { AppLanguage.relaunch() }
                 }
+            } header: {
+                Text("Language")
+            } footer: {
+                Text("MorpheusBattery switches the language after a relaunch. Widgets always follow the macOS language.")
+                    .foregroundStyle(.secondary)
             }
-            SGroupBox {
-                SButton("Command Line Tool", buttonTitle: cltInstalled ? "Uninstall" : "Install",
-                        tips: "After installation, you can run \"morpheusbattery\" in your terminal to list all devices.") {
-                    if cltInstalled {
-                        CommandLineTool.uninstall { updateCTL() }
-                    } else {
-                        CommandLineTool.install { updateCTL() }
-                    }
-                }.onAppear { cltInstalled = CommandLineTool.isInstalled() }
-            }.padding(.top, -20)
-            SGroupBox(label: "Update") { UpdaterSettingsView(updater: updaterController.updater) }
-            VStack(spacing: 8) {
-                CheckForUpdatesView(updater: updaterController.updater)
-                if let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
-                    Text("MorpheusBattery v\(appVersion)")
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
-                        .onTapGesture {
-                            debugCount += 1
-                            if debugCount > 9 {
-                                debugCount = 0
-                                showDebug.toggle()
+
+            Section("Update") {
+                UpdaterSettingsView(updater: updaterController.updater)
+                LabeledContent {
+                    CheckForUpdatesView(updater: updaterController.updater)
+                } label: {
+                    if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
+                        Text(verbatim: "MorpheusBattery \(version)")
+                            .onTapGesture {
+                                debugCount += 1
+                                if debugCount > 9 {
+                                    debugCount = 0
+                                    showDebug.toggle()
+                                }
                             }
-                        }
+                    }
                 }
             }
+
+            Section {
+                LabeledContent {
+                    HStack {
+                        Text(cltInstalled ? "Installed" : "Not Installed")
+                            .foregroundStyle(.secondary)
+                        Button(cltInstalled ? "Uninstall" : "Install") {
+                            if cltInstalled {
+                                CommandLineTool.uninstall { updateCTL() }
+                            } else {
+                                CommandLineTool.install { updateCTL() }
+                            }
+                        }
+                    }
+                } label: {
+                    Text(verbatim: "morpheusbattery")
+                        .font(.body.monospaced())
+                }
+            } header: {
+                Text("Command Line Tool")
+            } footer: {
+                Text("After installation, you can run \"morpheusbattery\" in your terminal to list all devices.")
+                    .foregroundStyle(.secondary)
+            }
         }
+        .formStyle(.grouped)
+        .frame(height: 560)
     }
+
     func updateCTL() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             cltInstalled = CommandLineTool.isInstalled()
@@ -141,7 +141,18 @@ struct GeneralView: View {
     }
 }
 
-struct NearbilityView: View {
+/// Zeigt MorpheusBattery in der Menüleiste, im Dock, in beiden oder nirgends
+func applyShowOn(_ value: String) {
+    let inMenuBar = value == "sbar" || value == "both"
+    let inDock = value == "dock" || value == "both"
+    statusBarItem.isVisible = inMenuBar
+    for item in pinnedItems { item.isVisible = inMenuBar }
+    NSApp.setActivationPolicy(inDock ? .regular : .accessory)
+}
+
+// MARK: - Geräte
+
+struct DevicesView: View {
     @AppStorage("ideviceOverBLE") var ideviceOverBLE = false
     @AppStorage("readBTDevice") var readBTDevice = true
     @AppStorage("readBLEDevice") var readBLEDevice = false
@@ -150,141 +161,140 @@ struct NearbilityView: View {
     @AppStorage("readBTHID") var readBTHID = true
     @AppStorage("readLogitech") var readLogitech = true
     @AppStorage("updateInterval") var updateInterval = 1
+    @AppStorage("disappearTime") var disappearTime = 20
     @AppStorage("twsMerge") var twsMerge = 5
-    
+    @AppStorage("whitelistMode") var whitelistMode = false
+
+    @State private var hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? []
+    @State private var blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? []
+    @State private var newBlockedName = ""
+    private let intervals = [1, 2, 3, 5, 10, 15, 30]
+
     var body: some View {
-        SForm {
-            SGroupBox(label: "Scanner") {
-                SToggle("Discover iOS devices via Network", isOn: $readIDevice, tips: "Scan your iPhone / iPad / Apple Watch / VisionPro and other iDevices in your local network.")
-                Divider().opacity(0.5)
-                SToggle("Discover iOS devices via Bluetooth", isOn: $ideviceOverBLE, tips: "Scan your iPhone and iPad (Cellular) via Bluetooth.")
-                Divider().opacity(0.5)
-                SToggle("Discover BT and BLE devices", isOn: $readBTDevice, tips: "Get the battery usage of some Bluetooth peripherals like mouse, keyboard, headphone or etc.\n\nIf some of your device is not shown, try enabling \"Discover more BT devices\" or \"Discover more BLE devices\"")
-                Divider().opacity(0.5)
-                SToggle("Discover more BT devices", isOn: $readBTHID, tips: "Get the battery usage of more third-party Bluetooth devices\n\nBattery data will be updated when devices are reconnected to the Mac or the Mac wakes up.")
-                Divider().opacity(0.5)
-                SToggle("Discover Logitech devices", isOn: $readLogitech, tips: "Get the battery usage of Logitech keyboards and mice, e.g. MX Keys S or MX Master 4, connected via Logi Bolt receiver, Unifying receiver or Bluetooth.")
-                    .onChange(of: readLogitech) { newValue in
-                        if newValue { LogitechBattery.shared.scanDevices() }
-                    }
-                Divider().opacity(0.5)
-                SToggle("Discover more BLE devices", isOn: $readBLEDevice, tips: "Try to get the battery usage of any Bluetooth device that MorpheusBattery can find\n\nWARNING: This is a BETA feature and may cause unexpected errors!")
-                    .foregroundColor(.orange)
-                    .onChange(of: readBLEDevice) { newValue in
-                        if newValue {
-                            _ = createAlert(title: "MorpheusBattery Tips".local, message: "If you see a bluetooth pairing request from any device that isn't yours, add it to your blocklist!".local, button1: "OK").runModal()
-                        }
-                    }
-                Divider().opacity(0.5)
-                SToggle("Apple Pencil from your iPad", isOn: $readPencil, tips: "Read the battery status of the connected Apple Pencil through your iPad\n(It may take 10 minutes or longer to discover the Pencil for the first time)\n\nWARNING: This is a BETA feature and may drain your iPad's battery faster!")
-                    .foregroundColor(.orange)
+        Form {
+            Section("Scanner") {
+                Toggle(isOn: $readIDevice) {
+                    Text("Discover iOS devices via Network")
+                    Text("Your iPhone and iPad must trust this Mac.")
+                }
+                Toggle(isOn: $ideviceOverBLE) {
+                    Text("Discover iOS devices via Bluetooth")
+                    Text("Only iPhone and iPad with cellular.")
+                }
+                Toggle(isOn: $readBTDevice) {
+                    Text("Discover BT and BLE devices")
+                    Text("Mouse, keyboard, headphones and more.")
+                }
+                Toggle(isOn: $readBTHID) {
+                    Text("Discover more BT devices")
+                    Text("Updates when a device connects or the Mac wakes up.")
+                }
+                Toggle(isOn: $readLogitech) {
+                    Text("Discover Logitech devices")
+                    Text("Via Logi Bolt or Unifying receiver and Bluetooth.")
+                }
+                .onChange(of: readLogitech) { newValue in
+                    if newValue { LogitechBattery.shared.scanDevices() }
+                }
+                Toggle(isOn: $readBLEDevice) {
+                    Text("Discover more BLE devices")
+                    Text("Beta. Also finds devices that aren't yours. Hide them below.")
+                }
+                Toggle(isOn: $readPencil) {
+                    Text("Apple Pencil from your iPad")
+                    Text("Beta. May drain your iPad's battery faster.")
+                }
             }
-            SGroupBox(label: "Others") {
-                VStack(spacing: 2) {
-                    SSteper("Refresh Interval (min)", value: $updateInterval, min: 1, max: 99)
-                    if updateDelay != updateInterval {
-                        HStack {
-                            Text("Relaunch MorpheusBattery to apply this change")
-                                .font(.footnote)
-                                .foregroundColor(.red)
-                            Spacer()
+
+            Section {
+                Picker("Refresh Interval", selection: $updateInterval) {
+                    ForEach(intervals, id: \.self) { minutes in
+                        Text("\(minutes) min").tag(minutes)
+                    }
+                    if !intervals.contains(updateInterval) {
+                        Text("\(updateInterval) min").tag(updateInterval)
+                    }
+                }
+                if updateDelay != updateInterval {
+                    LabeledContent("Relaunch MorpheusBattery to apply this change") {
+                        Button("Relaunch Now") { AppLanguage.relaunch() }
+                    }
+                }
+                Picker("Remove Offline Device", selection: $disappearTime) {
+                    Text("after 20min").tag(20)
+                    Text("after 40min").tag(40)
+                    Text("after 60min").tag(60)
+                    Text("Never").tag(Int(UInt32.max))
+                }
+                LabeledContent("Earbud Merging Threshold") {
+                    HStack(spacing: 4) {
+                        Text("\(twsMerge) %").monospacedDigit()
+                        Stepper("Earbud Merging Threshold", value: $twsMerge, in: 1...99).labelsHidden()
+                    }
+                }
+            } header: {
+                Text("Updating")
+            } footer: {
+                Text("If the difference in battery usage between the left and right earbuds is less than this value, MorpheusBattery will show them as one device.")
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                if hiddenNames.isEmpty {
+                    Text("No hidden devices").foregroundStyle(.secondary)
+                }
+                ForEach(hiddenNames, id: \.self) { name in
+                    LabeledContent(name) {
+                        Button("Show") {
+                            hiddenNames.removeAll { $0 == name }
+                            ud.set(hiddenNames, forKey: "blackList")
+                            refeshPinnedBar()
                         }
                     }
                 }
-                Divider().opacity(0.5)
-                SSteper("Earbud Merging Threshold", value: $twsMerge, min: 1, max: 99, tips: "If the difference in battery usage between the left and right earbuds is less than this value, MorpheusBattery will show them as one device.")
+            } header: {
+                Text("Hidden Devices")
+            } footer: {
+                Text("Devices you hide in the menu appear here.")
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle("Allowlist Mode", isOn: $whitelistMode)
+                ForEach(blockedItems, id: \.self) { name in
+                    LabeledContent(name) {
+                        Button("Delete") { blockedItems.removeAll { $0 == name } }
+                    }
+                }
+                HStack {
+                    TextField("Enter Device Name", text: $newBlockedName)
+                        .labelsHidden()
+                        .onSubmit(addBlocked)
+                    Button("Add", action: addBlocked)
+                        .disabled(newBlockedName.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            } header: {
+                Text("Blocklist")
+            } footer: {
+                Text(whitelistMode ? "Only the following devices will be showed" : "The following devices will be ignored")
+                    .foregroundStyle(.secondary)
             }
         }
+        .formStyle(.grouped)
+        .frame(height: 640)
+        .onChange(of: blockedItems) { ud.setValue($0, forKey: "blockedDevices") }
+        .onAppear { hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? [] }
+    }
+
+    private func addBlocked() {
+        let name = newBlockedName.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else { return }
+        if !blockedItems.contains(name) { blockedItems.append(name) }
+        newBlockedName = ""
     }
 }
 
-struct NearcastView: View {
-    @AppStorage("nearCast") var nearCast = false
-    @AppStorage("ncGroupID") var ncGroupID = ""
-    @State var debug: Bool = false
-    
-    var body: some View {
-        SForm {
-            SGroupBox(label: "Nearcast") {
-                SToggle("Enable Nearcast", isOn: $nearCast)
-                    .onChange(of: nearCast) { newValue in
-                        if newValue {
-                            if ncGroupID != "" && isGroudIDValid(id: ncGroupID) {
-                                netcastService.resume()
-                            } else {
-                                DispatchQueue.main.async { nearCast = false; ncGroupID = "" }
-                                _ = createAlert(
-                                    title: "Invalid group ID".local,
-                                    message: "Please create or enter a valid Group ID before use!",
-                                    button1: "OK".local
-                                ).runModal()
-                            }
-                        } else {
-                            netcastService.stop()
-                        }
-                    }
-                Divider().opacity(0.5)
-                HStack(spacing: 4) {
-                    SField("Group ID", text: $ncGroupID).disabled(nearCast)
-                    Button(action: {
-                        ncGroupID = "nc-" + randomString(length: 20)
-                    }, label: {
-                        if ncGroupID != "" {
-                            Image(systemName: "arrow.clockwise.circle")
-                                .font(.system(size: 15, weight: .light))
-                        } else {
-                            Image(systemName: "plus.circle")
-                                .font(.system(size: 15, weight: .light))
-                        }
-                    })
-                    .buttonStyle(.plain)
-                    .disabled(nearCast)
-                    Button(action: {
-                        if ncGroupID != "" && isGroudIDValid(id: ncGroupID) {
-                            copyToClipboard(ncGroupID)
-                            _ = createAlert(title: "Group ID Copied".local,
-                                            message: String(format: "Group ID has been copied to the clipboard.".local, ncGroupID),
-                                            button1: "OK".local).runModal()
-                        } else {
-                            DispatchQueue.main.async { ncGroupID = "" }
-                            _ = createAlert(
-                                title: "Invalid group ID".local,
-                                message: "Please create or enter a valid Group ID before use!",
-                                button1: "OK".local
-                            ).runModal()
-                        }
-                    }, label: {
-                        Image("list.clipboard.fill.circle")
-                            .resizable().scaledToFit()
-                            .frame(width: 15, height: 15)
-                    }).buttonStyle(.plain)
-                }.frame(height: 16)
-                Divider().opacity(0.5)
-                VStack(spacing: 2) {
-                    Text("Nearcast will broadcast your battery data within the local network.")
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                    Text("Your data has been encrypted using the group id, don't share it with others.")
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-            }
-            SGroupBox(label: "Peer Info") {
-                HStack {
-                    Text("Local ID")
-                    Spacer()
-                    Text(netcastService.transceiver.localPeerId ?? "")
-                        .font(.callout)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                        .foregroundColor(.secondary)
-                }
-            }
-        }
-    }
-}
+// MARK: - Darstellung
 
 struct DisplayView: View {
     @AppStorage("appearance") var appearance = "auto"
@@ -295,177 +305,186 @@ struct DisplayView: View {
     @AppStorage("intBattOnStatusBar") var intBattOnStatusBar = true
     @AppStorage("batteryPercent") var batteryPercent = "outside"
     @AppStorage("hideLevel") var hideLevel = 90
-    @AppStorage("disappearTime") var disappearTime = 20
-    @State private var levelList = [95, 90, 80, 70, 60, 50, 40, 30, 20, 10]
-    
+    private let levelList = [95, 90, 80, 70, 60, 50, 40, 30, 20, 10]
+    private let hasBattery = InternalBattery.status.hasBattery
+
     var body: some View {
-        SForm {
-            SGroupBox(label: "Menu Bar") {
-                SToggle("Dynamic Battery Icon", isOn: $intBattOnStatusBar)
-                Divider().opacity(0.5)
-                SToggle("Colorful Battery Icon", isOn: $colorfulBattery)
-                    .disabled(!intBattOnStatusBar)
-                Divider().opacity(0.5)
-                SPicker("Battery Icon Style", selection: $iosBatteryStyle) {
-                    Text("macOS").tag(false)
-                    Text("iOS").tag(true)
-                }.disabled(!intBattOnStatusBar)
-                Divider().opacity(0.5)
-                SPicker("Show Percentage", selection: $batteryPercent) {
-                    Text("Hidden").tag("hide")
-                    Text("Inside").tag("inside")
-                    Text("Outside").tag("outside")
-                }.disabled(!intBattOnStatusBar)
-                Divider().opacity(0.5)
-                SPicker("Remove Offline Device", selection: $disappearTime) {
-                    Text("Never").tag(UInt32.max)
-                    Text("after 20min").tag(20)
-                    Text("after 40min").tag(40)
-                    Text("after 60min").tag(60)
+        Form {
+            Section {
+                Toggle("Dynamic Battery Icon", isOn: $intBattOnStatusBar)
+                Group {
+                    Toggle("Colorful Battery Icon", isOn: $colorfulBattery)
+                    Picker("Battery Icon Style", selection: $iosBatteryStyle) {
+                        Text("macOS").tag(false)
+                        Text("iOS").tag(true)
+                    }
+                    Picker("Show Percentage", selection: $batteryPercent) {
+                        Text("Hidden").tag("hide")
+                        Text("Inside").tag("inside")
+                        Text("Outside").tag("outside")
+                    }
+                    Picker("Hide percentage when above", selection: $hideLevel) {
+                        Text("Never").tag(100)
+                        ForEach(levelList, id: \.self) { number in
+                            Text("\(number) %").tag(number)
+                        }
+                        if !levelList.contains(hideLevel) && hideLevel != 100 {
+                            Text("\(hideLevel) %").tag(hideLevel)
+                        }
+                    }
+                    .disabled(batteryPercent == "hide")
                 }
-                Divider().opacity(0.5)
-                SPicker("Hide percentage when above", selection: $hideLevel) {
-                    Text("Never").tag(100)
-                    ForEach(levelList, id: \.self) { number in
-                        Text("\(number)%").tag(number)
-                    }
-                    if !levelList.contains(hideLevel) && hideLevel != 100 {
-                        Text("\(hideLevel)%").tag(hideLevel)
-                    }
-                }.disabled(!intBattOnStatusBar || (batteryPercent == "hide"))
+                .disabled(!intBattOnStatusBar)
+            } header: {
+                Text("Menu Bar")
+            } footer: {
+                if !hasBattery {
+                    Text("These settings apply to Macs with a built-in battery.")
+                        .foregroundStyle(.secondary)
+                }
             }
-            SGroupBox(label: "Dock") {
-                    SPicker("Appearance", selection: $appearance) {
-                        Text("Automatic").tag("auto")
-                        Text("Light").tag("false")
-                        Text("Dark").tag("true")
-                    }.pickerStyle(.segmented)
-                    Divider().opacity(0.5)
-                    SPicker("Built-in Battery Style", selection: $showThisMac, tips: "Show or hide this Mac's built-in battery in the Dock icon") {
-                        Text("Hidden").tag("hidden")
-                        Text("Device Icon").tag("icon")
-                        Text("Percent").tag("percent")
-                    }
-                    Divider().opacity(0.5)
-                    SToggle("Carousel Mode", isOn: $carouselMode, tips: "Cycle through all found devices in the Dock icon")
+
+            Section {
+                Picker("Appearance", selection: $appearance) {
+                    Text("Automatic").tag("auto")
+                    Text("Light").tag("false")
+                    Text("Dark").tag("true")
+                }
+                .pickerStyle(.segmented)
+                Picker("Built-in Battery Style", selection: $showThisMac) {
+                    Text("Hidden").tag("hidden")
+                    Text("Device Icon").tag("icon")
+                    Text("Percent").tag("percent")
+                }
+                Toggle("Carousel Mode", isOn: $carouselMode)
+            } header: {
+                Text("Dock")
+            } footer: {
+                Text("Cycle through all found devices in the Dock icon")
+                    .foregroundStyle(.secondary)
             }
         }
+        .formStyle(.grouped)
+        .frame(height: 480)
     }
 }
 
+// MARK: - Widgets
+
 struct WidgetView: View {
-    //@AppStorage("showMacOnWidget") var showMacOnWidget = true
     @AppStorage("revListOnWidget") var revListOnWidget = false
     @AppStorage("deviceOnWidget") var deviceOnWidget = ""
     @AppStorage("widgetInterval") var widgetInterval = 0
     @AppStorage("deviceName") var deviceName = "Mac"
-    
+
     @State var ib = getMacDeviceType().lowercased().contains("book")
     @State var devices = [String]()
 
     var body: some View {
-        SForm {
-            SGroupBox(label: "Widget") {
-                SToggle("Reverse Device List", isOn: $revListOnWidget)
-                Divider().opacity(0.5)
-                SPicker("Refresh Interval", selection: $widgetInterval) {
+        Form {
+            Section {
+                Toggle("Reverse Device List", isOn: $revListOnWidget)
+                Picker("Refresh Interval", selection: $widgetInterval) {
                     Text("System Default").tag(-1)
                     Text("Same as Nearbility").tag(0)
                 }
                 if #unavailable(macOS 14) {
-                    Divider().opacity(0.5)
-                    SPicker("Single Device Widget", selection: $deviceOnWidget) {
+                    Picker("Single Device Widget", selection: $deviceOnWidget) {
                         Text("Not Set").tag("")
                         if ib { Text(deviceName).tag(deviceName) }
                         ForEach(devices, id: \.self) { device in
                             Text(device).tag(device)
                         }
-                        if !devices.contains(deviceOnWidget) && deviceOnWidget != deviceName && deviceOnWidget != "" {
-                            Text(deviceOnWidget).tag(deviceOnWidget)
-                        }
-                    }.onChange(of: deviceOnWidget) { _ in _ = MorpheusBatteryModel.singleDeviceName() }
+                    }
+                    .onChange(of: deviceOnWidget) { _ in _ = MorpheusBatteryModel.singleDeviceName() }
                 }
-                Divider().opacity(0.5)
-                SButton("Reload All Widgets", buttonTitle: "Reload") {
-                    MorpheusBatteryModel.writeData()
-                    WidgetCenter.shared.reloadAllTimelines()
+                LabeledContent("Reload All Widgets") {
+                    Button("Reload") {
+                        MorpheusBatteryModel.writeData()
+                        WidgetCenter.shared.reloadAllTimelines()
+                    }
                 }
+            } header: {
+                Text("Widgets")
+            } footer: {
+                Text("System Default: Determined by macOS\n\nNearbility: Same as Nearbility setting")
+                    .foregroundStyle(.secondary)
             }
         }
+        .formStyle(.grouped)
+        .frame(height: 320)
         .onAppear { devices = MorpheusBatteryModel.getAll(noFilter: true).filter({ $0.hasBattery }).map({ $0.deviceName }) }
-        .onReceive(dockTimer) { _ in
-            if #unavailable(macOS 14) {
-                devices = MorpheusBatteryModel.getAll(noFilter: true).filter({ $0.hasBattery }).map({ $0.deviceName })
-            }
-        }
     }
 }
 
-struct BlacklistView: View {
-    @AppStorage("whitelistMode") var whitelistMode = false
-    @State private var blockedItems = [String]()
-    @State private var temp = ""
-    @State private var showSheet = false
-    @State private var editingIndex: Int?
-    
+// MARK: - Andere Macs (Nearcast)
+
+struct NearcastView: View {
+    @AppStorage("nearCast") var nearCast = false
+    @AppStorage("ncGroupID") var ncGroupID = ""
+    @State private var copied = false
+
+    private var groupIDValid: Bool { ncGroupID != "" && isGroudIDValid(id: ncGroupID) }
+
     var body: some View {
-        SForm(noSpacer: true) {
-            SGroupBox(label: "Blocklist") {
-                    SToggle("Allowlist Mode", isOn: $whitelistMode)
-                    Divider().opacity(0.5)
+        Form {
+            Section {
+                Toggle("Enable Nearcast", isOn: $nearCast)
+                    .disabled(!groupIDValid && !nearCast)
+                    .onChange(of: nearCast) { newValue in
+                        if newValue && groupIDValid {
+                            netcastService.resume()
+                        } else {
+                            netcastService.stop()
+                        }
+                    }
+                LabeledContent("Group ID") {
                     HStack {
-                        Spacer()
-                        Text(whitelistMode ? "Only the following devices will be showed" : "The following devices will be ignored")
-                            .foregroundColor(.secondary)
-                        Spacer()
+                        TextField("Group ID", text: $ncGroupID)
+                            .labelsHidden()
+                            .font(.body.monospaced())
+                            .disabled(nearCast)
+                        Button("New") {
+                            ncGroupID = "nc-" + randomString(length: 20)
+                        }
+                        .disabled(nearCast)
+                        Button(copied ? "Copied" : "Copy") {
+                            copyToClipboard(ncGroupID)
+                            copied = true
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { copied = false }
+                        }
+                        .disabled(!groupIDValid)
                     }
-                    ZStack(alignment: Alignment(horizontal: .trailing, vertical: .bottom)) {
-                        List {
-                            ForEach(0..<blockedItems.count, id: \.self) { index in
-                                HStack {
-                                    Image(systemName: "minus.circle.fill")
-                                        .font(.system(size: 12))
-                                        .foregroundColor(.red)
-                                        .onTapGesture { if editingIndex == nil { blockedItems.remove(at: index) } }
-                                    Text(blockedItems[index])
-                                }
-                            }
-                        }
-                        Button(action: {
-                            showSheet = true
-                        }) {
-                            Image(systemName: "plus.square.fill")
-                                .font(.system(size: 20))
-                                .foregroundColor(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                        .sheet(isPresented: $showSheet){
-                            VStack {
-                                TextField("Enter Device Name".local, text: $temp).frame(width: 300)
-                                HStack(spacing: 20) {
-                                    Button {
-                                        if temp == "" { return }
-                                        if !blockedItems.contains(temp) { blockedItems.append(temp) }
-                                        temp = ""
-                                        showSheet = false
-                                    } label: {
-                                        Text("Add to List").frame(width: 80)
-                                    }.keyboardShortcut(.defaultAction)
-                                    Button {
-                                        showSheet = false
-                                    } label: {
-                                        Text("Cancel").frame(width: 80)
-                                    }
-                                }.padding(.top, 10)
-                            }.padding()
-                        }
+                }
+            } header: {
+                Text("Nearcast")
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    if !groupIDValid {
+                        Text("Please create or enter a valid Group ID before use!")
                     }
+                    Text("Nearcast will broadcast your battery data within the local network.")
+                    Text("Your data has been encrypted using the group id, don't share it with others.")
+                    Text("Do not add too many Macs to a group, this can be tiring for the router!")
+                }
+                .foregroundStyle(.secondary)
             }
-            .onAppear { blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]() }
-            .onChange(of: blockedItems) { b in ud.setValue(b, forKey: "blockedDevices") }
+
+            Section("Peer Info") {
+                LabeledContent("Local ID") {
+                    Text(netcastService.transceiver.localPeerId ?? "")
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                }
+            }
         }
+        .formStyle(.grouped)
+        .frame(height: 420)
     }
 }
+
+// MARK: - Fehlersuche
 
 struct DebugView: View {
     @AppStorage("test_debug") var test_debug = false
@@ -474,117 +493,53 @@ struct DebugView: View {
     @AppStorage("test_full") var test_full = false
     @AppStorage("test_iblevel") var test_iblevel = 100
     @AppStorage("showDebug") var showDebug: Bool = false
-    
-    @State private var deviceID: String = ""
-    @State private var deviceType: String = ""
-    @State private var deviceName: String = ""
-    @State private var deviceModel: String = ""
-    @State private var parentName: String = ""
-    @State private var batteryLevel: Int = 0
-    @State private var lowPower: Bool = false
+
+    @State private var deviceName: String = "Virtual Device"
+    @State private var deviceType: String = "virtual"
+    @State private var batteryLevel: Int = 100
     @State private var isCharging: Bool = false
-    @State private var fullCharged: Bool = false
-    @State private var isPresented: Bool = false
-    
-    @Binding var selectedItem: String?
-    
+    @State private var lowPower: Bool = false
+
     var body: some View {
-        SForm(noSpacer: true) {
-            SGroupBox {
-                SToggle("Debug Mode", isOn: $test_debug)
-                Divider().opacity(0.5)
-                SButton("Data Folder", buttonTitle: "Open") {
-                    NSWorkspace.shared.open(ncFolder.deletingLastPathComponent())
+        Form {
+            Section {
+                Toggle("Debug Mode", isOn: $test_debug)
+                LabeledContent("Data Folder") {
+                    Button("Open") { NSWorkspace.shared.open(ncFolder.deletingLastPathComponent()) }
                 }
             }
-            SGroupBox(label: "Built-in Battery") {
-                SToggle("Built-in Battery", isOn: $test_hasib)
-                Divider().opacity(0.5)
-                SToggle("AC Powered", isOn: $test_ac)
-                Divider().opacity(0.5)
-                SToggle("Paused", isOn: $test_full)
-                Divider().opacity(0.5)
-                SSteper("Level", value: $test_iblevel, min: 1)
+            Section("Built-in Battery") {
+                Toggle("Built-in Battery", isOn: $test_hasib)
+                Toggle("AC Powered", isOn: $test_ac)
+                Toggle("Paused", isOn: $test_full)
+                Stepper(value: $test_iblevel, in: 1...100) {
+                    LabeledContent("Level", value: "\(test_iblevel) %")
+                }
             }
-            SGroupBox(label: "Remote Battery") {
-                HStack {
-                    Text("Create Item")
-                    Spacer()
-                    Button(action: {
-                        isPresented = true
-                    }, label: {
-                        Image(systemName: "plus.circle.fill")
-                    })
-                    .buttonStyle(.plain)
-                    .sheet(isPresented: $isPresented) {
-                        VStack {
-                            SGroupBox(label: "Remote Battery") {
-                                SField("Device ID", text: $deviceID)
-                                Divider().opacity(0.5)
-                                SField("Device Name", text: $deviceName)
-                                Divider().opacity(0.5)
-                                SField("Device Type", text: $deviceType)
-                                Divider().opacity(0.5)
-                                SField("Device Model", text: $deviceModel)
-                                Divider().opacity(0.5)
-                                HStack {
-                                    SField("Parent Name", text: $parentName)
-                                    Button(action: {
-                                        parentName = getMacDeviceName()
-                                    }, label: {
-                                        let ib = ib2ab(InternalBattery.status)
-                                        Image(getDeviceIcon(ib))
-                                            .resizable().scaledToFit()
-                                            .frame(width: 16, height: 16)
-                                    }).buttonStyle(.plain)
-                                }
-                                Divider().opacity(0.5)
-                                SSteper("Level", value: $batteryLevel)
-                                Divider().opacity(0.5)
-                                SToggle("Charging", isOn: $isCharging)
-                                Divider().opacity(0.5)
-                                SToggle("Paused", isOn: $fullCharged)
-                                Divider().opacity(0.5)
-                                SToggle("Low Power", isOn: $lowPower)
-                            }
-                            HStack {
-                                Spacer()
-                                Button(action: {
-                                    isPresented = false
-                                }, label: {
-                                    Text("Cancle").frame(width: 50)
-                                })
-                                Button(action: {
-                                    let device = Device(deviceID: deviceID, deviceType: deviceType, deviceName: deviceName, batteryLevel: batteryLevel, isCharging: isCharging ? 1 : (fullCharged ? 5 : 0), lowPower: lowPower, parentName: parentName,lastUpdate: Date().timeIntervalSince1970)
-                                    MorpheusBatteryModel.updateDevice(device)
-                                    isPresented = false
-                                }, label: {
-                                    Text("Add").frame(width: 50)
-                                }).keyboardShortcut(.defaultAction)
-                            }
-                        }
-                        .padding()
-                        .onAppear {
-                            deviceID = randomString(length: 10)
-                            deviceType = "virtual"
-                            deviceName = "Virtual Device"
-                            deviceModel = ""
-                            parentName = ""
-                            batteryLevel = 100
-                            lowPower = false
-                            isCharging = false
-                            fullCharged = false
-                        }
+            Section("Remote Battery") {
+                TextField("Device Name", text: $deviceName)
+                TextField("Device Type", text: $deviceType)
+                Stepper(value: $batteryLevel, in: 0...100) {
+                    LabeledContent("Level", value: "\(batteryLevel) %")
+                }
+                Toggle("Charging", isOn: $isCharging)
+                Toggle("Low Power", isOn: $lowPower)
+                LabeledContent("Create Item") {
+                    Button("Add") {
+                        let device = Device(deviceID: randomString(length: 10), deviceType: deviceType, deviceName: deviceName, batteryLevel: batteryLevel, isCharging: isCharging ? 1 : 0, lowPower: lowPower, lastUpdate: Date().timeIntervalSince1970)
+                        MorpheusBatteryModel.updateDevice(device)
                     }
                 }
             }
-            Button("Hide Debug Menu", action: {
-                test_debug = false
-                showDebug = false
-                selectedItem = "General"
-            })
-            .padding(.top, -6)
+            Section {
+                Button("Hide Debug Menu") {
+                    test_debug = false
+                    showDebug = false
+                }
+            }
         }
+        .formStyle(.grouped)
+        .frame(height: 560)
     }
 }
 
@@ -616,6 +571,7 @@ enum AppLanguage {
         ud.synchronize()
     }
 
+    /// Startet MorpheusBattery neu, etwa nach einem Sprachwechsel
     static func relaunch() {
         let path = Bundle.main.bundlePath
         let task = Process()

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D0A1C0DE0000000000000014 /* DevicesWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000013 /* DevicesWindow.swift */; };
+		D0A1C0DE0000000000000012 /* DeviceMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000011 /* DeviceMenu.swift */; };
 		D0A1C0DE0000000000000004 /* LogitechBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000003 /* LogitechBattery.swift */; };
 		D0A1C0DE0000000000000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000001 /* AppIcon.icon */; };
 		180A51B82B84DC3700CF2D15 /* libimobiledevice in Resources */ = {isa = PBXBuildFile; fileRef = 180A51B72B84DC3700CF2D15 /* libimobiledevice */; };
@@ -118,6 +120,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D0A1C0DE0000000000000013 /* DevicesWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesWindow.swift; sourceTree = "<group>"; };
+		D0A1C0DE0000000000000011 /* DeviceMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMenu.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000005 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = de; path = de.lproj/Credits.rtf; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000006 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000007 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -351,6 +355,8 @@
 				18347DCD2B88417500A78DF6 /* BatteryView.swift */,
 				1819E94B2CC2A8C2007B95E9 /* BatteryAlertView.swift */,
 				1841D4802AAA28880022A1BE /* SettingsView.swift */,
+				D0A1C0DE0000000000000011 /* DeviceMenu.swift */,
+				D0A1C0DE0000000000000013 /* DevicesWindow.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -562,6 +568,8 @@
 				1819E94C2CC2A8C2007B95E9 /* BatteryAlertView.swift in Sources */,
 				185E382D2C2733B9005578EC /* BTDBattery.swift in Sources */,
 				D0A1C0DE0000000000000004 /* LogitechBattery.swift in Sources */,
+				D0A1C0DE0000000000000014 /* DevicesWindow.swift in Sources */,
+				D0A1C0DE0000000000000012 /* DeviceMenu.swift in Sources */,
 				18347DCE2B88417500A78DF6 /* BatteryView.swift in Sources */,
 				18347DCA2B882C6500A78DF6 /* MagicBattery.swift in Sources */,
 				1841D47D2AAA20F80022A1BE /* InternalBattery.swift in Sources */,

@@ -279,6 +279,7 @@ struct SmallWidgetView : View {
                                             .trim(from: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.001)), to: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.0005)))
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                             .shadow(color: .black, radius: lineWidth*0.76, x: 0, y: 0)
                                             .clipShape(
                                                 Circle()
@@ -290,6 +291,7 @@ struct SmallWidgetView : View {
                                             .trim(from: 0.0, to: Double(item.batteryLevel)/100.0*0.78)
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                     }.rotationEffect(Angle(degrees: 129.6))
                                     
                                     Image(getDeviceIcon(item))
@@ -333,6 +335,7 @@ struct SmallWidgetView : View {
                                             .trim(from: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.001)), to: CGFloat(abs((min(Double(item.batteryLevel)/100.0*0.78, 0.78))-0.0005)))
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                             .shadow(color: .black, radius: lineWidth*0.76, x: 0, y: 0)
                                             .clipShape(
                                                 Circle()
@@ -344,6 +347,7 @@ struct SmallWidgetView : View {
                                             .trim(from: 0.0, to: Double(item.batteryLevel)/100.0*0.78)
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                     }.rotationEffect(Angle(degrees: 129.6))
                                     
                                     Image(getDeviceIcon(item))
@@ -418,16 +422,19 @@ struct MediumWidgetView : View {
                                             .trim(from: 0.0, to: CGFloat(min(Double(item.batteryLevel)/100.0, 0.5)))
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                         Circle()
                                             .trim(from: CGFloat(abs((min(Double(item.batteryLevel)/100.0, 1.0))-0.001)), to: CGFloat(abs((min(Double(item.batteryLevel)/100.0, 1.0))-0.0005)))
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                             .shadow(color: .black, radius: lineWidth*0.76, x: 0, y: 0)
                                             .clipShape( Circle().stroke(lineWidth: lineWidth) )
                                         Circle()
                                             .trim(from: item.batteryLevel > 50 ? 0.25 : 0, to: CGFloat(min(Double(item.batteryLevel)/100.0, 1.0)))
                                             .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .round, lineJoin: .round))
                                             .foregroundColor(Color(getPowerColor(item)))
+                                            .widgetAccentable()
                                     }.rotationEffect(Angle(degrees: 270.0))
                                     
                                     Image(getDeviceIcon(item))
@@ -477,6 +484,7 @@ struct BatteryView: View {
                 Group{
                     Rectangle()
                         .fill(Color(getPowerColor(item)))
+                        .widgetAccentable()
                         .frame(width: width, height: 8, alignment: .leading)
                         .clipShape(RoundedRectangle(cornerRadius: 1.5, style: .continuous))
                 }.offset(x:2)
