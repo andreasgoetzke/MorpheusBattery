@@ -2,5 +2,22 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>MorpheusBattery</title>
+        <item>
+            <title>Version 1.7.0</title>
+            <pubDate>Tue, 01 Dec 2026 04:45:31 +0100</pubDate>
+            <sparkle:version>170</sparkle:version>
+            <sparkle:shortVersionString>1.7.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Erste Version von MorpheusBattery, basierend auf AirBattery von lihaoyun6</li>
+                <li>Akkustand von Logitech-Tastaturen und -Mäusen am Logi-Bolt- oder Unifying-Empfänger</li>
+                <li>Neue Oberfläche nach den macOS-Vorgaben: Geräte-Menü, Fenster „Geräte“, Einstellungen mit Tabs</li>
+                <li>Deutsche Oberfläche und Sprachwahl in den Einstellungen</li>
+                <li>Eigenes App-Symbol und Info-Fenster</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.0/MorpheusBattery-1.7.0.zip" sparkle:edSignature="coJBs1csTaFmQCIYT2UNJ3DZ6KBup7o8VRmGs52rDc4brCOfJ6x2HYbac0pOC5+ifaRQxQbzkpSiM3kVFB1OCw==" length="10680248" type="application/octet-stream"/>
+        </item>
     </channel>
 </rss>

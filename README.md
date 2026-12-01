@@ -40,7 +40,9 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 
 ## Installieren
 
-Ein fertiges Release gibt es noch nicht. Bis dahin baust du die App selbst:
+Die aktuelle Version lädst du unter [Releases](https://github.com/andreasgoetzke/MorpheusBattery/releases/latest). ZIP entpacken, MorpheusBattery nach „Programme“ ziehen und starten. Die App ist von Apple notarisiert und aktualisiert sich danach selbst.
+
+### Selbst bauen
 
 ```sh
 git clone https://github.com/andreasgoetzke/MorpheusBattery.git
@@ -86,7 +88,7 @@ Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren�
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, eingetragen in `MorpheusBattery/Info.plist` zusammen mit dem öffentlichen EdDSA-Schlüssel.
 - Der private Schlüssel liegt im Anmelde-Schlüsselbund, Konto „MorpheusBattery“. Signieren mit `sign_update --account MorpheusBattery <Datei>` oder `generate_appcast --account MorpheusBattery <Ordner>`. Sichern mit `generate_keys --account MorpheusBattery -x <Datei>`. Ohne diesen Schlüssel lassen sich keine Updates mehr ausliefern.
 - Vor jedem Release die Build-Nummer (`CURRENT_PROJECT_VERSION`) erhöhen, Sparkle vergleicht sie.
-- Für die Weitergabe muss die App mit „Developer ID Application“ signiert und notarisiert sein.
+- `Tools/release.sh` baut, signiert (auch libimobiledevice und Sparkle), notarisiert, heftet und packt das ZIP. Danach den Eintrag in `appcast.xml` ergänzen und das ZIP als GitHub-Release hochladen. Einmalig: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
 ### App-Symbol
 
@@ -142,7 +144,9 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 
 ## Installation
 
-There is no release yet. Until then, build the app yourself:
+Download the latest version from [Releases](https://github.com/andreasgoetzke/MorpheusBattery/releases/latest). Unzip it, drag MorpheusBattery to Applications and launch it. The app is notarized by Apple and updates itself from then on.
+
+### Building it yourself
 
 ```sh
 git clone https://github.com/andreasgoetzke/MorpheusBattery.git
@@ -188,7 +192,7 @@ Under Settings › General › Command Line Tool, click "Install". After that, `
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, set in `MorpheusBattery/Info.plist` together with the public EdDSA key.
 - The private key is in the login keychain, account "MorpheusBattery". Sign with `sign_update --account MorpheusBattery <file>` or `generate_appcast --account MorpheusBattery <folder>`. Back it up with `generate_keys --account MorpheusBattery -x <file>`. Without this key, no further updates can be shipped.
 - Increase the build number (`CURRENT_PROJECT_VERSION`) before every release, Sparkle compares it.
-- To distribute the app, sign it with "Developer ID Application" and notarize it.
+- `Tools/release.sh` builds, signs (including libimobiledevice and Sparkle), notarizes, staples and zips the app. Then add the entry to `appcast.xml` and upload the ZIP as a GitHub release. Once: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
 ### App icon
 
