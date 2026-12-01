@@ -196,3 +196,20 @@
 "charging" = "正在充電";
 "Battery Alert…" = "電量提醒…";
 "Debug" = "除錯";
+
+/* Info-Fenster */
+"About %@" = "關於 %@";
+"Version %@ (Build %@)" = "版本 %@ (建置 %@)";
+"The battery level of all your devices at a glance: in the menu bar, in the Dock and in widgets." = "一眼查看所有裝置的電量: 在選單列、Dock 和小工具中.";
+"All your devices" = "所有裝置";
+"iPhone, iPad, Watch, AirPods and more" = "iPhone、iPad、手錶、AirPods 等";
+"Logitech too" = "也支援羅技";
+"MX keyboards and mice via receiver" = "透過接收器連接的 MX 鍵盤和滑鼠";
+"Alerts in time" = "及時提醒";
+"Before a battery runs empty" = "在電池耗盡之前";
+"1 device found" = "發現 1 台裝置";
+"%lld devices found" = "發現 %lld 台裝置";
+"Lowest battery: %@ with %lld %%" = "電量最低: %@, %lld%%";
+"AirBattery by lihaoyun6" = "lihaoyun6 的 AirBattery";
+"Source code" = "原始碼";
+"License" = "授權條款";

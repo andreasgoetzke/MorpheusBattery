@@ -4,3 +4,4 @@
 */
 "NSBluetoothAlwaysUsageDescription" = "MorpheusBattery nutzt Bluetooth, um den Akkustand deiner Geräte in der Nähe zu lesen.";
 "NSLocalNetworkUsageDescription" = "MorpheusBattery nutzt das lokale Netzwerk, um den Akkustand deiner Geräte zu lesen.";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. Basiert auf AirBattery © 2024–2025 lihaoyun6. Lizenz: AGPL-3.0.";

@@ -42,6 +42,11 @@ struct MorpheusBatteryApp: App {
         Settings {
             SettingsView()
         }
+        .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About MorpheusBattery") { openAboutPanel() }
+            }
+        }
     }
 }
 

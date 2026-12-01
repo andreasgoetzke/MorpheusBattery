@@ -280,8 +280,7 @@ struct BlurView: NSViewRepresentable {
 }
 
 func openAboutPanel() {
-    NSApp.activate(ignoringOtherApps: true)
-    NSApp.orderFrontStandardAboutPanel(nil)
+    AboutWindowController.shared.show()
 }
 
 func openSettingPanel() {

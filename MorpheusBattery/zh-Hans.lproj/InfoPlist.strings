@@ -7,3 +7,4 @@
 */
 "NSBluetoothAlwaysUsageDescription" = "MorpheusBattery使用蓝牙来获取周边设备的电池信息";
 "NSLocalNetworkUsageDescription" = "MorpheusBattery会通过局域网络来获取周边设备的电池信息";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. 基于 lihaoyun6 的 AirBattery © 2024–2025. 许可协议: AGPL-3.0.";

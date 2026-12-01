@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D0A1C0DE0000000000000022 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000021 /* AboutView.swift */; };
 		D0A1C0DE0000000000000014 /* DevicesWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000013 /* DevicesWindow.swift */; };
 		D0A1C0DE0000000000000012 /* DeviceMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000011 /* DeviceMenu.swift */; };
 		D0A1C0DE0000000000000004 /* LogitechBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0A1C0DE0000000000000003 /* LogitechBattery.swift */; };
@@ -120,6 +121,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D0A1C0DE0000000000000021 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000013 /* DevicesWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesWindow.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000011 /* DeviceMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMenu.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000005 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = de; path = de.lproj/Credits.rtf; sourceTree = "<group>"; };
@@ -357,6 +359,7 @@
 				1841D4802AAA28880022A1BE /* SettingsView.swift */,
 				D0A1C0DE0000000000000011 /* DeviceMenu.swift */,
 				D0A1C0DE0000000000000013 /* DevicesWindow.swift */,
+				D0A1C0DE0000000000000021 /* AboutView.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -569,6 +572,7 @@
 				185E382D2C2733B9005578EC /* BTDBattery.swift in Sources */,
 				D0A1C0DE0000000000000004 /* LogitechBattery.swift in Sources */,
 				D0A1C0DE0000000000000014 /* DevicesWindow.swift in Sources */,
+				D0A1C0DE0000000000000022 /* AboutView.swift in Sources */,
 				D0A1C0DE0000000000000012 /* DeviceMenu.swift in Sources */,
 				18347DCE2B88417500A78DF6 /* BatteryView.swift in Sources */,
 				18347DCA2B882C6500A78DF6 /* MagicBattery.swift in Sources */,
@@ -664,7 +668,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSBackgroundOnly = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 lihaoyun6. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Andreas Goetzke. Based on AirBattery © 2024–2025 lihaoyun6. Licensed under AGPL-3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -698,7 +702,7 @@
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_LSBackgroundOnly = YES;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 lihaoyun6. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Andreas Goetzke. Based on AirBattery © 2024–2025 lihaoyun6. Licensed under AGPL-3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -852,7 +856,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "MorpheusBattery uses Bluetooth to collect battery information from peripheral devices.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 lihaoyun6. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Andreas Goetzke. Based on AirBattery © 2024–2025 lihaoyun6. Licensed under AGPL-3.0.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "MorpheusBattery will collect battery information through the local network.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -886,7 +890,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "MorpheusBattery uses Bluetooth to collect battery information from peripheral devices.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 lihaoyun6. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Andreas Goetzke. Based on AirBattery © 2024–2025 lihaoyun6. Licensed under AGPL-3.0.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "MorpheusBattery will collect battery information through the local network.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -948,7 +952,7 @@
 				INFOPLIST_FILE = widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = widget;
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 lihaoyun6. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Andreas Goetzke. Based on AirBattery © 2024–2025 lihaoyun6. Licensed under AGPL-3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -982,7 +986,7 @@
 				INFOPLIST_FILE = widget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = widget;
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2024 lihaoyun6. All rights reserved.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Andreas Goetzke. Based on AirBattery © 2024–2025 lihaoyun6. Licensed under AGPL-3.0.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

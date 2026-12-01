@@ -216,3 +216,20 @@
 "%@, %lld percent" = "%@, %lld Prozent";
 "charging" = "lädt";
 "Battery Alert…" = "Akku-Hinweis…";
+
+/* Info-Fenster */
+"About %@" = "Über %@";
+"Version %@ (Build %@)" = "Version %@ (Build %@)";
+"The battery level of all your devices at a glance: in the menu bar, in the Dock and in widgets." = "Der Akkustand all deiner Geräte auf einen Blick: in der Menüleiste, im Dock und in Widgets.";
+"All your devices" = "Alle Geräte";
+"iPhone, iPad, Watch, AirPods and more" = "iPhone, iPad, Watch, AirPods und mehr";
+"Logitech too" = "Auch Logitech";
+"MX keyboards and mice via receiver" = "MX-Tastaturen und -Mäuse am Empfänger";
+"Alerts in time" = "Rechtzeitig Bescheid";
+"Before a battery runs empty" = "Bevor ein Akku leer ist";
+"1 device found" = "1 Gerät gefunden";
+"%lld devices found" = "%lld Geräte gefunden";
+"Lowest battery: %@ with %lld %%" = "Am niedrigsten: %@ mit %lld %%";
+"AirBattery by lihaoyun6" = "AirBattery von lihaoyun6";
+"Source code" = "Quellcode";
+"License" = "Lizenz";
