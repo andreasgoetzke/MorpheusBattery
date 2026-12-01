@@ -134,6 +134,7 @@ struct NearbilityView: View {
     @AppStorage("readPencil") var readPencil = false
     @AppStorage("readIDevice") var readIDevice = true
     @AppStorage("readBTHID") var readBTHID = true
+    @AppStorage("readLogitech") var readLogitech = true
     @AppStorage("updateInterval") var updateInterval = 1
     @AppStorage("twsMerge") var twsMerge = 5
     
@@ -147,6 +148,11 @@ struct NearbilityView: View {
                 SToggle("Discover BT and BLE devices", isOn: $readBTDevice, tips: "Get the battery usage of some Bluetooth peripherals like mouse, keyboard, headphone or etc.\n\nIf some of your device is not shown, try enabling \"Discover more BT devices\" or \"Discover more BLE devices\"")
                 Divider().opacity(0.5)
                 SToggle("Discover more BT devices", isOn: $readBTHID, tips: "Get the battery usage of more third-party Bluetooth devices\n\nBattery data will be updated when devices are reconnected to the Mac or the Mac wakes up.")
+                Divider().opacity(0.5)
+                SToggle("Discover Logitech devices", isOn: $readLogitech, tips: "Get the battery usage of Logitech keyboards and mice, e.g. MX Keys S or MX Master 4, connected via Logi Bolt receiver, Unifying receiver or Bluetooth.")
+                    .onChange(of: readLogitech) { newValue in
+                        if newValue { LogitechBattery.shared.scanDevices() }
+                    }
                 Divider().opacity(0.5)
                 SToggle("Discover more BLE devices", isOn: $readBLEDevice, tips: "Try to get the battery usage of any Bluetooth device that MorpheusBattery can find\n\nWARNING: This is a BETA feature and may cause unexpected errors!")
                     .foregroundColor(.orange)

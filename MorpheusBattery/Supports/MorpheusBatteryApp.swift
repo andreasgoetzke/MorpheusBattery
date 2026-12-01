@@ -185,6 +185,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 "hideLevel": 90,
                 "nearCast": false,
                 "readBTHID": true,
+                "readLogitech": true,
                 "whitelistMode": false,
                 "neverRemindMe": [String]()
             ]
@@ -241,6 +242,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         btdBattery.startScan()
         MagicBattery.shared.startScan()
         IDeviceBattery.shared.startScan()
+        LogitechBattery.shared.startScan()
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             MorpheusBatteryModel.writeData()
@@ -316,6 +318,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     }
     
     @objc func onDisplayWake() {
+        // Logitech-Geräte melden sich nach dem Aufwachen erst wieder beim Empfänger an
+        DispatchQueue.main.asyncAfter(deadline: .now() + 10) { LogitechBattery.shared.scanDevices() }
         if readBTHID {
             DispatchQueue.global().asyncAfter(deadline: .now() + 10) {
                 LogReader.shared.run(.wake)
