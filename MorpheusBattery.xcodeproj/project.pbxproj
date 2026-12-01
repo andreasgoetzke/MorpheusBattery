@@ -55,7 +55,6 @@
 		18892AA32B82F09C0017377E /* InternalBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1841D47C2AAA20F80022A1BE /* InternalBattery.swift */; };
 		1895851B2B724DCD00108E5C /* IDeviceBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1895851A2B724DCD00108E5C /* IDeviceBattery.swift */; };
 		189BD5E92BDE69660056D06C /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 189BD5EB2BDE69660056D06C /* InfoPlist.strings */; };
-		18A0A9CB2AAE07EA00975B81 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 18A0A9CD2AAE07EA00975B81 /* Credits.rtf */; };
 		18B8E5C62B8329C500A20D03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1841D4522AA6071D0022A1BE /* Assets.xcassets */; };
 		18B8E5C72B83C32100A20D03 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 1841D47A2AA8DEF20022A1BE /* Localizable.strings */; };
 		18B8E5C92B83C9AD00A20D03 /* BatteryWidget2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B8E5C82B83C9AD00A20D03 /* BatteryWidget2.swift */; };
@@ -124,7 +123,6 @@
 		D0A1C0DE0000000000000021 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000013 /* DevicesWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicesWindow.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000011 /* DeviceMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMenu.swift; sourceTree = "<group>"; };
-		D0A1C0DE0000000000000005 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = de; path = de.lproj/Credits.rtf; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000006 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000007 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000003 /* LogitechBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogitechBattery.swift; sourceTree = "<group>"; };
@@ -170,14 +168,11 @@
 		18892A8F2B81F8320017377E /* BatteryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryWidget.swift; sourceTree = "<group>"; };
 		18892A952B81F8330017377E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		18892A962B81F8330017377E /* widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = widget.entitlements; sourceTree = "<group>"; };
-		1893984B2DF73D6800E7C32E /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = "zh-Hant"; path = "zh-Hant.lproj/Credits.rtf"; sourceTree = "<group>"; };
 		1893984C2DF73D8100E7C32E /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		1893984D2DF73DF000E7C32E /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		1895851A2B724DCD00108E5C /* IDeviceBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDeviceBattery.swift; sourceTree = "<group>"; };
 		189BD5EA2BDE69660056D06C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
-		18A0A9CC2AAE07EA00975B81 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = "zh-Hans"; path = "zh-Hans.lproj/Credits.rtf"; sourceTree = "<group>"; };
 		18B8E5C82B83C9AD00A20D03 /* BatteryWidget2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryWidget2.swift; sourceTree = "<group>"; };
-		18C7CFDE2AAF842E005898EF /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = Base; path = Base.lproj/Credits.rtf; sourceTree = "<group>"; };
 		18EF7E622C1414A50065A9E1 /* BatteryWidget3.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryWidget3.swift; sourceTree = "<group>"; };
 		18F615F22B763DD800873AA4 /* BLEBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEBattery.swift; sourceTree = "<group>"; };
 		18F615F82B76439300873AA4 /* MorpheusBatteryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorpheusBatteryModel.swift; sourceTree = "<group>"; };
@@ -275,7 +270,6 @@
 				184ADEFF2DDB6C9F004791F0 /* Supports */,
 				18F615F72B763FC900873AA4 /* ViewModel */,
 				18F615F62B763FAB00873AA4 /* BatteryInfo */,
-				18A0A9CD2AAE07EA00975B81 /* Credits.rtf */,
 				D0A1C0DE0000000000000001 /* AppIcon.icon */,
 				1841D4522AA6071D0022A1BE /* Assets.xcassets */,
 				186671CC2B791CF700D4D27B /* Info.plist */,
@@ -524,7 +518,6 @@
 				184ADF0B2DDB6C9F004791F0 /* Scriptable.sdef in Resources */,
 				D0A1C0DE0000000000000002 /* AppIcon.icon in Resources */,
 				18E8A8DB2DDB8D4E002E9A4B /* Assets.xcassets in Resources */,
-				18A0A9CB2AAE07EA00975B81 /* Credits.rtf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -635,17 +628,6 @@
 			);
 			name = InfoPlist.strings;
 			path = MorpheusBattery;
-			sourceTree = "<group>";
-		};
-		18A0A9CD2AAE07EA00975B81 /* Credits.rtf */ = {
-			isa = PBXVariantGroup;
-			children = (
-				18A0A9CC2AAE07EA00975B81 /* zh-Hans */,
-				18C7CFDE2AAF842E005898EF /* Base */,
-				1893984B2DF73D6800E7C32E /* zh-Hant */,
-				D0A1C0DE0000000000000005 /* de */,
-			);
-			name = Credits.rtf;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
