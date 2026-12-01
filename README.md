@@ -1,63 +1,110 @@
-# 
 <p align="center">
-<img src="./MorpheusBattery/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="200" height="200" />
+<img src="./MorpheusBattery/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="160" height="160" alt="App-Symbol von MorpheusBattery" />
+</p>
+
 <h1 align="center">MorpheusBattery</h1>
-<h3 align="center">Get battery usage of all devices on Mac and show them on the Dock / StatusBar / Widgets!<br><a href="./README_zh.md">[中文版本]</a><br>Fork of <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> by lihaoyun6</h3> 
-</p>
 
-## Screenshots
+<p align="center">Der Akkustand all deiner Geräte auf einen Blick: in der Menüleiste, im Dock und in Widgets.<br>
+Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> von lihaoyun6.</p>
+
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./img/preview_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./img/preview.png">
-  <img alt="QuickRecorder Screenshots" src="./img/preview.png" width="840"/>
-</picture>
+<img src="./img/menu.png" width="420" alt="Geräte-Menü in der Menüleiste" />
+<img src="./img/devices-window.png" width="380" alt="Fenster „Geräte“" />
 </p>
 
-## Installation and Usage
-### System Requirements:
-- macOS 15.0 and Later  
+## Was MorpheusBattery kann
 
-### Installation:
-Download the latest installation file [here](../../releases/latest).  
+- **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
+- **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
+- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, in der Menüleiste anzeigen, Namen kopieren, ausblenden.
+- **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit.
+- **Widgets** für den Schreibtisch und die Mitteilungszentrale.
+- **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt.
+- **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
+- **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
+- **Deutsch, Englisch und Chinesisch.** Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
 
-### Usage: 
-- After MorpheusBattery is started, it will be displayed on both the Dock and the status bar by default, or only one of them (can be configured)  
+<p align="center">
+<img src="./img/settings-general.png" width="400" alt="Einstellungen, Bereich Allgemein" />
+<img src="./img/settings-devices.png" width="400" alt="Einstellungen, Bereich Geräte" />
+</p>
 
-- MorpheusBattery will automatically search for all devices supported by the **"Nearbility Engine"** without manual configuration.  
-- Click the Dock icon / status bar icon, or add a widget to view the battery usage of your devices.  
-- You can also use the **"Nearcast"** feature to check the battery usage of other Macs and their peripherals in the LAN at any time.  
-- You can also change the status bar icon to a real-time battery icon in preferences, just like the one that comes with the system.  
-- If necessary, you can hide certain devices in the Dock menu or status bar menu, and unhide them at any time.  
+## Voraussetzungen
 
-## Q&A
-**1. Why is my iPhone / iPad / Apple Watch not showing up?**
-> Please make sure the iPhone / iPad has trusted this Mac ***(and connected the Mac with a data cable at least once while MorpheusBattery is running to pair)***. Then just make sure it is on the same LAN as the Mac.  
+- macOS 15 oder neuer
+- Für iPhone, iPad und Apple Watch: Die Geräte müssen diesem Mac vertrauen (siehe unten).
 
-**2. Does my Apple Watch need to be pre-connected?**
-> No, when MorpheusBattery detects a paired iPhone via WiFi or USB, it will automatically read the battery data of the Apple Watch paired with it **(iPhone discovered via Bluetooth does not support reading the watch battery!)** 
+## Installieren
 
-**3. Why do some device name have a ⚠️ symbol?**
-> If this symbol appears, it means that the device has not updated its battery information for more than ten minutes, and may be offline or turned off.  
+Ein fertiges Release gibt es noch nicht. Bis dahin baust du die App selbst:
 
-**4. My iPhone is not connected to WiFi, can I get the battery info?**
-> Please install MorpheusBattery v1.1.2 or higher, enable the **`iPhone / iPad(Cellular) over BT`** in the preferences, and keep the device's Bluetooth turned on ***(Only supports iPhone or cellular iPad!)***  
+```sh
+git clone https://github.com/andreasgoetzke/MorpheusBattery.git
+cd MorpheusBattery
+open MorpheusBattery.xcodeproj
+```
 
-**5. Why does MorpheusBattery need Bluetooth permission?**
-> MorpheusBattery needs Bluetooth to capture packets from peripheral devices in order to parse their battery information.  
+1. In Xcode bei den Zielen „MorpheusBattery“, „MorpheusBatteryHelper“ und „MorpheusBatteryWidgetExtension“ unter Signing & Capabilities dein eigenes Team eintragen.
+2. Bauen und die App nach `/Applications` kopieren. Der Login-Helfer und die Widgets funktionieren nur von dort zuverlässig.
+3. MorpheusBattery starten und in den Einstellungen „Beim Anmelden öffnen“ einschalten.
 
-## Donate
-<img src="./img/donate.png" width="350"/>
+## iPhone, iPad und Apple Watch einrichten
 
-## Thanks
-[libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) @libimobiledevice  
-> MorpheusBattery uses executable files and runtime libraries compiled from libimobiledevice based on version `73b6fd1`. Feel free to compile and replace them if in doubt.
+MorpheusBattery liest den Akkustand von iPhone und iPad über das lokale Netzwerk. Dafür muss jedes Gerät einmal diesem Mac vertrauen:
 
-[comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) @nikias  
-> MorpheusBattery uses executable files compiled based on this source code. Feel free to compile and replace them if in doubt.  
+1. Das iPhone per Kabel an den Mac anschließen, entsperren und „Diesem Computer vertrauen“ bestätigen.
+2. Im Finder in der Seitenleiste auf das iPhone klicken und unter „Allgemein“ „Dieses iPhone anzeigen, wenn WLAN verbunden ist“ einschalten.
+3. Für das iPad dasselbe wiederholen.
 
-[MultipeerKit](https://github.com/insidegui/MultipeerKit) @insidegui  
-> MorpheusBattery uses MultipeerKit for symmetric multi-end communication within the LAN  
+Danach erscheinen die Geräte auch ohne Kabel, solange sie im selben Netzwerk sind. Die Apple Watch liest MorpheusBattery über das gekoppelte iPhone mit.
 
-[ChatGPT](https://chat.openai.com) @OpenAI  
-> Some of the code in this project is generated or refactored by ChatGPT.  
+## Fragen und Antworten
+
+**Mein iPhone oder iPad fehlt.**
+Prüfe, ob das Gerät diesem Mac vertraut und im selben Netzwerk ist (siehe oben). iPhone und iPad mit Mobilfunk lassen sich zusätzlich per Bluetooth finden. Das schaltest du unter Einstellungen › Geräte ein.
+
+**Ein Gerät zeigt „Vor 12 Min. aktualisiert“.**
+Der letzte Wert ist älter als zehn Minuten. Das Gerät ist dann meist ausgeschaltet, schläft oder ist außer Reichweite.
+
+**Meine Logitech-Maus oder -Tastatur fehlt.**
+Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet sein. Unterstützt werden Geräte mit HID++ 2.0 am Logi-Bolt- oder Unifying-Empfänger. Nach dem Aufwachen des Mac dauert es etwa zehn Sekunden, bis die Werte wieder da sind.
+
+**Warum braucht MorpheusBattery Bluetooth?**
+Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest diese Werte, es verbindet sich nicht mit fremden Geräten.
+
+**Wie nutze ich den Befehl im Terminal?**
+Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren“ klicken. Danach zeigt `morpheusbattery` alle Geräte an. `morpheusbattery --json` oder `--csv` liefert sie maschinenlesbar.
+
+## Für Entwickler
+
+### Updates veröffentlichen (Sparkle)
+
+- Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, eingetragen in `MorpheusBattery/Info.plist` zusammen mit dem öffentlichen EdDSA-Schlüssel.
+- Der private Schlüssel liegt im Anmelde-Schlüsselbund, Konto „MorpheusBattery“. Signieren mit `sign_update --account MorpheusBattery <Datei>` oder `generate_appcast --account MorpheusBattery <Ordner>`. Sichern mit `generate_keys --account MorpheusBattery -x <Datei>`. Ohne diesen Schlüssel lassen sich keine Updates mehr ausliefern.
+- Vor jedem Release die Build-Nummer (`CURRENT_PROJECT_VERSION`) erhöhen, Sparkle vergleicht sie.
+- Für die Weitergabe muss die App mit „Developer ID Application“ signiert und notarisiert sein.
+
+### App-Symbol
+
+`swift Tools/AppIcon.swift` zeichnet das App-Symbol neu: die Ebenen für `MorpheusBattery/AppIcon.icon` (macOS 26 und neuer) und die flachen Fassungen in `AppIcon.appiconset` für ältere Versionen.
+
+## Über MorpheusBattery
+
+<p align="center">
+<img src="./img/about.png" width="420" alt="Info-Fenster von MorpheusBattery" />
+</p>
+
+MorpheusBattery basiert auf [AirBattery](https://github.com/lihaoyun6/AirBattery) von **lihaoyun6**. Danke für die Grundlage.
+
+Weitere verwendete Projekte:
+
+- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): Programme und Bibliotheken für die Verbindung zu iPhone und iPad (Stand `73b6fd1`).
+- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) von nikias: liest den Akkustand der Apple Watch über das iPhone.
+- [MultipeerKit](https://github.com/insidegui/MultipeerKit) von insidegui: Nearcast im lokalen Netzwerk.
+- [Sparkle](https://sparkle-project.org): Updates.
+
+## Lizenz
+
+© 2026 Andreas Goetzke. Basiert auf AirBattery © 2024–2025 lihaoyun6.
+
+Veröffentlicht unter der [GNU Affero General Public License 3.0](LICENSE).
