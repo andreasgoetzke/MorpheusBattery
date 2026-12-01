@@ -118,6 +118,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D0A1C0DE0000000000000005 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; name = de; path = de.lproj/Credits.rtf; sourceTree = "<group>"; };
+		D0A1C0DE0000000000000006 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000000007 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000003 /* LogitechBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogitechBattery.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		180A51B72B84DC3700CF2D15 /* libimobiledevice */ = {isa = PBXFileReference; lastKnownFileType = folder; name = libimobiledevice; path = MorpheusBattery/libimobiledevice; sourceTree = "<group>"; };
@@ -470,6 +473,7 @@
 				Base,
 				"zh-Hans",
 				"zh-Hant",
+				de,
 			);
 			mainGroup = 1841D4422AA6071C0022A1BE;
 			packageReferences = (
@@ -605,6 +609,7 @@
 			children = (
 				1841D47B2AA8DF0B0022A1BE /* zh-Hans */,
 				1893984D2DF73DF000E7C32E /* zh-Hant */,
+				D0A1C0DE0000000000000007 /* de */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -614,6 +619,7 @@
 			children = (
 				189BD5EA2BDE69660056D06C /* zh-Hans */,
 				1893984C2DF73D8100E7C32E /* zh-Hant */,
+				D0A1C0DE0000000000000006 /* de */,
 			);
 			name = InfoPlist.strings;
 			path = MorpheusBattery;
@@ -625,6 +631,7 @@
 				18A0A9CC2AAE07EA00975B81 /* zh-Hans */,
 				18C7CFDE2AAF842E005898EF /* Base */,
 				1893984B2DF73D6800E7C32E /* zh-Hant */,
+				D0A1C0DE0000000000000005 /* de */,
 			);
 			name = Credits.rtf;
 			sourceTree = "<group>";
