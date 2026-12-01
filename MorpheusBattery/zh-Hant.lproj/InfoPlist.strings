@@ -1,0 +1,9 @@
+/* 
+  InfoPlist.strings
+  MorpheusBattery
+
+  Created by apple on 2024/2/11.
+  
+*/
+"NSBluetoothAlwaysUsageDescription" = "MorpheusBattery使用藍芽來獲取周邊裝置的電池資訊";
+"NSLocalNetworkUsageDescription" = "MorpheusBattery會透過區域網絡來獲取周邊裝置的電池資訊";

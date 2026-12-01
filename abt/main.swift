@@ -10,8 +10,8 @@ import ArgumentParser
 
 let fd = FileManager.default
 let ud = UserDefaults.standard
-let key = "com.lihaoyun6.AirBattery.widget"
-let ncFolder = fd.urls(for: .libraryDirectory, in: .userDomainMask).first!.appendingPathComponent("Containers/\(AirBatteryModel.key)/Data/Documents/NearcastData")
+let key = "de.morpheusbattery.app.widget"
+let ncFolder = fd.urls(for: .libraryDirectory, in: .userDomainMask).first!.appendingPathComponent("Containers/\(MorpheusBatteryModel.key)/Data/Documents/NearcastData")
 
 extension Device {
     func toItem() -> item {
@@ -69,11 +69,11 @@ struct airbattery: ParsableCommand {
             NSWorkspace.shared.open(url, configuration: config)
         }
         usleep(500000)
-        var devices = AirBatteryModel.readData()
+        var devices = MorpheusBatteryModel.readData()
         if nearcast {
             let allNearcast = getFiles(withExtension: "json", in: ncFolder)
             for jsonUrl in allNearcast {
-                devices += AirBatteryModel.ncGetAll(url: jsonUrl, fromWidget: true)
+                devices += MorpheusBatteryModel.ncGetAll(url: jsonUrl, fromWidget: true)
             }
         }
         let items: [item] = devices.map { $0.toItem() }
