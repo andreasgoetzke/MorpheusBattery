@@ -88,7 +88,13 @@ func accessibilityText(_ d: Device) -> String {
 }
 
 func deviceIconImage(_ d: Device, size: CGFloat = 16) -> NSImage? {
-    guard let image = NSImage(named: getDeviceIcon(d))?.resized(to: NSSize(width: size, height: size)) else { return nil }
+    guard let icon = NSImage(named: getDeviceIcon(d))?.resized(to: NSSize(width: size, height: size)) else { return nil }
+    // Mittig in ein festes Quadrat, damit die Gerätenamen im Menü bündig stehen.
+    let image = NSImage(size: NSSize(width: size, height: size), flipped: false) { rect in
+        icon.draw(in: NSRect(x: (rect.width - icon.size.width) / 2, y: (rect.height - icon.size.height) / 2,
+                             width: icon.size.width, height: icon.size.height))
+        return true
+    }
     image.isTemplate = true
     return image
 }
@@ -224,6 +230,8 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
     private func deviceItem(_ d: Device, remote: Bool) -> NSMenuItem {
         let item = NSMenuItem(title: d.deviceName, action: nil, keyEquivalent: "")
         item.image = deviceIconImage(d)
+        // Ab macOS 27 blendet AppKit Bilder in Menüpunkten sonst aus.
+        if #available(macOS 27.0, *) { item.preferredImageVisibility = .visible }
         item.attributedTitle = deviceTitle(d)
         item.setAccessibilityLabel(accessibilityText(d))
         if d.deviceID == "@MacInternalBattery" {
