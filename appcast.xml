@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.1</title>
+            <pubDate>Wed, 02 Dec 2026 02:51:36 +0100</pubDate>
+            <sparkle:version>171</sparkle:version>
+            <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Gerätesymbole im Menü werden unter macOS 27 wieder angezeigt</li>
+                <li>Gerätenamen im Menü stehen bündig untereinander</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.1/MorpheusBattery-1.7.1.zip" sparkle:edSignature="9r7dRLimf1vhbGuw9kD0XvKAZnCUGmm9yLr8FM6gYqBCdP9cicokYtIcVcLsKmAy4Zid+GEY0eA4NiD6ZPZwCw==" length="10681950" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.0</title>
             <pubDate>Tue, 01 Dec 2026 04:45:31 +0100</pubDate>
             <sparkle:version>170</sparkle:version>
