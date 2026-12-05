@@ -81,25 +81,9 @@ class BTDBattery {
             if connected.contains(mac) {
                 if let index = allDevices.firstIndex(of: name) { allDevices[index] = name } else { allDevices.append(name) }
                 MorpheusBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: isoFormatter.date(from: time)?.timeIntervalSince1970 ?? 0.0))
-            }/* else {
-                if let index = allDevices.firstIndex(of: name) { allDevices.remove(at: index) }
-                MorpheusBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date(timeIntervalSince1970: 0).timeIntervalSince1970))
-            }*/
         }
-        
-        /*guard let result = process(path: "\(Bundle.main.resourcePath!)/hidpp/bin/hidpp-list-devices", arguments: []) else { return }
-        let devices = result.components(separatedBy: "\n")
-        for device in devices {
-            if let json = try? JSONSerialization.jsonObject(with: Data(device.utf8), options: []) as? [String: Any] {
-                if var name = json["name"] as? String, let pid = json["pid"] as? String,
-                   let status = json["status"] as? Int, let level = json["level"] as? Int {
-                    if name == "" { name = getDeviceName("0x\(pid.uppercased())", "Logitech Device") }
-                    let type = getDeviceTypeWithPID("0x\(pid.uppercased())", "hid")
-                    if !(status == 1 && level == 0) {
-                        MorpheusBatteryModel.updateDevice(Device(deviceID: pid, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: deviceName, lastUpdate: Date().timeIntervalSince1970))
                     }
-                }
-            }
-        }*/
+
+        
     }
 }

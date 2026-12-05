@@ -68,11 +68,7 @@ struct LargeWidgetView2: View {
                                     Text("\(item.batteryLevel)%") .font(.system(size: 11))
                                 }
                                 
-                                /*Image(getBatteryIcon(item))
-                                 .resizable()
-                                 .aspectRatio(contentMode: .fit)
-                                 .frame(width: 20, height: 20, alignment: .center)
-                                 */
+                                
                                 BatteryView(item: item)
                                     .scaleEffect(0.76)
                             }
@@ -166,7 +162,6 @@ struct doubleRowBatteryWidgetEntryView: View {
                                         Image(getDeviceIcon(item))
                                             .resizable()
                                             .aspectRatio(contentMode: .fit)
-                                            //sf.foregroundColor(.blackWhite)
                                             .frame(width: 26, height: 26, alignment: .center)
                                         
                                         if item.isCharging != 0 {
@@ -223,7 +218,6 @@ struct doubleRowBatteryWidgetEntryView: View {
                                         Image(getDeviceIcon(item))
                                             .resizable()
                                             .aspectRatio(contentMode: .fit)
-                                            //.foregroundColor(.blackWhite)
                                             .frame(width: 26, height: 26, alignment: .center)
                                         
                                         if item.isCharging != 0 {

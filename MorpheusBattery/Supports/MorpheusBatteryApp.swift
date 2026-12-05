@@ -51,7 +51,6 @@ struct MorpheusBatteryApp: App {
 }
 
 class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotificationCenterDelegate {
-    //static let shared = AppDelegate()
     @AppStorage("showOn") var showOn = "sbar"
     @AppStorage("machineType") var machineType = "mac"
     @AppStorage("deviceName") var deviceName = "Mac"
@@ -73,7 +72,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     @AppStorage("alertLevel") var alertLevel = 10
     @AppStorage("fullyLevel") var fullyLevel = 100
     
-    //var statusMenu: NSMenu = NSMenu()
     var startTime = Date()
     let nc = NSWorkspace.shared.notificationCenter
     
@@ -146,7 +144,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         nc.addObserver(self, selector: #selector(onDisplayWake), name: NSWorkspace.screensDidWakeNotification, object: nil)
         IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceIsConnected(notification:fromDevice:)))
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURLEvent(_:replyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
-        //if let window = NSApplication.shared.windows.first { window.close() }
         launchAtLogin = NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == "de.morpheusbattery.helper" }
         print("⚙️ Launch MorpheusBattery at login = \(launchAtLogin)")
         print("⚙️ Icon mode = \(showOn)")
@@ -170,10 +167,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             WidgetCenter.shared.reloadAllTimelines()
         }
         
-        //menu.delegate = self
-        //statusMenu.delegate = self
         statusBarItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        //statusBarItem.menu = statusMenu
         if let button = statusBarItem.button {
             button.target = self
             let ib = getPowerState()
@@ -249,11 +243,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             if now.timeIntervalSince(startTime) >= 10 {
                 if let name = device.name, let macAdd = device.addressString {
                     if MorpheusBatteryModel.checkIfBlocked(name: name) { return }
-                    //if let prefix = getFirstNCharacters(of: macAdd, count: 8) {
                         print("ℹ️ \(name) (\(macAdd)) connected")
                         DispatchQueue.global(qos: .background).async {
                             usleep(2500000)
-                            //if !appleMacPrefix.contains(prefix) {
                             if !device.isAppleDevice {
                                 SPBluetoothDataModel.shared.refeshData { _ in
                                     LogReader.shared.run(.connect)
@@ -270,7 +262,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                                 }
                             }
                         }
-                    //}
                 }
             }
         }
@@ -294,14 +285,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
     }
      
-    @objc func openAbout() {
-        openAboutPanel()
-    }
-    
-    @objc func openSetting() {
-        openSettingPanel()
-    }
-    
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
         dockMenu.rebuild()
         return dockMenu.menu
@@ -373,30 +356,4 @@ func refeshPinnedBar(unpin: String? = nil) {
     let expNames = expItems.map({ $0.button?.toolTip ?? "" })
     DispatchQueue.main.async { for e in expItems { NSStatusBar.system.removeStatusItem(e) } }
     pinnedItems.removeAll{ expNames.contains($0.button?.toolTip ?? "") }
-}
-
-@discardableResult
-func ensureLoginItem(enabled: Bool) -> Bool {
-    let helperBundleIdentifier = "de.morpheusbattery.helper"
-    if #available(macOS 13.0, *) {
-        do {
-            if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
-            return true
-        } catch {
-            NSLog("[MorpheusBattery] SMAppService register/unregister failed: \(error.localizedDescription)")
-            return false
-        }
-    } else {
-        let ok = SMLoginItemSetEnabled(helperBundleIdentifier as CFString, enabled)
-        if !ok { NSLog("[MorpheusBattery] SMLoginItemSetEnabled failed for \(helperBundleIdentifier)") }
-        return ok
-    }
-}
-
-func registerDefaults() {
-    UserDefaults.standard.register(defaults: ["LaunchAtLogin": false])
 }

@@ -21,7 +21,6 @@ struct BatteryView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 1.5, style: .continuous))
                 }.offset(x:2)
             }
-            //.frame(width: 25.5, height: 12, alignment: .leading)
             if item.deviceID == "@MacInternalBattery" {
                 if item.acPowered {
                     Image("batt_" + ((item.isCharging != 0 || item.isCharged) ? "bolt" : "plug") + "_mask")

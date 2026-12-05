@@ -112,7 +112,6 @@ struct SimpleEntry: TimelineEntry {
     let family: WidgetFamily
     let mainApp: Bool
     let deviceName: String
-    //let configuration: Any?
 }
 
 struct batteryWidgetEntryView : View {
@@ -184,7 +183,6 @@ struct LargeWidgetView : View {
                                     Image(getDeviceIcon(item))
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                    //.foregroundColor(.blackWhite)
                                         .frame(width: 20, height: 20, alignment: .center)
                                     Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.deviceName)")
                                         .font(.system(size: 11))
@@ -198,11 +196,7 @@ struct LargeWidgetView : View {
                                         Text("\(item.batteryLevel)%") .font(.system(size: 11))
                                     }
                                     
-                                    /*Image(getBatteryIcon(item))
-                                     .resizable()
-                                     .aspectRatio(contentMode: .fit)
-                                     .frame(width: 20, height: 20, alignment: .center)
-                                     */
+                                    
                                     BatteryView(item: item)
                                         .scaleEffect(0.76)
                                 }
@@ -297,7 +291,6 @@ struct SmallWidgetView : View {
                                     Image(getDeviceIcon(item))
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                        //.foregroundColor(.blackWhite)
                                         .frame(width: 26, height: 26, alignment: .center)
                                     
                                     if item.isCharging != 0 {
@@ -353,7 +346,6 @@ struct SmallWidgetView : View {
                                     Image(getDeviceIcon(item))
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                        //.foregroundColor(.blackWhite)
                                         .frame(width: 26, height: 26, alignment: .center)
                                     
                                     if item.isCharging != 0 {
@@ -440,7 +432,6 @@ struct MediumWidgetView : View {
                                     Image(getDeviceIcon(item))
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
-                                        //.foregroundColor(.blackWhite)
                                         .frame(width: 26, height: 26, alignment: .center)
                                     
                                     if item.isCharging != 0 {
@@ -459,7 +450,6 @@ struct MediumWidgetView : View {
                                     }
                                 }
                                 .frame(width: 58, height: 58, alignment: .center)
-                                //if item.isCharging != 0 { Image("charging").offset(y:-29.2) }
                             }.compositingGroup()
                             
                             Text(item.hasBattery ? "\(item.batteryLevel)%" : "")
@@ -489,7 +479,6 @@ struct BatteryView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 1.5, style: .continuous))
                 }.offset(x:2)
             }
-            //.frame(width: 25.5, height: 12, alignment: .leading)
             if item.deviceID == "@MacInternalBattery" {
                 if item.acPowered {
                     Image("batt_" + ((item.isCharging != 0 || item.isCharged) ? "bolt" : "plug") + "_mask")

@@ -25,21 +25,16 @@ class SPBluetoothDataModel {
 class MagicBattery {
     static var shared: MagicBattery = MagicBattery()
     
-    //var scanTimer: Timer?
     @AppStorage("readBTDevice") var readBTDevice = true
-    //@AppStorage("readBTHID") var readBTHID = true
     @AppStorage("updateInterval") var updateInterval = 1
     @AppStorage("deviceName") var deviceName = "Mac"
     
     func startScan() {
-        //let interval = TimeInterval(59.0 * updateInterval)
-        //scanTimer = Timer.scheduledTimer(timeInterval: interval, target: self, selector: #selector(scanDevices), userInfo: nil, repeats: true)
         print("ℹ️ Start scanning Magic devices...")
         scanDevices()
     }
     
     @objc func scanDevices() {
-        //Thread.detachNewThread {
             if self.readBTDevice {
                 self.getIOBTBattery()
                 self.getOtherBTBattery()
@@ -48,7 +43,6 @@ class MagicBattery {
                 self.getOldMagicTrackpad()
                 self.getOldMagicMouse()
             }
-        //}
     }
     
     func findParentKey(forValue value: Any, in json: [String: Any]) -> String? {
@@ -73,7 +67,6 @@ class MagicBattery {
     }
     
     func getDeviceName(_ mac: String, _ def: String) -> String {
-        //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return def }
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any] {
             if let parent = findParentKey(forValue: mac, in: json) {
                 return parent
@@ -93,25 +86,6 @@ class MagicBattery {
                         if let id = info["device_address"] as? String,
                            let type = info["device_minorType"] as? String{
                             if id == mac { return type }
-                        }
-                    }
-                }
-            }
-        }
-        return def
-    }
-    
-    func getDeviceTypeWithPID(_ pid: String, _ def: String) -> String {
-        if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
-           let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-           let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
-            if let device_connected = SPBluetoothDataType["device_connected"] as? [Any]{
-                for device in device_connected{
-                    let d = device as! [String: Any]
-                    if let n = d.keys.first, let info = d[n] as? [String: Any] {
-                        if let id = info["device_productID"] as? String,
-                           let type = info["device_minorType"] as? String{
-                            if id == pid { return type }
                         }
                     }
                 }
@@ -232,7 +206,6 @@ class MagicBattery {
     
     func getAirpods() {
         let now = Date().timeIntervalSince1970
-        //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return }
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
         let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
@@ -307,7 +280,6 @@ class MagicBattery {
     }
     
     func getOtherBTBattery() {
-        //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return }
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
         let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
@@ -334,16 +306,12 @@ class MagicBattery {
                 let name = device.name
                 let address = device.addressString
                 let connected = device.isConnected()
-                //let usb = device.getValue(forKey: "isPluggedOverUSB") as! Bool ?? false
                 
                 if connected && !device.isAppleDevice {
                     if let battery = device.getValue(forKey: "batteryPercentSingle") as? Int, let name = name, let address = address, battery != 0 {
                         let type = getDeviceType(address.replacingOccurrences(of: "-", with: ":").uppercased(),"")
                         MorpheusBatteryModel.updateDevice(Device(deviceID: address, deviceType: type, deviceName: name, batteryLevel: battery, isCharging: 0, lastUpdate: Date().timeIntervalSince1970))
                     }
-                    //let left = device.getValue(forKey: "batteryPercentLeft") as? Int
-                    //let right = device.getValue(forKey: "batteryPercentRight") as? Int
-                    //let _case = device.getValue(forKey: "batteryPercentCase") as? Int
                 }
             }
         }

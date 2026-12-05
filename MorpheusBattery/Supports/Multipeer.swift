@@ -24,7 +24,6 @@ class MultipeerService: ObservableObject {
         transceiver = MultipeerTransceiver(configuration: configuration)
         
         // Start the transceiver
-        //transceiver.resume()
         
         // Handle received data
         transceiver.receive(Data.self) { data, peer in
@@ -51,23 +50,7 @@ class MultipeerService: ObservableObject {
                 case "trans":
                     print("Device received.")
                     return
-                    /*if let jsonString = decryptString(message.content, password: self.ncGroupID) {
-                        if let jsonData = jsonString.data(using: .utf8) {
-                            if let device = try? JSONDecoder().decode(btdDevice.self, from: jsonData) {
-                                let ret = BTTool.connect(mac: device.mac)
-                                if ret {
-                                    createNotification(title: "Device Connected".local,
-                                                       message: String(format: "%@ from %@".local, device.name, peer.name))
-                                } else {
-                                    if let message = self.createInfo(type: 254, title: "Connection Failed".local, info: String(format: "cannot connect to your device!".local, device.name), atta: device.mac) {
-                                        self.sendMessage(message, peerID: peer.id)
-                                    }
-                                }
-                            }
-                        } else {
-                            print("Failed to convert JSON string to Data.")
-                        }
-                    }*/
+
                 case "notify":
                     print("Info received.")
                     if let jsonString = decryptString(message.content, password: self.ncGroupID) {

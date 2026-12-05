@@ -60,11 +60,8 @@ class MorpheusBatteryModel {
     static let key = "de.morpheusbattery.app.widget"
     
     static func updateDevice(_ device: Device) {
-        //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
-        //if blockedItems.contains(device.deviceName) { return }
         if lock { return }
         lock = true
-        //self.Devices.removeAll(where: {blockedItems.contains($0.deviceName)})
         if let index = self.Devices.firstIndex(where: { $0.deviceName == device.deviceName }) {
             self.Devices[index] = device
         } else {
@@ -79,20 +76,6 @@ class MorpheusBatteryModel {
                 Devices[index].isHidden = true
             }
         }
-    }
-    
-    static func unhideDevice(_ name: String) {
-        for index in Devices.indices {
-            if Devices[index].deviceName == name {
-                Devices[index].isHidden = false
-            }
-        }
-    }
-    
-    static func getBlackList() -> [Device] {
-        let blackList = (ud.object(forKey: "blackList") ?? []) as! [String]
-        let devices = getAll(noFilter: true)
-        return devices.filter({ blackList.contains($0.deviceName) })
     }
     
     static func getAll(reverse: Bool = false, noFilter: Bool = false) -> [Device] {
@@ -151,7 +134,6 @@ class MorpheusBatteryModel {
     }
     
     static func writeData(){
-        //let showMac = ud.object(forKey: "showMacOnWidget") as? Bool ?? true
         let revList = ud.object(forKey: "revListOnWidget") as? Bool ?? false
         
         var devices = getAll(reverse: revList)

@@ -87,7 +87,6 @@ import CoreBluetooth
 
 class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     @AppStorage("ideviceOverBLE") var ideviceOverBLE = false
-    //@AppStorage("cStatusOfBLE") var cStatusOfBLE = false
     @AppStorage("readBTDevice") var readBTDevice = true
     @AppStorage("readBLEDevice") var readBLEDevice = false
     @AppStorage("updateInterval") var updateInterval = 1
@@ -99,8 +98,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     var bleDevicesLevel: [String:UInt8] = [:]
     var bleDevicesVendor: [String:String] = [:]
     var scanTimer: Timer?
-    //var a = 1
-    //var mfgData: Data!
     
     override init() {
         super.init()
@@ -113,7 +110,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             scan(longScan: true)
         } else {
             // 蓝牙不可用，停止扫描
-            //stopScan()
         }
     }
 
@@ -177,10 +173,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     }
     
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        //guard let name = peripheral.name else { return }
-        //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
-        //if blockedItems.contains(name) && !whitelistMode { return }
-        //if !blockedItems.contains(name) && whitelistMode { return }
         guard let services = peripheral.services else { return }
         for service in services {
             peripheral.discoverCharacteristics(nil, for: service)
@@ -188,10 +180,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     }
     
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        //guard let name = peripheral.name else { return }
-        //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
-        //if blockedItems.contains(name) && !whitelistMode { return }
-        //if !blockedItems.contains(name) && whitelistMode { return }
         guard let characteristics = service.characteristics else { return }
         var clear = true
         if service.uuid == CBUUID(string: "180F") || service.uuid == CBUUID(string: "180A") {
@@ -208,10 +196,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     
     //电量信息
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
-        //guard let name = peripheral.name else { return }
-        //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
-        //if blockedItems.contains(name) && !whitelistMode { return }
-        //if !blockedItems.contains(name) && whitelistMode { return }
         
         if characteristic.uuid == CBUUID(string: "2A19"){
             if let data = characteristic.value, let deviceName = peripheral.name {
@@ -219,10 +203,8 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 let level = Int(data[0])
                 if level > 100 { return }
                 var charging = 0
-                //if let lastLevel = bleDevicesLevel[deviceName], cStatusOfBLE {
                 if let lastLevel = bleDevicesLevel[deviceName] {
                     if level > lastLevel { charging = 1 }
-                    //if level < lastLevel { charging = 0 }
                 }
                 bleDevicesLevel[deviceName] = data[0]
                 if var device = MorpheusBatteryModel.getByName(deviceName) {
@@ -262,11 +244,9 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 if let data = characteristic.value, let vendor = data.ascii() { bleDevicesVendor[deviceName] = vendor }
             }
         }
-        //self.centralManager.cancelPeripheralConnection(peripheral)
     }
     
     func getLevel(_ name: String, _ side: String) -> UInt8{
-        //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return 255 }
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
         let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any],
@@ -284,7 +264,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     }
     
     func getType(_ name: String) -> String{
-        //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return "general_bt" }
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
         let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any],
@@ -306,7 +285,6 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
         if MorpheusBatteryModel.checkIfBlocked(name: name) { return }
         
         if let deviceName = peripheral.name{
-            //NSLog("AirPods: \(messageType) message [\(data.hexEncodedString())]")
             let now = Date().timeIntervalSince1970
             let dataHex = data.hexEncodedString()
             let index = dataHex.index(dataHex.startIndex, offsetBy: 14)
@@ -357,30 +335,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                     MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID, deviceType: "ap_case", deviceName: deviceName, deviceModel: model, batteryLevel: Int(max(rightLevel, leftLevel)), isCharging: rightCharging + leftCharging > 0 ? 1 : 0, lastUpdate: now))
                 }
             }
-            //print("Type: \(messageType), C:\(caseLevel), L:\(leftLevel), R:\(rightLevel), Flip:\(messageType == "open" ? "\(flip)" : "none")")
-            //print("Raw Data: \(data.hexEncodedString())")
         }
     }
     
-    func getPaired() -> [String]{
-        var paired:[String] = []
-        //guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) else { return paired }
-        if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
-        let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-        let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
-            if let device_connected = SPBluetoothDataType["device_connected"] as? [Any]{
-                for device in device_connected{
-                    let d = device as! [String: Any]
-                    if let key = d.keys.first { paired.append(key) }
-                }
-            }
-            if let device_connected = SPBluetoothDataType["device_not_connected"] as? [Any]{
-                for device in device_connected{
-                    let d = device as! [String: Any]
-                    if let key = d.keys.first { paired.append(key) }
-                }
-            }
-        }
-        return paired
-    }
 }

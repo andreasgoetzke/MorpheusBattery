@@ -49,16 +49,6 @@ class InternalBattery {
         }
     }
 
-    var health: Double? {
-        get {
-            if let design = self.designCapacity,
-               let current = self.maxCapacity {
-                return (Double(current) / Double(design)) * 100.0
-            }
-            return nil
-        }
-    }
-
     var timeLeft: String {
         get {
             if let isCharging = self.isCharging {
@@ -72,36 +62,12 @@ class InternalBattery {
         }
     }
 
-    var timeRemaining: Int? {
-        get {
-            if let isCharging = self.isCharging {
-                return isCharging ? self.timeToFull : self.timeToEmpty
-            }
-            return nil
-        }
-    }
 }
 
 class InternalFinder {
     private var serviceInternal: io_connect_t = 0 // io_object_t
-    private var internalChecked: Bool = false
-    private var hasInternalBattery: Bool = false
 
     public init() { }
-
-    public var batteryPresent: Bool {
-        get {
-            if !self.internalChecked {
-                let snapshot = IOPSCopyPowerSourcesInfo().takeRetainedValue()
-                let sources = IOPSCopyPowerSourcesList(snapshot).takeRetainedValue() as Array
-
-                self.hasInternalBattery = sources.count > 0
-                self.internalChecked = true
-            }
-
-            return self.hasInternalBattery
-        }
-    }
 
     fileprivate func open() {
         if #available(macOS 12, *) {
