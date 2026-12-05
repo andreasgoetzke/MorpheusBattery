@@ -3,6 +3,21 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.6</title>
+            <pubDate>Sat, 05 Dec 2026 06:08:48 +0100</pubDate>
+            <sparkle:version>176</sparkle:version>
+            <sparkle:shortVersionString>1.7.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Apple Pencil bleibt aktuell: Nach dem Schlafen des iPads verbindet sich MorpheusBattery von selbst neu</li>
+                <li>Akku-Hinweis als normales macOS-Fenster mit Schaltern, Reglern, „Abbrechen“ und „Sichern“</li>
+                <li>Ungenutzter Code aus AirBattery entfernt</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.6/MorpheusBattery-1.7.6.zip" sparkle:edSignature="e3rkJud6yfrRuh61HeQYOFuaRoIR3tepSxdRipYF9NRbN2DfisMhuzQt6KCXdlPfyyGfTQs4W5sUNTkD8u1mBw==" length="10605175" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.2</title>
             <pubDate>Sat, 05 Dec 2026 04:32:51 +0100</pubDate>
             <sparkle:version>172</sparkle:version>
