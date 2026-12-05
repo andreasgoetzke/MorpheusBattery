@@ -19,6 +19,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 ## Was MorpheusBattery kann
 
 - **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
+- **Apple Pencil:** Den Ladestand des Stifts liest MorpheusBattery über das iPad mit, an dem er gekoppelt ist, mit Namen (etwa „Apple Pencil Pro“) und Ladeanzeige.
 - **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
 - **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, in der Menüleiste anzeigen, Namen kopieren, ausblenden.
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit.
@@ -64,6 +65,10 @@ MorpheusBattery liest den Akkustand von iPhone und iPad über das lokale Netzwer
 
 Danach erscheinen die Geräte auch ohne Kabel, solange sie im selben Netzwerk sind. Die Apple Watch liest MorpheusBattery über das gekoppelte iPhone mit.
 
+### Apple Pencil
+
+Unter Einstellungen › Geräte „Apple Pencil über das iPad“ einschalten. MorpheusBattery hört dann dauerhaft beim iPad mit. iPadOS meldet den Ladestand des Stifts aber nur in bestimmten Momenten: beim Ansetzen oder Abnehmen, beim Öffnen des Batterien-Widgets oder der Einstellungen auf dem iPad. Der Stift erscheint deshalb nach dem Einschalten erst, wenn eines davon passiert ist. Danach hält MorpheusBattery den letzten Stand, solange das iPad erreichbar ist.
+
 ## Fragen und Antworten
 
 **Mein iPhone oder iPad fehlt.**
@@ -71,6 +76,9 @@ Prüfe, ob das Gerät diesem Mac vertraut und im selben Netzwerk ist (siehe oben
 
 **Ein Gerät zeigt „Vor 12 Min. aktualisiert“.**
 Der letzte Wert ist älter als zehn Minuten. Das Gerät ist dann meist ausgeschaltet, schläft oder ist außer Reichweite.
+
+**Mein Apple Pencil fehlt oder zeigt einen alten Stand.**
+Prüfe, ob „Apple Pencil über das iPad“ eingeschaltet ist und das iPad selbst angezeigt wird. Setze den Stift einmal ans iPad an oder öffne dort das Batterien-Widget, damit iPadOS seinen Stand meldet. Die Erkennung ist in Erprobung und kann den Akku des iPad etwas schneller leeren.
 
 **Meine Logitech-Maus oder -Tastatur fehlt.**
 Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet sein. Unterstützt werden Geräte mit HID++ 2.0 am Logi-Bolt- oder Unifying-Empfänger. Nach dem Aufwachen des Mac dauert es etwa zehn Sekunden, bis die Werte wieder da sind.
@@ -88,7 +96,7 @@ Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren�
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, eingetragen in `MorpheusBattery/Info.plist` zusammen mit dem öffentlichen EdDSA-Schlüssel.
 - Der private Schlüssel liegt im Anmelde-Schlüsselbund, Konto „MorpheusBattery“. Signieren mit `sign_update --account MorpheusBattery <Datei>` oder `generate_appcast --account MorpheusBattery <Ordner>`. Sichern mit `generate_keys --account MorpheusBattery -x <Datei>`. Ohne diesen Schlüssel lassen sich keine Updates mehr ausliefern.
 - Vor jedem Release die Build-Nummer (`CURRENT_PROJECT_VERSION`) erhöhen, Sparkle vergleicht sie.
-- `Tools/release.sh` baut, signiert (auch libimobiledevice und Sparkle), notarisiert, heftet und packt das ZIP. Danach den Eintrag in `appcast.xml` ergänzen und das ZIP als GitHub-Release hochladen. Einmalig: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
+- `Tools/release.sh` baut, signiert (auch libimobiledevice und Sparkle), notarisiert, heftet und packt das ZIP. Danach das ZIP als GitHub-Release mit dem Tag `vX.Y.Z` hochladen und den Eintrag in `appcast.xml` ergänzen (Signatur und Länge stehen in `build/dist/MorpheusBattery-<Version>.sparkle.txt`). Einmalig: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
 ### App-Symbol
 
@@ -128,6 +136,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 ## What MorpheusBattery does
 
 - **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Trackpad, plus Bluetooth accessories from other makers.
+- **Apple Pencil:** MorpheusBattery reads the pencil's battery level through the iPad it is paired with, showing its name (such as "Apple Pencil Pro") and whether it is charging.
 - **Logitech too:** keyboards and mice such as MX Keys S and MX Master 4 on a Logi Bolt or Unifying receiver. MorpheusBattery reads their battery level directly via Logitech's HID++ protocol, without Logi Options+.
 - **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: battery alert, show in menu bar, copy name, hide.
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions.
@@ -168,6 +177,10 @@ MorpheusBattery reads the battery level of iPhone and iPad over your local netwo
 
 After that the devices also appear without a cable, as long as they are on the same network. MorpheusBattery reads the Apple Watch through its paired iPhone.
 
+### Apple Pencil
+
+Turn on "Apple Pencil from your iPad" under Settings › Devices. MorpheusBattery then keeps listening to the iPad. iPadOS only reports the pencil's battery level at certain moments, though: when the pencil is attached or detached, or when the Batteries widget or Settings is opened on the iPad. So after turning it on, the pencil appears once one of these has happened. From then on MorpheusBattery keeps the last level as long as the iPad is reachable.
+
 ## Questions and answers
 
 **My iPhone or iPad is missing.**
@@ -175,6 +188,9 @@ Check that the device trusts this Mac and is on the same network (see above). iP
 
 **A device shows "Updated 12 min ago".**
 The last value is more than ten minutes old. The device is usually switched off, asleep or out of range.
+
+**My Apple Pencil is missing or shows an old level.**
+Check that "Apple Pencil from your iPad" is on and that the iPad itself is listed. Attach the pencil to the iPad once or open the Batteries widget there, so iPadOS reports its level. This feature is in beta and may drain the iPad's battery a little faster.
 
 **My Logitech mouse or keyboard is missing.**
 Under Settings › Devices, "Discover Logitech devices" must be on. Devices with HID++ 2.0 on a Logi Bolt or Unifying receiver are supported. After the Mac wakes up, it takes about ten seconds until the values are back.
@@ -192,7 +208,7 @@ Under Settings › General › Command Line Tool, click "Install". After that, `
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, set in `MorpheusBattery/Info.plist` together with the public EdDSA key.
 - The private key is in the login keychain, account "MorpheusBattery". Sign with `sign_update --account MorpheusBattery <file>` or `generate_appcast --account MorpheusBattery <folder>`. Back it up with `generate_keys --account MorpheusBattery -x <file>`. Without this key, no further updates can be shipped.
 - Increase the build number (`CURRENT_PROJECT_VERSION`) before every release, Sparkle compares it.
-- `Tools/release.sh` builds, signs (including libimobiledevice and Sparkle), notarizes, staples and zips the app. Then add the entry to `appcast.xml` and upload the ZIP as a GitHub release. Once: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
+- `Tools/release.sh` builds, signs (including libimobiledevice and Sparkle), notarizes, staples and zips the app. Then upload the ZIP as a GitHub release with the tag `vX.Y.Z` and add the entry to `appcast.xml` (signature and length are in `build/dist/MorpheusBattery-<version>.sparkle.txt`). Once: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
 ### App icon
 
