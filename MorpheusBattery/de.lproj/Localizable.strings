@@ -127,8 +127,8 @@
 "Save" = "Sichern";
 "Delete" = "Löschen";
 "Battery alert for" = "Akku-Hinweis für";
-"Notify me when battery charged above:" = "Benachrichtigen, wenn geladen über:";
-"Notify me when battery goes below:" = "Benachrichtigen, wenn unter:";
+"Notify me when battery charged above:" = "Benachrichtigen, wenn geladen über";
+"Notify me when battery goes below:" = "Benachrichtigen, wenn unter";
 "Displaying MorpheusBattery on the Dock will consume more power, it is better to use Menu Bar mode or Widgets." = "Im Dock braucht MorpheusBattery mehr Energie. Sparsamer sind die Menüleiste oder Widgets.";
 "Inside" = "Innen";
 "Outside" = "Außen";
@@ -233,3 +233,5 @@
 "AirBattery by lihaoyun6" = "AirBattery von lihaoyun6";
 "Source code" = "Quellcode";
 "License" = "Lizenz";
+"Play Sound" = "Ton abspielen";
+"Battery Alert for %@" = "Akku-Hinweis für „%@“";

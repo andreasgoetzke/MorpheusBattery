@@ -129,8 +129,8 @@
 "Save" = "保存";
 "Delete" = "删除";
 "Battery alert for" = "设置电量提醒";
-"Notify me when battery charged above:" = "当设备充电至高于此电量时发出通知:";
-"Notify me when battery goes below:" = "当设备放电至低于此电量时发出通知:";
+"Notify me when battery charged above:" = "当设备充电至高于此电量时发出通知";
+"Notify me when battery goes below:" = "当设备放电至低于此电量时发出通知";
 "Displaying MorpheusBattery on the Dock will consume more power, it is better to use Menu Bar mode or Widgets." = "在程序坞上显示电池信息会导致能耗增高,\n使用菜单栏模式或小组件可以降低性能占用.";
 "Inside" = "在图标内部";
 "Outside" = "在图标外部";
@@ -213,3 +213,5 @@
 "AirBattery by lihaoyun6" = "lihaoyun6 的 AirBattery";
 "Source code" = "源代码";
 "License" = "许可协议";
+"Play Sound" = "播放提示音";
+"Battery Alert for %@" = "“%@”的电量提醒";

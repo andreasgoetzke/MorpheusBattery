@@ -110,7 +110,7 @@ enum DeviceActions {
         let existing = alert(for: d)
         let start = existing ?? btAlert(name: d.deviceName, full: 80, fullOn: true, fullSound: true, low: 20, lowOn: true, lowSound: true)
         NSApp.activate(ignoringOtherApps: true)
-        AlertWindowController().showAlert(with: start, iconName: getDeviceIcon(d), onConfirm: { newAlert in
+        AlertWindowController.shared.showAlert(with: start, iconName: getDeviceIcon(d), onConfirm: { newAlert in
             var list = ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []
             list.removeAll { $0.name == d.deviceName }
             list.append(newAlert)

@@ -202,6 +202,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         let opts: ProcessInfo.ActivityOptions = [.automaticTerminationDisabled, .suddenTerminationDisabled]
         keepAliveActivity = ProcessInfo.processInfo.beginActivity(options: opts, reason: "MorpheusBattery menu bar monitoring")
+        #if DEBUG
+        // Bildschirmfoto des Akku-Hinweis-Dialogs ohne Klick
+        if CommandLine.arguments.contains("-showAlertDialog") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                AlertWindowController.shared.showAlert(
+                    with: btAlert(name: "Magic Keyboard", full: 80, fullOn: true, fullSound: true, low: 20, lowOn: true, lowSound: false),
+                    iconName: "keyboard.fill", onConfirm: { _ in })
+            }
+        }
+        #endif
 
         if readBTHID {
             // Bootstrap Enhanced HID scan incrementally with a short initial window
@@ -295,12 +305,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
         dockMenu.rebuild()
         return dockMenu.menu
-    }
-}
-
-class NNSWindow: NSWindow {
-    override var canBecomeKey: Bool {
-        return true
     }
 }
 

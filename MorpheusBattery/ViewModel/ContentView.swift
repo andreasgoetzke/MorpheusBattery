@@ -258,27 +258,6 @@ struct MultiBatteryView: View {
     }
 }
 
-struct BlurView: NSViewRepresentable {
-    
-    private let material: NSVisualEffectView.Material
-    
-    init(material: NSVisualEffectView.Material) {
-        self.material = material
-    }
-    
-    func makeNSView(context: Context) -> some NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.material = material
-        view.blendingMode = .behindWindow
-        view.state = .active
-        return view
-    }
-    
-    func updateNSView(_ nsView: NSViewType, context: Context) {
-        nsView.material = material
-    }
-}
-
 func openAboutPanel() {
     AboutWindowController.shared.show()
 }
