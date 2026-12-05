@@ -202,7 +202,7 @@ struct DevicesView: View {
                 }
                 Toggle(isOn: $readPencil) {
                     Text("Apple Pencil from your iPad")
-                    Text("Beta. May drain your iPad's battery faster.")
+                    Text("Beta. The level appears once you attach the pencil or open the Batteries widget on the iPad. May drain your iPad's battery faster.")
                 }
             }
 

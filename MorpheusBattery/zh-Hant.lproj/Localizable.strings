@@ -176,7 +176,7 @@
 "Updates when a device connects or the Mac wakes up." = "在裝置連接或 Mac 喚醒時更新.";
 "Via Logi Bolt or Unifying receiver and Bluetooth." = "透過 Logi Bolt 或 Unifying 接收器以及藍芽.";
 "Beta. Also finds devices that aren't yours. Hide them below." = "測試版. 也會發現不屬於您的裝置, 可在下方封鎖.";
-"Beta. May drain your iPad's battery faster." = "測試版. 可能會加速 iPad 電池耗盡.";
+"Beta. The level appears once you attach the pencil or open the Batteries widget on the iPad. May drain your iPad's battery faster." = "測試版。吸附 Apple Pencil 或在 iPad 上打開「電池」小工具後即顯示電量。可能會加速 iPad 電池耗盡。";
 "%lld min" = "%lld 分鐘";
 "Updating" = "更新";
 "No hidden devices" = "沒有隱藏的裝置";

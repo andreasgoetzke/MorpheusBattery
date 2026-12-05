@@ -197,7 +197,7 @@
 "Updates when a device connects or the Mac wakes up." = "Aktualisiert, wenn sich ein Gerät verbindet oder der Mac aufwacht.";
 "Via Logi Bolt or Unifying receiver and Bluetooth." = "Über Logi-Bolt- oder Unifying-Empfänger und Bluetooth.";
 "Beta. Also finds devices that aren't yours. Hide them below." = "In Erprobung. Findet auch fremde Geräte, die du unten ausblenden kannst.";
-"Beta. May drain your iPad's battery faster." = "In Erprobung. Kann den Akku des iPad schneller leeren.";
+"Beta. The level appears once you attach the pencil or open the Batteries widget on the iPad. May drain your iPad's battery faster." = "In Erprobung. Der Stand erscheint, sobald du den Stift ansetzt oder auf dem iPad das Batterien-Widget öffnest. Kann den Akku des iPad schneller leeren.";
 "%lld min" = "%lld Min.";
 "Updating" = "Aktualisierung";
 "No hidden devices" = "Keine ausgeblendeten Geräte";
