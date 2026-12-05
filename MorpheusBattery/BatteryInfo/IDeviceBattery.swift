@@ -6,6 +6,7 @@
 //
 import SwiftUI
 import Foundation
+import os
 
 class IDeviceBattery {
     static var shared: IDeviceBattery = IDeviceBattery()
@@ -29,19 +30,13 @@ class IDeviceBattery {
         }
     }
     
+    /// Stift eines iPads: Der Mithörer läuft dauerhaft (je iPad einer) und hält den letzten Stand frisch.
     func getPencil(d: Device, type: String = "") {
-        if d.deviceType == "iPad" && readPencil {
-            Thread.detachNewThread {
-                if let result = process(path: "/bin/bash", arguments: ["\(Bundle.main.resourcePath!)/logReader.sh", "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog", type, d.deviceID], timeout: 11 * self.updateInterval) {
-                    if let json = try? JSONSerialization.jsonObject(with: Data(result.utf8), options: []) as? [String: Any] {
-                        if let level = json["level"] as? Int, let model = json["model"] as? String, let vendor = json["vendor"] as? String {
-                            let status = (json["status"] as? Int) ?? 0
-                            print("ℹ️ Pencil of \(d.deviceName): \(result)")
-                            MorpheusBatteryModel.updateDevice(Device(deviceID: "Pencil_"+d.deviceID, deviceType: vendor == "Apple" ? "ApplePencil" : "Pencil", deviceName: vendor == "Apple" ? "Apple Pencil".local : "Pencil".local, deviceModel: model, batteryLevel: level, isCharging: status, parentName: d.deviceName, lastUpdate: Date().timeIntervalSince1970))
-                        }
-                    }
-                }
-            }
+        guard d.deviceType == "iPad" else { return }
+        if readPencil {
+            PencilListener.shared.watch(iPad: d, network: type == "-n")
+        } else {
+            PencilListener.shared.stopAll()
         }
     }
     
@@ -96,5 +91,170 @@ class IDeviceBattery {
                 }
             }
         }
+    }
+}
+
+
+/// Liest den Ladestand des Apple Pencil aus dem Protokoll des iPads.
+///
+/// iPadOS schreibt den Stand nur in bestimmten Momenten ins Protokoll: wenn BatteryCenter seine Geräte
+/// neu einliest (Stift angesetzt oder abgenommen, Batterien-Widget oder Einstellungen geöffnet, Ladezustand
+/// des iPads geändert). Früher lauschte die App bei jedem Abruf nur 11 Sekunden und verpasste das meist.
+/// Jetzt läuft je iPad ein `idevicesyslog` dauerhaft; der zuletzt gemeldete Stand wird bei jedem Abruf
+/// erneut eingetragen, solange das iPad erreichbar ist und der Stift zuletzt verbunden war.
+///
+/// Zwei Formate (beide von SpringBoard, Kategorie BatteryCenter):
+/// - einzeilig (iPadOS 26/27): `Found device: <BCBatteryDevice: …; productIdentifier = 1106; … name = Apple Pencil Pro; …
+///   percentCharge = 80; … connected = YES; charging = NO; … accessoryCategory = Pencil; …>`
+/// - mehrzeilig (älter): `Found power source: { "Accessory Category" = Pencil; "Current Capacity" = 80; … }`
+final class PencilListener {
+    static let shared = PencilListener()
+
+    struct Reading: Equatable {
+        var name: String
+        var level: Int
+        var charging: Bool
+        var connected: Bool
+        var productID: String
+        var apple: Bool
+    }
+
+    private let queue = DispatchQueue(label: "de.morpheusbattery.pencil")
+    private let log = Logger(subsystem: "de.morpheusbattery.app", category: "Pencil")
+    private var tasks: [String: (process: Process, network: Bool)] = [:]
+    /// Wann ein iPad zuletzt über WLAN bzw. USB gesehen wurde (Schlüssel: ID + Weg)
+    private var seen: [String: Date] = [:]
+    private var readings: [String: Reading] = [:]
+    private var buffers: [String: String] = [:]
+    private var blocks: [String: [String]] = [:]
+
+    /// Mithörer für dieses iPad starten, falls er nicht schon läuft, und den letzten Stand frisch halten.
+    func watch(iPad: Device, network: Bool) {
+        queue.async {
+            let id = iPad.deviceID, now = Date()
+            self.seen[id + (network ? "-n" : "-l")] = now
+            if let running = self.tasks[id], running.network != network {
+                // Läuft auf dem anderen Weg: wechseln, wenn das iPad dort seit 30 s nicht mehr gesehen wurde
+                let other = self.seen[id + (running.network ? "-n" : "-l")] ?? .distantPast
+                if now.timeIntervalSince(other) > 30 {
+                    self.tasks[id] = nil
+                    running.process.terminate()
+                }
+            }
+            if self.tasks[id] == nil { self.start(iPad: iPad, network: network) }
+            if let r = self.readings[iPad.deviceID], r.connected { Self.publish(r, iPad: iPad) }
+        }
+    }
+
+    func stopAll() {
+        queue.async {
+            for task in self.tasks.values where task.process.isRunning { task.process.terminate() }
+            self.tasks.removeAll()
+            self.readings.removeAll()
+        }
+    }
+
+    private func start(iPad: Device, network: Bool) {
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog")
+        task.arguments = (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard", "-m", "Pencil"]
+        let pipe = Pipe()
+        task.standardOutput = pipe
+        task.standardError = FileHandle.nullDevice
+        let id = iPad.deviceID
+        pipe.fileHandleForReading.readabilityHandler = { [weak self] handle in
+            let data = handle.availableData
+            guard !data.isEmpty, let self else { return }
+            let text = String(decoding: data, as: UTF8.self)
+            self.queue.async { self.consume(text, iPad: iPad) }
+        }
+        task.terminationHandler = { [weak self] ended in
+            pipe.fileHandleForReading.readabilityHandler = nil
+            // Beim nächsten Abruf neu starten (iPad wieder erreichbar)
+            self?.queue.async { if self?.tasks[id]?.process === ended { self?.tasks[id] = nil } }
+        }
+        do {
+            try task.run()
+            tasks[id] = (task, network)
+            log.notice("Mithörer für \(iPad.deviceName, privacy: .public) gestartet (\(network ? "WLAN" : "USB", privacy: .public))")
+        } catch {
+            log.error("Mithörer nicht gestartet: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    private func consume(_ text: String, iPad: Device) {
+        let id = iPad.deviceID
+        var buffer = (buffers[id] ?? "") + text
+        var lines: [String] = []
+        while let nl = buffer.firstIndex(of: "\n") {
+            lines.append(String(buffer[..<nl]))
+            buffer = String(buffer[buffer.index(after: nl)...])
+        }
+        buffers[id] = buffer
+        for line in lines {
+            if var block = blocks[id] {
+                block.append(line)
+                if line.trimmingCharacters(in: .whitespaces) == "}" {
+                    blocks[id] = nil
+                    if let r = Self.parseBlock(block) { update(r, iPad: iPad) }
+                } else if block.count > 60 {
+                    blocks[id] = nil
+                } else {
+                    blocks[id] = block
+                }
+            } else if line.contains("Found power source: {") {
+                blocks[id] = []
+            } else if let r = Self.parseLine(line) {
+                update(r, iPad: iPad)
+            }
+        }
+    }
+
+    private func update(_ r: Reading, iPad: Device) {
+        if readings[iPad.deviceID] != r {
+            log.notice("\(r.name, privacy: .public) an \(iPad.deviceName, privacy: .public): \(r.level) %\(r.charging ? ", lädt" : "", privacy: .public)\(r.connected ? "" : ", getrennt", privacy: .public)")
+        }
+        readings[iPad.deviceID] = r
+        if r.connected { Self.publish(r, iPad: iPad) }
+    }
+
+    private static func publish(_ r: Reading, iPad: Device) {
+        let name = r.name.isEmpty ? (r.apple ? "Apple Pencil".local : "Pencil".local) : r.name
+        MorpheusBatteryModel.updateDevice(Device(deviceID: "Pencil_" + iPad.deviceID, deviceType: r.apple ? "ApplePencil" : "Pencil",
+                                                 deviceName: name, deviceModel: r.productID, batteryLevel: r.level,
+                                                 isCharging: r.charging ? 1 : 0, parentName: iPad.deviceName,
+                                                 lastUpdate: Date().timeIntervalSince1970))
+    }
+
+    // MARK: Auswerten
+
+    /// Einzeilige Meldung `<BCBatteryDevice: …>`; nur Stifte.
+    static func parseLine(_ line: String) -> Reading? {
+        guard line.contains("BCBatteryDevice"), line.contains("accessoryCategory = Pencil") else { return nil }
+        func field(_ key: String) -> String? {
+            guard let range = line.range(of: " \(key) = ") ?? line.range(of: ";\(key) = ") ?? line.range(of: "<\(key) = ") else { return nil }
+            let rest = line[range.upperBound...]
+            let end = rest.firstIndex(of: ";") ?? rest.endIndex
+            return String(rest[..<end]).trimmingCharacters(in: .whitespaces)
+        }
+        guard let level = field("percentCharge").flatMap(Int.init) else { return nil }
+        return Reading(name: field("name") ?? "", level: level, charging: field("charging") == "YES",
+                       connected: field("connected") != "NO", productID: field("productIdentifier") ?? "",
+                       apple: (field("vendor") ?? "Apple") == "Apple")
+    }
+
+    /// Mehrzeilige Meldung `Found power source: { … }`; nur Stifte.
+    static func parseBlock(_ lines: [String]) -> Reading? {
+        var values: [String: String] = [:]
+        for line in lines {
+            let parts = line.split(separator: "=", maxSplits: 1)
+            guard parts.count == 2 else { continue }
+            let clean: (Substring) -> String = { $0.trimmingCharacters(in: CharacterSet(charactersIn: " \t\";")) }
+            values[clean(parts[0])] = clean(parts[1])
+        }
+        guard values["Accessory Category"] == "Pencil", let level = values["Current Capacity"].flatMap(Int.init) else { return nil }
+        return Reading(name: values["Name"] ?? "", level: level, charging: values["Is Charging"] == "1",
+                       connected: values["Is Present"] != "0", productID: values["Product ID"] ?? "",
+                       apple: (values["Vendor ID"] ?? "76") == "76")
     }
 }
