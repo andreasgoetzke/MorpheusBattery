@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.2</title>
+            <pubDate>Sat, 05 Dec 2026 04:32:51 +0100</pubDate>
+            <sparkle:version>172</sparkle:version>
+            <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Apple Pencil wird zuverlässig erkannt: MorpheusBattery hört dauerhaft beim iPad mit und hält den letzten Stand</li>
+                <li>Der echte Name des Stifts wird angezeigt (z. B. „Apple Pencil Pro“), dazu ob er lädt</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.2/MorpheusBattery-1.7.2.zip" sparkle:edSignature="7LBYwgMeYrvbU0uocFcsH0266Q2LWVXJQV9sOLAqAP/kHKDSjn6A8ZKe8A9RDtji9KHr5HbYGyTB4w8+v7SOAw==" length="10721750" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.1</title>
             <pubDate>Wed, 02 Dec 2026 02:51:36 +0100</pubDate>
             <sparkle:version>171</sparkle:version>
