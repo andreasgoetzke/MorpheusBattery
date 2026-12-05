@@ -121,7 +121,11 @@ final class PencilListener {
 
     private let queue = DispatchQueue(label: "de.morpheusbattery.pencil")
     private let log = Logger(subsystem: "de.morpheusbattery.app", category: "Pencil")
-    private var tasks: [String: (process: Process, network: Bool)] = [:]
+    private var tasks: [String: (process: Process, network: Bool, started: Date)] = [:]
+    /// Wann der Mithörer zuletzt irgendetwas geliefert hat. Schläft das iPad, kann die WLAN-Verbindung
+    /// offen bleiben, ohne je wieder Daten zu bringen; dann neu verbinden.
+    private var lastOutput: [String: Date] = [:]
+    private static let silenceLimit: TimeInterval = 180
     /// Wann ein iPad zuletzt über WLAN bzw. USB gesehen wurde (Schlüssel: ID + Weg)
     private var seen: [String: Date] = [:]
     private var readings: [String: Reading] = [:]
@@ -141,6 +145,12 @@ final class PencilListener {
                     running.process.terminate()
                 }
             }
+            if let running = self.tasks[id],
+               now.timeIntervalSince(self.lastOutput[id] ?? running.started) > Self.silenceLimit {
+                self.log.notice("Mithörer für \(iPad.deviceName, privacy: .public) seit 3 min stumm, verbinde neu")
+                self.tasks[id] = nil
+                running.process.terminate()
+            }
             if self.tasks[id] == nil { self.start(iPad: iPad, network: network) }
             if let r = self.readings[iPad.deviceID], r.connected { Self.publish(r, iPad: iPad) }
         }
@@ -157,7 +167,8 @@ final class PencilListener {
     private func start(iPad: Device, network: Bool) {
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog")
-        task.arguments = (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard", "-m", "Pencil"]
+        // Ohne „-m Pencil“: Jede SpringBoard-Zeile ist ein Lebenszeichen; Stift-Meldungen filtert consume()
+        task.arguments = (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard"]
         let pipe = Pipe()
         task.standardOutput = pipe
         task.standardError = FileHandle.nullDevice
@@ -166,7 +177,10 @@ final class PencilListener {
             let data = handle.availableData
             guard !data.isEmpty, let self else { return }
             let text = String(decoding: data, as: UTF8.self)
-            self.queue.async { self.consume(text, iPad: iPad) }
+            self.queue.async {
+                self.lastOutput[id] = Date()
+                self.consume(text, iPad: iPad)
+            }
         }
         task.terminationHandler = { [weak self] ended in
             pipe.fileHandleForReading.readabilityHandler = nil
@@ -175,7 +189,8 @@ final class PencilListener {
         }
         do {
             try task.run()
-            tasks[id] = (task, network)
+            tasks[id] = (task, network, Date())
+            lastOutput[id] = nil
             log.notice("Mithörer für \(iPad.deviceName, privacy: .public) gestartet (\(network ? "WLAN" : "USB", privacy: .public))")
         } catch {
             log.error("Mithörer nicht gestartet: \(error.localizedDescription, privacy: .public)")
