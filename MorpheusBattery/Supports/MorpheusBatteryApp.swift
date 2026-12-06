@@ -161,6 +161,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         IDeviceBattery.shared.startScan()
         LogitechBattery.shared.startScan()
         
+        restartStaleWidgetExtension()
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             MorpheusBatteryModel.writeData()
             _ = MorpheusBatteryModel.singleDeviceName()
@@ -193,6 +194,20 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
     }
     
+    /// Nach einem Update läuft die Widget-Erweiterung oft noch aus der alten Version weiter. macOS lehnt dann
+    /// jedes Neuladen ab („Bundle version did not match“), und das Widget zeigt stundenlang alte Werte.
+    /// Beim ersten Start einer neuen Version die alte Erweiterung beenden; macOS startet sie neu.
+    private func restartStaleWidgetExtension() {
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
+        guard ud.string(forKey: "lastLaunchedBuild") != build else { return }
+        ud.set(build, forKey: "lastLaunchedBuild")
+        let pkill = Process()
+        pkill.executableURL = URL(fileURLWithPath: "/usr/bin/pkill")
+        pkill.arguments = ["-f", "MorpheusBatteryWidgetExtension.appex/Contents/MacOS/MorpheusBatteryWidgetExtension"]
+        try? pkill.run()
+        pkill.waitUntilExit()
+    }
+
     func applicationDidFinishLaunching(_ aNotification: Notification) {
         let opts: ProcessInfo.ActivityOptions = [.automaticTerminationDisabled, .suddenTerminationDisabled]
         keepAliveActivity = ProcessInfo.processInfo.beginActivity(options: opts, reason: "MorpheusBattery menu bar monitoring")
