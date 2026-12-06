@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.8</title>
+            <pubDate>Sun, 06 Dec 2026 04:01:01 +0100</pubDate>
+            <sparkle:version>178</sparkle:version>
+            <sparkle:shortVersionString>1.7.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Updates funktionieren wieder unter macOS 26 und neuer (Sparkle 2.10.1)</li>
+                <li>Widget zeigt nach einem Update dieselben Werte wie die Menüleiste</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.8/MorpheusBattery-1.7.8.zip" sparkle:edSignature="Om3GmUBKiDadJQGcsxp330p9BNTVY+4jP8lHbcztwkoOXf1hxd3q6TovtPzQVoj8l37CGoH+DPp/94cqACM6AQ==" length="10680465" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.7</title>
             <pubDate>Sun, 06 Dec 2026 03:54:28 +0100</pubDate>
             <sparkle:version>177</sparkle:version>
