@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.9</title>
+            <pubDate>Mon, 07 Dec 2026 22:18:48 +0100</pubDate>
+            <sparkle:version>179</sparkle:version>
+            <sparkle:shortVersionString>1.7.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>AirPods und Beats zeigen unter macOS 27 wieder ihren Akkustand (Ladecase, links, rechts)</li>
+                <li>Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind, erscheinen wieder (danke an juanvisbal)</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.9/MorpheusBattery-1.7.9.zip" sparkle:edSignature="fqFrD34+RI2VyYrFHcTBopyBhp6CODT+o7Mw76SJnVbr13niqA8pUu4dteKSGfArZCQme7Hy9TiabH8+d8AtBA==" length="10680569" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.8</title>
             <pubDate>Sun, 06 Dec 2026 04:01:01 +0100</pubDate>
             <sparkle:version>178</sparkle:version>
