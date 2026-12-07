@@ -83,6 +83,9 @@ Prüfe, ob „Apple Pencil über das iPad“ eingeschaltet ist und das iPad selb
 **Meine Logitech-Maus oder -Tastatur fehlt.**
 Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet sein. Unterstützt werden Geräte mit HID++ 2.0 am Logi-Bolt- oder Unifying-Empfänger. Nach dem Aufwachen des Mac dauert es etwa zehn Sekunden, bis die Werte wieder da sind.
 
+**Meine AirPods oder meine Bluetooth-Tastatur zeigen keinen Akkustand.**
+Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats sowie Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind. Seit Version 1.7.9 ist das behoben. Hole dir das Update über „Nach Updates suchen“.
+
 **Warum braucht MorpheusBattery Bluetooth?**
 Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest diese Werte, es verbindet sich nicht mit fremden Geräten.
 
@@ -96,11 +99,23 @@ Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren�
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, eingetragen in `MorpheusBattery/Info.plist` zusammen mit dem öffentlichen EdDSA-Schlüssel.
 - Der private Schlüssel liegt im Anmelde-Schlüsselbund, Konto „MorpheusBattery“. Signieren mit `sign_update --account MorpheusBattery <Datei>` oder `generate_appcast --account MorpheusBattery <Ordner>`. Sichern mit `generate_keys --account MorpheusBattery -x <Datei>`. Ohne diesen Schlüssel lassen sich keine Updates mehr ausliefern.
 - Vor jedem Release die Build-Nummer (`CURRENT_PROJECT_VERSION`) erhöhen, Sparkle vergleicht sie.
-- `Tools/release.sh` baut, signiert (auch libimobiledevice und Sparkle), notarisiert, heftet und packt das ZIP. Danach das ZIP als GitHub-Release mit dem Tag `vX.Y.Z` hochladen und den Eintrag in `appcast.xml` ergänzen (Signatur und Länge stehen in `build/dist/MorpheusBattery-<Version>.sparkle.txt`). Einmalig: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
+- `Tools/release.sh` baut, signiert (auch libimobiledevice und Sparkle), notarisiert, heftet und packt das ZIP. Danach in dieser Reihenfolge:
+  1. Den Eintrag in `appcast.xml` ergänzen (Signatur und Länge stehen in `build/dist/MorpheusBattery-<Version>.sparkle.txt`), als „Appcast: X.Y.Z“ committen und darauf den Tag `vX.Y.Z` setzen.
+  2. Nur den Tag pushen und den GitHub-Release mit dem ZIP anlegen: `gh release create vX.Y.Z build/dist/MorpheusBattery-X.Y.Z.zip --verify-tag`.
+  3. Erst dann `main` pushen. Sparkle liest den Appcast direkt aus `main`; so kündigt es kein Update an, dessen ZIP noch fehlt.
+- Einmalig: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
 ### App-Symbol
 
 `swift Tools/AppIcon.swift` zeichnet das App-Symbol neu: die Ebenen für `MorpheusBattery/AppIcon.icon` (macOS 26 und neuer) und die flachen Fassungen in `AppIcon.appiconset` für ältere Versionen.
+
+## Mitwirken
+
+Fehlerberichte und Pull Requests sind willkommen, bitte hier gegen [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery) und nicht gegen AirBattery. Hilfreich sind die macOS-Version, das betroffene Gerät und, bei Bluetooth-Geräten, der passende Ausschnitt aus `system_profiler SPBluetoothDataType -json`.
+
+Danke an alle, die beigetragen haben:
+
+- [@juanvisbal](https://github.com/juanvisbal): Akkustand von Bluetooth-Tastaturen und -Mäusen unter macOS 27.2 ([#1](https://github.com/andreasgoetzke/MorpheusBattery/pull/1))
 
 ## Über MorpheusBattery
 
@@ -195,6 +210,9 @@ Check that "Apple Pencil from your iPad" is on and that the iPad itself is liste
 **My Logitech mouse or keyboard is missing.**
 Under Settings › Devices, "Discover Logitech devices" must be on. Devices with HID++ 2.0 on a Logi Bolt or Unifying receiver are supported. After the Mac wakes up, it takes about ten seconds until the values are back.
 
+**My AirPods or my Bluetooth keyboard show no battery level.**
+On macOS 27.2 and later, the case and earbuds of AirPods and Beats were missing, as were third-party keyboards and mice connected directly over Bluetooth. This is fixed in version 1.7.9. Get the update via "Check for Updates".
+
 **Why does MorpheusBattery need Bluetooth?**
 Many devices only send their battery level via Bluetooth. MorpheusBattery reads these values. It does not connect to other people's devices.
 
@@ -208,11 +226,23 @@ Under Settings › General › Command Line Tool, click "Install". After that, `
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, set in `MorpheusBattery/Info.plist` together with the public EdDSA key.
 - The private key is in the login keychain, account "MorpheusBattery". Sign with `sign_update --account MorpheusBattery <file>` or `generate_appcast --account MorpheusBattery <folder>`. Back it up with `generate_keys --account MorpheusBattery -x <file>`. Without this key, no further updates can be shipped.
 - Increase the build number (`CURRENT_PROJECT_VERSION`) before every release, Sparkle compares it.
-- `Tools/release.sh` builds, signs (including libimobiledevice and Sparkle), notarizes, staples and zips the app. Then upload the ZIP as a GitHub release with the tag `vX.Y.Z` and add the entry to `appcast.xml` (signature and length are in `build/dist/MorpheusBattery-<version>.sparkle.txt`). Once: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
+- `Tools/release.sh` builds, signs (including libimobiledevice and Sparkle), notarizes, staples and zips the app. Then, in this order:
+  1. Add the entry to `appcast.xml` (signature and length are in `build/dist/MorpheusBattery-<version>.sparkle.txt`), commit it as "Appcast: X.Y.Z" and put the tag `vX.Y.Z` on that commit.
+  2. Push only the tag and create the GitHub release with the ZIP: `gh release create vX.Y.Z build/dist/MorpheusBattery-X.Y.Z.zip --verify-tag`.
+  3. Only then push `main`. Sparkle reads the appcast straight from `main`, so it never announces an update whose ZIP is missing.
+- Once: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
 ### App icon
 
 `swift Tools/AppIcon.swift` redraws the app icon: the layers for `MorpheusBattery/AppIcon.icon` (macOS 26 and later) and the flat versions in `AppIcon.appiconset` for older versions.
+
+## Contributing
+
+Bug reports and pull requests are welcome, please here against [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery), not against AirBattery. Helpful are your macOS version, the affected device and, for Bluetooth devices, the relevant part of `system_profiler SPBluetoothDataType -json`.
+
+Thanks to everyone who contributed:
+
+- [@juanvisbal](https://github.com/juanvisbal): battery levels of Bluetooth keyboards and mice on macOS 27.2 ([#1](https://github.com/andreasgoetzke/MorpheusBattery/pull/1))
 
 ## About MorpheusBattery
 
