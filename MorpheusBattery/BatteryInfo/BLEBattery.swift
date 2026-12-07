@@ -255,7 +255,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 let d = device as! [String: Any]
                 if let n = d.keys.first,n == name,let info = d[n] as? [String: Any] {
                     if let level = info["device_batteryLevel"+side] as? String {
-                        return UInt8(level.replacingOccurrences(of: "%", with: "")) ?? 255
+                        return level.percentLevel.map(UInt8.init) ?? 255
                     }
                 }
             }

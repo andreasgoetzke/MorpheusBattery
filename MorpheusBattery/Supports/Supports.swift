@@ -109,6 +109,12 @@ class LogReader {
 extension String {
     var boolValue: Bool { return (self as NSString).boolValue }
     var local: String { return NSLocalizedString(self, comment: "") }
+    /// Akkustand aus „100%“, „85 %“ oder „100\u{a0}%“ (macOS 27 setzt ein geschütztes Leerzeichen).
+    /// Nur ASCII-Ziffern zählen; nil, wenn keine Zahl von 0 bis 100 drinsteht.
+    var percentLevel: Int? {
+        guard let value = Int(String(unicodeScalars.filter { ("0"..."9").contains($0) })), (0...100).contains(value) else { return nil }
+        return value
+    }
 }
 
 extension NSMenuItem {

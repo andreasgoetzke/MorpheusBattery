@@ -220,7 +220,7 @@ class MagicBattery {
                             var id = n
                             if let mac = info["device_address"] as? String { id = mac }
                             if let pid = info["device_productID"] as? String { productID = pid.replacingOccurrences(of: "0x", with: "") }
-                            if let level = Int(level.replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "%", with: "")) {
+                            if let level = level.percentLevel {
                                 if var apCase = MorpheusBatteryModel.getByName(n + " (Case)".local) {
                                     apCase.batteryLevel = level
                                     apCase.lastUpdate = now
@@ -234,7 +234,7 @@ class MagicBattery {
                             var id = n
                             if let mac = info["device_address"] as? String { id = mac }
                             if let pid = info["device_productID"] as? String { productID = pid.replacingOccurrences(of: "0x", with: "") }
-                            if let level = Int(level.replacingOccurrences(of: "%", with: "")) {
+                            if let level = level.percentLevel {
                                 if var apLeft = MorpheusBatteryModel.getByName(n + " 🄻") {
                                     apLeft.batteryLevel = level
                                     apLeft.lastUpdate = now
@@ -249,7 +249,7 @@ class MagicBattery {
                             var id = n
                             if let mac = info["device_address"] as? String { id = mac }
                             if let pid = info["device_productID"] as? String { productID = pid.replacingOccurrences(of: "0x", with: "") }
-                            if let level = Int(level.replacingOccurrences(of: "%", with: "")) {
+                            if let level = level.percentLevel {
                                 if var apRight = MorpheusBatteryModel.getByName(n + " 🅁") {
                                     apRight.batteryLevel = level
                                     apRight.lastUpdate = now
@@ -291,8 +291,8 @@ class MagicBattery {
                            let id = info["device_address"] as? String,
                            let type = info["device_minorType"] as? String,
                            (info["device_vendorID"] as? String) != "0x004C" {
-                            // macOS may report e.g. "100\u{a0}%" (non-breaking space); keep digits only, and skip just this device on failure
-                            guard let batLevel = Int(level.filter(\.isNumber)) else { continue }
+                            // Nicht lesbar: nur dieses Gerät überspringen, nicht die ganze Liste
+                            guard let batLevel = level.percentLevel else { continue }
                             MorpheusBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: n, batteryLevel: batLevel, isCharging: 0, lastUpdate: Date().timeIntervalSince1970))
                         }
                     }
