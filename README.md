@@ -34,6 +34,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.2 | Im Akku-Verlauf mit ← und → durch die Geräte blättern |
 | 1.8.1 | Angeheftete Geräte per Rechtsklick aus der Menüleiste entfernen; Diagramm-Symbol im Fenster „Geräte“ |
 | 1.8.0 | Akku-Verlauf mit Diagramm und geschätzter Restlaufzeit |
 | 1.7.12 | Das zuletzt aus der Menüleiste abgelöste Gerät verschwindet sofort |
@@ -215,6 +216,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.2 | Flip through devices in the battery history with ← and → |
 | 1.8.1 | Right-click a pinned device in the menu bar to remove it; chart symbol in the "Devices" window |
 | 1.8.0 | Battery history with a chart and estimated time left |
 | 1.7.12 | The last device you unpin from the menu bar disappears right away |
