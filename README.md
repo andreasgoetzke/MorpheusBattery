@@ -16,6 +16,28 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 
 <a id="deutsch"></a>
 
+## Neu in 1.8: Akku-Verlauf
+
+MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als Diagramm, wahlweise für 24 Stunden, 7 oder 30 Tage. Ladephasen sind grün hinterlegt, und mit der Maus liest du jeden Wert mit Uhrzeit ab. Aus der aktuellen Entladephase schätzt die App, wie lange der Akku noch reicht: beim iPhone in Stunden, bei Maus und Tastatur oft in Wochen.
+
+<p align="center">
+<img src="./img/history-week.png" width="440" alt="Akku-Verlauf des iPhone über 7 Tage: tägliche Ladephasen grün hinterlegt, Restlaufzeit etwa 5 Stunden" />
+<img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, Restlaufzeit etwa 76 Tage" />
+</p>
+
+- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Untermenü eines Geräts in der Menüleiste.
+- **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
+- **Ab dem Update:** Die Aufzeichnung beginnt mit Version 1.8.0. Das Diagramm füllt sich also erst in den nächsten Stunden und Tagen.
+
+### Zuletzt neu
+
+| Version | Neu |
+|---|---|
+| 1.8.0 | Akku-Verlauf mit Diagramm und geschätzter Restlaufzeit |
+| 1.7.12 | Das zuletzt aus der Menüleiste abgelöste Gerät verschwindet sofort |
+| 1.7.10 / 1.7.11 | Logitech-Geräte direkt per Bluetooth, etwa MX Keys Mini und MX Master 3 |
+| 1.7.9 | AirPods und Bluetooth-Tastaturen unter macOS 27.2 wieder mit Akkustand |
+
 ## Was MorpheusBattery kann
 
 - **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
@@ -25,7 +47,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
 - **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt.
-- **Akku-Verlauf:** Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü. Die Werte bleiben auf diesem Mac.
+- **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
 - **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
 - **Deutsch, Englisch und Chinesisch.** Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
@@ -106,6 +128,12 @@ Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats 
 **Warum braucht MorpheusBattery Bluetooth?**
 Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest diese Werte, es verbindet sich nicht mit fremden Geräten.
 
+**Der Akku-Verlauf zeigt keine Restlaufzeit.**
+Die Schätzung braucht mindestens eine Stunde Entladung und 3 % Verbrauch seit dem letzten Laden. Bei Mäusen und Tastaturen, die nur etwa 1 % am Tag verbrauchen, dauert das ein paar Tage. Während ein Gerät lädt, gibt es keine Schätzung.
+
+**Im Akku-Verlauf ist die Linie unterbrochen.**
+Fehlen für ein Gerät länger als zwei Stunden Werte, war es meist ausgeschaltet, außer Reichweite oder der Mac war im Ruhezustand. Die Lücke bleibt dann frei, statt eine erfundene Linie zu zeigen.
+
 **Wie nutze ich den Befehl im Terminal?**
 Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren“ klicken. Danach zeigt `morpheusbattery` alle Geräte an. `morpheusbattery --json` oder `--csv` liefert sie maschinenlesbar.
 
@@ -169,6 +197,23 @@ The battery level of all your devices at a glance: in the menu bar, in the Dock 
 
 The screenshots above show the German interface. MorpheusBattery is also available in English and Chinese.
 
+## New in 1.8: battery history
+
+MorpheusBattery now records the battery level of all your devices and shows it as a chart for 24 hours, 7 or 30 days. Charging periods are highlighted in green, and you can hover over the line to read each value with its time. From the current discharge, the app estimates how long the battery will last: hours for an iPhone, often weeks for a mouse or keyboard (see the screenshots in the German section above).
+
+- **Open it:** double-click a device in the "Devices" window, or choose "Battery History…" in a device's submenu in the menu bar.
+- **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
+- **From the update on:** recording starts with version 1.8.0, so the chart fills up over the next hours and days.
+
+### Recently added
+
+| Version | What's new |
+|---|---|
+| 1.8.0 | Battery history with a chart and estimated time left |
+| 1.7.12 | The last device you unpin from the menu bar disappears right away |
+| 1.7.10 / 1.7.11 | Logitech devices directly over Bluetooth, such as MX Keys Mini and MX Master 3 |
+| 1.7.9 | AirPods and Bluetooth keyboards show their battery level again on macOS 27.2 |
+
 ## What MorpheusBattery does
 
 - **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Trackpad, plus Bluetooth accessories from other makers.
@@ -178,7 +223,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions.
 - **Widgets** for the desktop and Notification Center.
 - **Battery alerts:** a notification when a battery drops below or rises above a level.
-- **Battery history:** a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in its menu. The data stays on this Mac.
+- **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in its menu. The data stays on this Mac.
 - **Other Macs:** with Nearcast you also see the devices of other Macs on your local network.
 - **Terminal:** the `morpheusbattery` command lists all devices, as JSON or CSV if you like.
 - **German, English and Chinese.** You can choose the language in Settings, independently of macOS.
@@ -253,6 +298,12 @@ On macOS 27.2 and later, the case and earbuds of AirPods and Beats were missing,
 
 **Why does MorpheusBattery need Bluetooth?**
 Many devices only send their battery level via Bluetooth. MorpheusBattery reads these values. It does not connect to other people's devices.
+
+**The battery history shows no time left.**
+The estimate needs at least one hour of discharge and 3 % used since the last charge. For mice and keyboards that use about 1 % a day, that takes a few days. While a device is charging, there is no estimate.
+
+**The line in the battery history has gaps.**
+If a device sent no values for more than two hours, it was usually switched off, out of range, or the Mac was asleep. The gap stays empty instead of showing a made-up line.
 
 **How do I use the terminal command?**
 Under Settings › General › Command Line Tool, click "Install". After that, `morpheusbattery` lists all devices, and `morpheusbattery --json` or `--csv` gives you machine-readable output.

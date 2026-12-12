@@ -221,17 +221,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                     iconName: "keyboard.fill", onConfirm: { _ in })
             }
         }
-        // Akku-Verlauf eines Geräts ohne Klick: -showHistory "<Gerätename>"
+        // Akku-Verlauf eines Geräts ohne Klick: -showHistory "<Gerätename>" [-week | -month]
         if let i = CommandLine.arguments.firstIndex(of: "-showHistory"), i + 1 < CommandLine.arguments.count {
             let name = CommandLine.arguments[i + 1]
-            // Geräte erscheinen erst nach und nach: bis zu einer Minute warten
+            // Geräte erscheinen erst nach und nach: bis zu fünf Minuten warten
             var tries = 0
             Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { timer in
                 tries += 1
                 if let d = deviceGroups().flatMap(\.devices).first(where: { $0.deviceName == name }) {
-                    HistoryWindowController.shared.show(d, range: CommandLine.arguments.contains("-week") ? .week : .day)
+                    HistoryWindowController.shared.show(d, range: CommandLine.arguments.contains("-month") ? .month : CommandLine.arguments.contains("-week") ? .week : .day)
                     timer.invalidate()
-                } else if tries > 30 { timer.invalidate() }
+                } else if tries > 150 { timer.invalidate() }
             }
         }
         #endif
