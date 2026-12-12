@@ -3,6 +3,19 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.2</title>
+            <pubDate>Sat, 12 Dec 2026 21:57:05 +0100</pubDate>
+            <sparkle:version>185</sparkle:version>
+            <sparkle:shortVersionString>1.8.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Im Akku-Verlauf mit ← und → (oder den Pfeilen oben rechts) durch die Geräte blättern; der gewählte Zeitraum bleibt</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.2/MorpheusBattery-1.8.2.zip" sparkle:edSignature="dMXUM9HOxKMMTZzEIpRMgYi18U3cQUkjZf1t83jOzzEVb6UXUldD38dvbrxSJVqYsDsFNG8obEHt+92xFLxzDg==" length="10886947" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.1</title>
             <pubDate>Sat, 12 Dec 2026 18:53:22 +0100</pubDate>
             <sparkle:version>184</sparkle:version>
