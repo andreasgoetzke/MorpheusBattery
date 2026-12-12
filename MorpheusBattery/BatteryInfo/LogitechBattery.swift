@@ -10,6 +10,7 @@
 import SwiftUI
 import Foundation
 import IOKit.hid
+import IOBluetooth
 
 class LogitechBattery {
     static let shared = LogitechBattery()
@@ -33,11 +34,25 @@ class LogitechBattery {
             // Nie zwei Abfragen gleichzeitig an dieselben Empfänger schicken
             guard scanLock.try() else { return }
             defer { scanLock.unlock() }
+            let paired = (IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice]) ?? []
             for device in LogitechHIDPP.readAll() {
+                // Per Bluetooth meldet macOS dasselbe Gerät oft schon selbst, unter seinem Bluetooth-Namen
+                // („MX Master 3“ statt „Wireless Mouse MX Master 3“). Den gleichen Namen und die Adresse
+                // verwenden, sonst erscheint das Gerät doppelt.
+                var id = device.id
+                var name = device.name
+                if let address = device.bluetoothAddress {
+                    let match = paired.first { LogitechHIDPP.normalizedAddress($0.addressString ?? "") == address }
+                    if let btName = match?.name, !btName.isEmpty { name = btName }
+                    else if let product = device.bluetoothProduct, !product.isEmpty { name = product }
+                    if let btAddress = match?.addressString { id = btAddress }
+                } else if let product = device.bluetoothProduct, !product.isEmpty {
+                    name = product
+                }
                 MorpheusBatteryModel.updateDevice(Device(
-                    deviceID: device.id,
+                    deviceID: id,
                     deviceType: device.type,
-                    deviceName: device.name,
+                    deviceName: name,
                     batteryLevel: device.level,
                     isCharging: device.charging ? 1 : 0,
                     isCharged: device.charged,
@@ -76,6 +91,9 @@ struct LogitechDevice {
     let charging: Bool
     let charged: Bool
     let externalPower: Bool
+    /// Nur bei direkt per Bluetooth verbundenen Geräten: Adresse (nur Hex-Ziffern, klein) und Name laut macOS
+    var bluetoothAddress: String? = nil
+    var bluetoothProduct: String? = nil
 }
 
 /// Minimale HID++-2.0-Abfrage. Muss auf einem eigenen Thread laufen, weil sie dessen Run Loop nutzt.
@@ -130,12 +148,23 @@ final class LogitechHIDPP {
             // Am Empfänger haben die Geräte die Nummern 1 bis 6, direkt verbunden antwortet das Gerät auf 0xFF
             let indices: [UInt8] = transport == "USB" ? Array(1...6) : [0xFF]
             for index in indices {
-                if let device = session.readDevice(index: index, idPrefix: "logitech-\(serial)-\(index)") {
+                if var device = session.readDevice(index: index, idPrefix: "logitech-\(serial)-\(index)") {
+                    if transport != "USB" {
+                        let address = (property(hidDevice, "DeviceAddress") as? String) ?? serial
+                        let normalized = normalizedAddress(address)
+                        device.bluetoothAddress = normalized.count == 12 ? normalized : nil
+                        device.bluetoothProduct = property(hidDevice, kIOHIDProductKey) as? String
+                    }
                     result.append(device)
                 }
             }
         }
         return result
+    }
+
+    /// Bluetooth-Adresse ohne Trennzeichen, klein geschrieben („E4-A4:…“ → „e4a4…“)
+    static func normalizedAddress(_ address: String) -> String {
+        address.lowercased().filter { $0.isHexDigit }
     }
 
     /// Wurde beim letzten Suchen eine Logitech-Tastatur per Bluetooth gefunden?
