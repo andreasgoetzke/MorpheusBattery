@@ -20,7 +20,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 
 - **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
 - **Apple Pencil:** Den Ladestand des Stifts liest MorpheusBattery über das iPad mit, an dem er gekoppelt ist, mit Namen (etwa „Apple Pencil Pro“) und Ladeanzeige.
-- **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
+- **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger, seit Version 1.7.10 auch direkt per Bluetooth verbundene Geräte wie die MX Keys Mini. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
 - **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, in der Menüleiste anzeigen, Namen kopieren, ausblenden.
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
@@ -69,6 +69,19 @@ Danach erscheinen die Geräte auch ohne Kabel, solange sie im selben Netzwerk si
 
 Unter Einstellungen › Geräte „Apple Pencil über das iPad“ einschalten. MorpheusBattery hört dann dauerhaft beim iPad mit. iPadOS meldet den Ladestand des Stifts aber nur in bestimmten Momenten: beim Ansetzen oder Abnehmen, beim Öffnen des Batterien-Widgets oder der Einstellungen auf dem iPad. Der Stift erscheint deshalb nach dem Einschalten erst, wenn eines davon passiert ist. Danach hält MorpheusBattery den letzten Stand, solange das iPad erreichbar ist.
 
+## Freigaben
+
+macOS fragt beim ersten Start oder bei der ersten Nutzung nach diesen Freigaben. Alle lassen sich später unter Systemeinstellungen › Datenschutz & Sicherheit ändern.
+
+| Freigabe | Wofür | Ohne sie |
+|---|---|---|
+| Bluetooth | AirPods, Magic Keyboard, Mäuse, Tastaturen und anderes Zubehör | Es fehlen alle Bluetooth-Geräte. |
+| Lokales Netzwerk | iPhone, iPad und Apple Watch über WLAN, Nearcast | iPhone, iPad und die Geräte anderer Macs fehlen. |
+| Mitteilungen | Akku-Hinweise | Die Hinweise erscheinen nicht. |
+| Eingabeüberwachung | Nur Logitech-Tastaturen, die direkt per Bluetooth verbunden sind | Diese Tastaturen fehlen, alles andere läuft. |
+
+Die Eingabeüberwachung verlangt macOS für jedes Programm, das eine Tastatur öffnet. MorpheusBattery fragt darüber nur den Akkustand ab und wertet keine Tastenanschläge aus. Logitech-Geräte am Empfänger und Mäuse per Bluetooth brauchen die Freigabe nicht.
+
 ## Fragen und Antworten
 
 **Mein iPhone oder iPad fehlt.**
@@ -81,7 +94,10 @@ Der letzte Wert ist älter als zehn Minuten. Das Gerät ist dann meist ausgescha
 Prüfe, ob „Apple Pencil über das iPad“ eingeschaltet ist und das iPad selbst angezeigt wird. Setze den Stift einmal ans iPad an oder öffne dort das Batterien-Widget, damit iPadOS seinen Stand meldet. Die Erkennung ist in Erprobung und kann den Akku des iPad etwas schneller leeren.
 
 **Meine Logitech-Maus oder -Tastatur fehlt.**
-Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet sein. Unterstützt werden Geräte mit HID++ 2.0 am Logi-Bolt- oder Unifying-Empfänger. Nach dem Aufwachen des Mac dauert es etwa zehn Sekunden, bis die Werte wieder da sind.
+Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet sein. Unterstützt werden Geräte mit HID++ 2.0 am Logi-Bolt- oder Unifying-Empfänger und, seit Version 1.7.10, direkt per Bluetooth verbundene Geräte. Nach dem Aufwachen des Mac dauert es etwa zehn Sekunden, bis die Werte wieder da sind.
+
+**Meine Logitech-Tastatur per Bluetooth fehlt.**
+Für sie braucht MorpheusBattery die Freigabe „Eingabeüberwachung“ (siehe „Freigaben“). Die App fragt einmal danach, sobald sie eine solche Tastatur findet. Hast du abgelehnt, steht unter Einstellungen › Geräte ein Hinweis mit „Einstellungen öffnen“. Dort MorpheusBattery einschalten; bietet macOS an, die App neu zu öffnen, das bestätigen. Fehlt die Tastatur danach noch, hilft ein Fehlerbericht mit der Ausgabe von `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (den Gerätenamen anpassen).
 
 **Meine AirPods oder meine Bluetooth-Tastatur zeigen keinen Akkustand.**
 Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats sowie Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind. Seit Version 1.7.9 ist das behoben. Hole dir das Update über „Nach Updates suchen“.
@@ -105,13 +121,17 @@ Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren�
   3. Erst dann `main` pushen. Sparkle liest den Appcast direkt aus `main`; so kündigt es kein Update an, dessen ZIP noch fehlt.
 - Einmalig: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
+### Logitech (HID++)
+
+`LogitechBattery.swift` sucht Logitech-Geräte über `kIOHIDDeviceUsagePageKey` (0xFF00 am Empfänger, 0xFF43 per Bluetooth), nicht über die Hauptnutzung. Per Bluetooth meldet macOS ein Gerät als ein einziges HID-Gerät mit Tastatur oder Maus als Hauptnutzung; die HID++-Collection steht dann nur in `DeviceUsagePairs`. Geräte werden einzeln geöffnet, Bluetooth-Tastaturen nur mit Eingabeüberwachung (`IOHIDCheckAccess`). Abgefragt werden nur Name, Gerätetyp und Akkustand (Features 0x0005, 0x1004, 0x1000), an den Geräten wird nichts verändert.
+
 ### App-Symbol
 
 `swift Tools/AppIcon.swift` zeichnet das App-Symbol neu: die Ebenen für `MorpheusBattery/AppIcon.icon` (macOS 26 und neuer) und die flachen Fassungen in `AppIcon.appiconset` für ältere Versionen.
 
 ## Mitwirken
 
-Fehlerberichte und Pull Requests sind willkommen, bitte hier gegen [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery) und nicht gegen AirBattery. Hilfreich sind die macOS-Version, das betroffene Gerät und, bei Bluetooth-Geräten, der passende Ausschnitt aus `system_profiler SPBluetoothDataType -json`.
+Fehlerberichte und Pull Requests sind willkommen, bitte hier gegen [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery) und nicht gegen AirBattery. Hilfreich sind die macOS-Version, das betroffene Gerät und, bei Bluetooth-Geräten, der passende Ausschnitt aus `system_profiler SPBluetoothDataType -json`, bei Logitech-Geräten zusätzlich die `ioreg`-Ausgabe von oben.
 
 Danke an alle, die beigetragen haben:
 
@@ -152,7 +172,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 
 - **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Trackpad, plus Bluetooth accessories from other makers.
 - **Apple Pencil:** MorpheusBattery reads the pencil's battery level through the iPad it is paired with, showing its name (such as "Apple Pencil Pro") and whether it is charging.
-- **Logitech too:** keyboards and mice such as MX Keys S and MX Master 4 on a Logi Bolt or Unifying receiver. MorpheusBattery reads their battery level directly via Logitech's HID++ protocol, without Logi Options+.
+- **Logitech too:** keyboards and mice such as MX Keys S and MX Master 4 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth such as the MX Keys Mini. MorpheusBattery reads their battery level directly via Logitech's HID++ protocol, without Logi Options+.
 - **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: battery alert, show in menu bar, copy name, hide.
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions.
 - **Widgets** for the desktop and Notification Center.
@@ -196,6 +216,19 @@ After that the devices also appear without a cable, as long as they are on the s
 
 Turn on "Apple Pencil from your iPad" under Settings › Devices. MorpheusBattery then keeps listening to the iPad. iPadOS only reports the pencil's battery level at certain moments, though: when the pencil is attached or detached, or when the Batteries widget or Settings is opened on the iPad. So after turning it on, the pencil appears once one of these has happened. From then on MorpheusBattery keeps the last level as long as the iPad is reachable.
 
+## Permissions
+
+macOS asks for these permissions on first launch or first use. You can change all of them later under System Settings › Privacy & Security.
+
+| Permission | What for | Without it |
+|---|---|---|
+| Bluetooth | AirPods, Magic Keyboard, mice, keyboards and other accessories | All Bluetooth devices are missing. |
+| Local Network | iPhone, iPad and Apple Watch over Wi-Fi, Nearcast | iPhone, iPad and the devices of other Macs are missing. |
+| Notifications | Battery alerts | The alerts don't appear. |
+| Input Monitoring | Only Logitech keyboards connected directly over Bluetooth | These keyboards are missing, everything else works. |
+
+macOS requires Input Monitoring for any app that opens a keyboard. MorpheusBattery only uses it to ask for the battery level and does not look at keystrokes. Logitech devices on a receiver and mice over Bluetooth don't need this permission.
+
 ## Questions and answers
 
 **My iPhone or iPad is missing.**
@@ -208,7 +241,10 @@ The last value is more than ten minutes old. The device is usually switched off,
 Check that "Apple Pencil from your iPad" is on and that the iPad itself is listed. Attach the pencil to the iPad once or open the Batteries widget there, so iPadOS reports its level. This feature is in beta and may drain the iPad's battery a little faster.
 
 **My Logitech mouse or keyboard is missing.**
-Under Settings › Devices, "Discover Logitech devices" must be on. Devices with HID++ 2.0 on a Logi Bolt or Unifying receiver are supported. After the Mac wakes up, it takes about ten seconds until the values are back.
+Under Settings › Devices, "Discover Logitech devices" must be on. Devices with HID++ 2.0 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth are supported. After the Mac wakes up, it takes about ten seconds until the values are back.
+
+**My Logitech keyboard over Bluetooth is missing.**
+MorpheusBattery needs the "Input Monitoring" permission for it (see "Permissions"). The app asks once as soon as it finds such a keyboard. If you declined, Settings › Devices shows a hint with "Open Settings". Turn on MorpheusBattery there; if macOS offers to reopen the app, confirm. If the keyboard is still missing, please file a bug report with the output of `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (adjust the device name).
 
 **My AirPods or my Bluetooth keyboard show no battery level.**
 On macOS 27.2 and later, the case and earbuds of AirPods and Beats were missing, as were third-party keyboards and mice connected directly over Bluetooth. This is fixed in version 1.7.9. Get the update via "Check for Updates".
@@ -232,13 +268,17 @@ Under Settings › General › Command Line Tool, click "Install". After that, `
   3. Only then push `main`. Sparkle reads the appcast straight from `main`, so it never announces an update whose ZIP is missing.
 - Once: `xcrun notarytool store-credentials "MorpheusBattery" --apple-id <Apple-ID> --team-id 93NTP8X5WB`.
 
+### Logitech (HID++)
+
+`LogitechBattery.swift` finds Logitech devices via `kIOHIDDeviceUsagePageKey` (0xFF00 on a receiver, 0xFF43 over Bluetooth), not via the primary usage. Over Bluetooth, macOS presents a device as a single HID device whose primary usage is keyboard or mouse; the HID++ collection then only appears in `DeviceUsagePairs`. Devices are opened one by one, Bluetooth keyboards only with Input Monitoring (`IOHIDCheckAccess`). Only name, device type and battery level are queried (features 0x0005, 0x1004, 0x1000); nothing on the devices is changed.
+
 ### App icon
 
 `swift Tools/AppIcon.swift` redraws the app icon: the layers for `MorpheusBattery/AppIcon.icon` (macOS 26 and later) and the flat versions in `AppIcon.appiconset` for older versions.
 
 ## Contributing
 
-Bug reports and pull requests are welcome, please here against [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery), not against AirBattery. Helpful are your macOS version, the affected device and, for Bluetooth devices, the relevant part of `system_profiler SPBluetoothDataType -json`.
+Bug reports and pull requests are welcome, please here against [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery), not against AirBattery. Helpful are your macOS version, the affected device and, for Bluetooth devices, the relevant part of `system_profiler SPBluetoothDataType -json`, and for Logitech devices also the `ioreg` output mentioned above.
 
 Thanks to everyone who contributed:
 
