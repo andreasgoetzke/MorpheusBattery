@@ -25,6 +25,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
 - **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt.
+- **Akku-Verlauf:** Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
 - **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
 - **Deutsch, Englisch und Chinesisch.** Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
@@ -177,6 +178,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions.
 - **Widgets** for the desktop and Notification Center.
 - **Battery alerts:** a notification when a battery drops below or rises above a level.
+- **Battery history:** a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in its menu. The data stays on this Mac.
 - **Other Macs:** with Nearcast you also see the devices of other Macs on your local network.
 - **Terminal:** the `morpheusbattery` command lists all devices, as JSON or CSV if you like.
 - **German, English and Chinese.** You can choose the language in Settings, independently of macOS.

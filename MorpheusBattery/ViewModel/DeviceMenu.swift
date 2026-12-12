@@ -275,6 +275,7 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
             let alertItem = ActionMenuItem(title: "Battery Alert…".local) { DeviceActions.editAlert(d) }
             alertItem.state = DeviceActions.alert(for: d) != nil ? .on : .off
             submenu.addItem(alertItem)
+            submenu.addItem(ActionMenuItem(title: "Battery History…".local) { HistoryWindowController.shared.show(d) })
         }
         if d.deviceID != "@MacInternalBattery" {
             let pinItem = ActionMenuItem(title: "Pin to Menu Bar".local) { DeviceActions.togglePin(d) }

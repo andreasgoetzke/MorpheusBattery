@@ -164,6 +164,8 @@ struct DevicesView: View {
     @AppStorage("disappearTime") var disappearTime = 20
     @AppStorage("twsMerge") var twsMerge = 5
     @AppStorage("whitelistMode") var whitelistMode = false
+    @AppStorage("recordHistory") var recordHistory = true
+    @State private var confirmClearHistory = false
 
     @State private var hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? []
     @State private var blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? []
@@ -245,6 +247,24 @@ struct DevicesView: View {
             } footer: {
                 Text("If the difference in battery usage between the left and right earbuds is less than this value, MorpheusBattery will show them as one device.")
                     .foregroundStyle(.secondary)
+            }
+
+            Section {
+                Toggle(isOn: $recordHistory) {
+                    Text("Record Battery History")
+                    Text("Keeps the battery level of all devices for 30 days, only on this Mac.")
+                }
+                LabeledContent("Delete the recorded history of all devices") {
+                    Button("Delete History…") { confirmClearHistory = true }
+                }
+            } header: {
+                Text("Battery History")
+            } footer: {
+                Text("Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left.")
+                    .foregroundStyle(.secondary)
+            }
+            .confirmationDialog("Delete the battery history of all devices?", isPresented: $confirmClearHistory) {
+                Button("Delete History", role: .destructive) { BatteryHistory.shared.clear() }
             }
 
             Section {

@@ -1,0 +1,384 @@
+//
+//  BatteryHistory.swift
+//  MorpheusBattery
+//
+//  Akku-Verlauf: zeichnet den Ladestand aller Geräte auf (30 Tage), schätzt die
+//  Restlaufzeit aus der Entladekurve und zeigt beides in einem Fenster mit Diagramm.
+//
+
+import AppKit
+import Charts
+import SwiftUI
+
+// MARK: - Aufzeichnung
+
+struct BatterySample: Codable, Equatable {
+    /// Zeitpunkt des Messwerts (Unix-Zeit)
+    let t: Double
+    /// Ladestand in Prozent
+    let l: Int
+    /// Lädt gerade
+    let c: Bool
+}
+
+struct BatteryEstimate {
+    /// Verbrauch in Prozentpunkten pro Stunde
+    let ratePerHour: Double
+    /// Geschätzte Restlaufzeit in Stunden
+    let remainingHours: Double
+}
+
+final class BatteryHistory {
+    static let shared = BatteryHistory()
+
+    static let keepDays = 30.0
+    /// Ein unveränderter Wert wird höchstens so oft erneut gespeichert
+    private static let repeatInterval = 15.0 * 60
+    /// Größere Lücken unterbrechen die Linie im Diagramm
+    static let gapInterval = 2.0 * 3600
+    private static let saveInterval = 10.0 * 60
+
+    private var samples: [String: [BatterySample]] = [:]
+    private var dirty = false
+    private var lastSave = Date()
+    private let url: URL
+    private let saveQueue = DispatchQueue(label: "MorpheusBattery.history", qos: .utility)
+    private var timer: Timer?
+
+    static var isEnabled: Bool { ud.object(forKey: "recordHistory") as? Bool ?? true }
+
+    private init() {
+        let dir = fd.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+            .appendingPathComponent(Bundle.main.bundleIdentifier ?? "MorpheusBattery")
+        try? fd.createDirectory(at: dir, withIntermediateDirectories: true)
+        url = dir.appendingPathComponent("history.json")
+        if let data = try? Data(contentsOf: url),
+           let decoded = try? JSONDecoder().decode([String: [BatterySample]].self, from: data) {
+            samples = decoded
+        }
+    }
+
+    /// Startet die Aufzeichnung einmal pro Minute
+    func start() {
+        guard timer == nil else { return }
+        timer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in self?.record() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in self?.record() }
+    }
+
+    func record() {
+        guard Self.isEnabled else { return }
+        for group in deviceGroups() {
+            for d in group.devices where d.hasBattery { add(d) }
+        }
+        if dirty && Date().timeIntervalSince(lastSave) > Self.saveInterval { save() }
+    }
+
+    private func add(_ d: Device) {
+        guard (0...100).contains(d.batteryLevel) else { return }
+        // Zeitpunkt des echten Messwerts, damit alte Werte nicht als neu erscheinen
+        let t = d.deviceID == "@MacInternalBattery"
+            ? Date().timeIntervalSince1970
+            : (d.realUpdate != 0 ? d.realUpdate : d.lastUpdate)
+        let sample = BatterySample(t: t, l: d.batteryLevel, c: isCharging(d))
+        var list = samples[d.deviceName] ?? []
+        if let last = list.last {
+            guard t > last.t else { return }
+            if last.l == sample.l && last.c == sample.c && t - last.t < Self.repeatInterval { return }
+        }
+        list.append(sample)
+        samples[d.deviceName] = list
+        dirty = true
+    }
+
+    func save() {
+        let cutoff = Date().timeIntervalSince1970 - Self.keepDays * 86400
+        for (name, list) in samples {
+            let kept = list.filter { $0.t >= cutoff }
+            samples[name] = kept.isEmpty ? nil : kept
+        }
+        dirty = false
+        lastSave = Date()
+        guard let data = try? JSONEncoder().encode(samples) else { return }
+        let url = self.url
+        saveQueue.async { try? data.write(to: url, options: .atomic) }
+    }
+
+    /// Vor dem Beenden: synchron schreiben, sonst geht der Rest verloren
+    func flush() {
+        if dirty { save() }
+        saveQueue.sync {}
+    }
+
+    func clear() {
+        samples = [:]
+        dirty = false
+        let url = self.url
+        saveQueue.async { try? fd.removeItem(at: url) }
+    }
+
+    func samples(for name: String, since: Double = 0) -> [BatterySample] {
+        (samples[name] ?? []).filter { $0.t >= since }
+    }
+
+    /// Restlaufzeit aus der jüngsten Entladephase (seit dem letzten Laden, höchstens 7 Tage)
+    func estimate(for name: String, level: Int) -> BatteryEstimate? {
+        let list = samples(for: name, since: Date().timeIntervalSince1970 - 7 * 86400)
+        guard let last = list.last, !last.c else { return nil }
+        var segment = [last]
+        for s in list.dropLast().reversed() {
+            // Laden beendet die Phase, ebenso ein Anstieg über Messschwankungen hinaus
+            if s.c || s.l + 1 < segment[0].l { break }
+            segment.insert(s, at: 0)
+        }
+        guard let first = segment.first,
+              last.t - first.t >= 3600,
+              first.l - last.l >= 3 else { return nil }
+        // Lineare Regression: Prozent über Stunden
+        let xs = segment.map { ($0.t - first.t) / 3600 }
+        let ys = segment.map { Double($0.l) }
+        let n = Double(segment.count)
+        let mx = xs.reduce(0, +) / n, my = ys.reduce(0, +) / n
+        var num = 0.0, den = 0.0
+        for (x, y) in zip(xs, ys) { num += (x - mx) * (y - my); den += (x - mx) * (x - mx) }
+        guard den > 0 else { return nil }
+        let rate = -num / den
+        guard rate > 0 else { return nil }
+        return BatteryEstimate(ratePerHour: rate, remainingHours: Double(level) / rate)
+    }
+}
+
+// MARK: - Texte
+
+func remainingText(_ e: BatteryEstimate) -> String {
+    let h = e.remainingHours
+    if h < 1 { return "Less than an hour left".local }
+    if h < 48 { return String(format: "About %lld hours left".local, Int(h.rounded())) }
+    return String(format: "About %lld days left".local, Int((h / 24).rounded()))
+}
+
+func usageText(_ e: BatteryEstimate) -> String {
+    if e.ratePerHour >= 1 {
+        return String(format: "Uses %lld %% per hour".local, Int(e.ratePerHour.rounded()))
+    }
+    return String(format: "Uses %lld %% per day".local, max(1, Int((e.ratePerHour * 24).rounded())))
+}
+
+// MARK: - Fenster
+
+final class HistoryWindowController {
+    static let shared = HistoryWindowController()
+    private var windows: [String: NSWindow] = [:]
+
+    func show(_ d: Device, range: HistoryRange = .day) {
+        let window = windows[d.deviceName] ?? {
+            let hosting = NSHostingController(rootView: BatteryHistoryView(deviceName: d.deviceName, fallback: d, range: range))
+            let window = NSWindow(contentViewController: hosting)
+            window.title = String(format: "Battery History: %@".local, d.deviceName)
+            window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+            window.setContentSize(NSSize(width: 560, height: 380))
+            window.isReleasedWhenClosed = false
+            window.center()
+            windows[d.deviceName] = window
+            return window
+        }()
+        NSApp.activate(ignoringOtherApps: true)
+        window.makeKeyAndOrderFront(nil)
+    }
+}
+
+enum HistoryRange: CaseIterable, Identifiable {
+    case day, week, month
+    var id: Self { self }
+    var seconds: Double {
+        switch self {
+        case .day: return 86400
+        case .week: return 7 * 86400
+        case .month: return BatteryHistory.keepDays * 86400
+        }
+    }
+    var title: LocalizedStringKey {
+        switch self {
+        case .day: return "24 Hours"
+        case .week: return "7 Days"
+        case .month: return "30 Days"
+        }
+    }
+}
+
+private struct ChartPoint: Identifiable {
+    let id: Int
+    let date: Date
+    let level: Int
+    let segment: Int
+    /// Einziger Wert seines Abschnitts: als Punkt zeichnen, eine Linie braucht zwei
+    var isolated = false
+}
+
+private struct ChargeSpan: Identifiable {
+    let id: Int
+    let start: Date
+    let end: Date
+}
+
+struct BatteryHistoryView: View {
+    let deviceName: String
+    let fallback: Device
+
+    @State var range: HistoryRange = .day
+    @State private var device: Device?
+    @State private var points: [ChartPoint] = []
+    @State private var spans: [ChargeSpan] = []
+    @State private var estimate: BatteryEstimate?
+    @State private var selection: Date?
+    @State private var now = Date()
+
+    private var current: Device { device ?? fallback }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            header
+            Picker("Period", selection: $range) {
+                ForEach(HistoryRange.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            if points.isEmpty {
+                VStack(spacing: 6) {
+                    Text("No history yet").font(.headline)
+                    Text("MorpheusBattery records the battery level while it is running. The chart fills up over the next hours.")
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                chart
+            }
+        }
+        .padding(20)
+        .frame(minWidth: 440, minHeight: 320)
+        .onAppear(perform: reload)
+        .onChange(of: range) { reload() }
+        .onReceive(dockTimer) { _ in reload() }
+    }
+
+    private var header: some View {
+        HStack(spacing: 12) {
+            Image(getDeviceIcon(current))
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: 28, height: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(deviceName).font(.headline)
+                Text(statusLine).font(.callout).foregroundStyle(.secondary)
+            }
+            Spacer()
+            let tint = batteryTint(current).map { Color(nsColor: $0) }
+            Text("\(current.batteryLevel) %")
+                .font(.title2)
+                .monospacedDigit()
+                .foregroundStyle(tint ?? .primary)
+            Image(systemName: batterySymbolName(current))
+                .font(.title2)
+                .foregroundStyle(tint ?? .primary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var statusLine: String {
+        if isCharging(current) { return "Charging".local }
+        if let e = estimate { return remainingText(e) + " · " + usageText(e) }
+        return "Not enough data for an estimate yet".local
+    }
+
+    private var chart: some View {
+        Chart {
+            ForEach(spans) { span in
+                RectangleMark(xStart: .value("Start", span.start), xEnd: .value("End", span.end))
+                    .foregroundStyle(Color.green.opacity(0.15))
+            }
+            ForEach(points) { p in
+                LineMark(x: .value("Time", p.date), y: .value("Level", p.level), series: .value("Segment", p.segment))
+                    .foregroundStyle(Color.accentColor)
+                    .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
+                if p.isolated {
+                    PointMark(x: .value("Time", p.date), y: .value("Level", p.level))
+                        .foregroundStyle(Color.accentColor)
+                        .symbolSize(20)
+                }
+            }
+            if let selected = nearestPoint {
+                RuleMark(x: .value("Time", selected.date))
+                    .foregroundStyle(.secondary.opacity(0.5))
+                PointMark(x: .value("Time", selected.date), y: .value("Level", selected.level))
+                    .foregroundStyle(Color.accentColor)
+                    .annotation(position: .top, alignment: .center, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
+                        VStack(spacing: 1) {
+                            Text("\(selected.level) %").font(.callout.bold()).monospacedDigit()
+                            Text(selected.date.formatted(range == .day ? .dateTime.hour().minute() : .dateTime.day().month().hour().minute()))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                        .padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 5))
+                    }
+            }
+        }
+        .chartXScale(domain: now.addingTimeInterval(-range.seconds)...now)
+        .chartYScale(domain: 0...100)
+        .chartYAxis {
+            AxisMarks(position: .leading, values: [0, 25, 50, 75, 100]) { value in
+                AxisGridLine()
+                AxisValueLabel { Text("\(value.as(Int.self) ?? 0) %") }
+            }
+        }
+        .chartXSelection(value: $selection)
+        .accessibilityLabel(Text("Battery History"))
+    }
+
+    private var nearestPoint: ChartPoint? {
+        guard let selection else { return nil }
+        return points.min { abs($0.date.timeIntervalSince(selection)) < abs($1.date.timeIntervalSince(selection)) }
+    }
+
+    private func reload() {
+        now = Date()
+        device = deviceGroups().flatMap(\.devices).first { $0.deviceName == deviceName }
+        let since = now.timeIntervalSince1970 - range.seconds
+        let history = BatteryHistory.shared
+        // Ein Wert vor dem Zeitraum, damit die Linie am linken Rand beginnt
+        let all = history.samples(for: deviceName)
+        let firstIndex = all.firstIndex { $0.t >= since } ?? all.endIndex
+        let list = Array(all[max(0, firstIndex - 1)...])
+
+        var newPoints = [ChartPoint]()
+        var newSpans = [ChargeSpan]()
+        var segment = 0
+        var spanStart: Double?
+        for (i, s) in list.enumerated() {
+            if i > 0 && s.t - list[i - 1].t > BatteryHistory.gapInterval {
+                segment += 1
+                if let start = spanStart {
+                    newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: list[i - 1].t)))
+                    spanStart = nil
+                }
+            }
+            newPoints.append(ChartPoint(id: i, date: Date(timeIntervalSince1970: s.t), level: s.l, segment: segment))
+            if s.c && spanStart == nil { spanStart = s.t }
+            if !s.c, let start = spanStart {
+                newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: s.t)))
+                spanStart = nil
+            }
+        }
+        if let start = spanStart, let last = list.last {
+            newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: last.t)))
+        }
+        for i in newPoints.indices {
+            let seg = newPoints[i].segment
+            let alone = (i == 0 || newPoints[i - 1].segment != seg) && (i == newPoints.count - 1 || newPoints[i + 1].segment != seg)
+            newPoints[i].isolated = alone
+        }
+        points = newPoints
+        spans = newSpans
+        estimate = history.estimate(for: deviceName, level: current.batteryLevel)
+    }
+}

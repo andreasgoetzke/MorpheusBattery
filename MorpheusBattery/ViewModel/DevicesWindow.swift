@@ -94,11 +94,14 @@ struct DeviceRow: View {
             }
         }
         .padding(.vertical, 2)
+        .contentShape(Rectangle())
+        .onTapGesture(count: 2) { if device.hasBattery { HistoryWindowController.shared.show(device) } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText(device))
         .contextMenu {
             if device.hasBattery {
                 Button("Battery Alert…") { DeviceActions.editAlert(device) }
+                Button("Battery History…") { HistoryWindowController.shared.show(device) }
             }
             if device.deviceID != "@MacInternalBattery" {
                 Button(DeviceActions.isPinned(device) ? "Unpin This Device" : "Pin to Menu Bar") { DeviceActions.togglePin(device) }

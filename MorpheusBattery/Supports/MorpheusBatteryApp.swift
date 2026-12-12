@@ -160,6 +160,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         MagicBattery.shared.startScan()
         IDeviceBattery.shared.startScan()
         LogitechBattery.shared.startScan()
+        BatteryHistory.shared.start()
         
         restartStaleWidgetExtension()
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
@@ -220,6 +221,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                     iconName: "keyboard.fill", onConfirm: { _ in })
             }
         }
+        // Akku-Verlauf eines Geräts ohne Klick: -showHistory "<Gerätename>"
+        if let i = CommandLine.arguments.firstIndex(of: "-showHistory"), i + 1 < CommandLine.arguments.count {
+            let name = CommandLine.arguments[i + 1]
+            // Geräte erscheinen erst nach und nach: bis zu einer Minute warten
+            var tries = 0
+            Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { timer in
+                tries += 1
+                if let d = deviceGroups().flatMap(\.devices).first(where: { $0.deviceName == name }) {
+                    HistoryWindowController.shared.show(d, range: CommandLine.arguments.contains("-week") ? .week : .day)
+                    timer.invalidate()
+                } else if tries > 30 { timer.invalidate() }
+            }
+        }
         #endif
 
         if readBTHID {
@@ -232,6 +246,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     
     func applicationWillTerminate(_ notification: Notification) {
         if let act = keepAliveActivity { ProcessInfo.processInfo.endActivity(act) }
+        BatteryHistory.shared.flush()
 
         _ = process(path: "/usr/bin/killall", arguments: ["idevicesyslog"])
     }

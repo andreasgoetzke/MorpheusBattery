@@ -197,3 +197,28 @@
 "Battery Alert for %@" = "Akku-Hinweis für „%@“";
 "Logitech keyboards via Bluetooth need Input Monitoring access." = "Logitech-Tastaturen per Bluetooth brauchen die Freigabe „Eingabeüberwachung“.";
 "Open Settings" = "Einstellungen öffnen";
+
+/* Akku-Verlauf */
+"Battery History…" = "Akku-Verlauf…";
+"Battery History: %@" = "Akku-Verlauf: %@";
+"Battery History" = "Akku-Verlauf";
+"24 Hours" = "24 Stunden";
+"7 Days" = "7 Tage";
+"30 Days" = "30 Tage";
+"Period" = "Zeitraum";
+"Time" = "Zeit";
+"No history yet" = "Noch kein Verlauf";
+"MorpheusBattery records the battery level while it is running. The chart fills up over the next hours." = "MorpheusBattery zeichnet den Akkustand auf, solange die App läuft. Das Diagramm füllt sich in den nächsten Stunden.";
+"Not enough data for an estimate yet" = "Noch zu wenige Werte für eine Schätzung";
+"Less than an hour left" = "Reicht noch weniger als eine Stunde";
+"About %lld hours left" = "Reicht noch etwa %lld Std.";
+"About %lld days left" = "Reicht noch etwa %lld Tage";
+"Uses %lld %% per hour" = "Verbrauch %lld %% pro Stunde";
+"Uses %lld %% per day" = "Verbrauch %lld %% pro Tag";
+"Record Battery History" = "Akku-Verlauf aufzeichnen";
+"Keeps the battery level of all devices for 30 days, only on this Mac." = "Speichert den Akkustand aller Geräte 30 Tage lang, nur auf diesem Mac.";
+"Delete the recorded history of all devices" = "Aufgezeichneten Verlauf aller Geräte löschen";
+"Delete History…" = "Verlauf löschen…";
+"Delete History" = "Verlauf löschen";
+"Delete the battery history of all devices?" = "Akku-Verlauf aller Geräte löschen?";
+"Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left." = "Doppelklicke im Fenster „Geräte“ auf ein Gerät oder wähle in seinem Menü „Akku-Verlauf…“, um das Diagramm und die geschätzte Restlaufzeit zu sehen.";

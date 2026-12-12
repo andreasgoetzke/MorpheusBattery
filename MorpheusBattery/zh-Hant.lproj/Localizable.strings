@@ -179,3 +179,29 @@
 "Battery Alert for %@" = "「%@」的電量提醒";
 "Logitech keyboards via Bluetooth need Input Monitoring access." = "透過藍芽連接的羅技鍵盤需要「輸入監控」權限.";
 "Open Settings" = "打開設定";
+
+/* 電量歷史 */
+"Battery History…" = "電量歷史…";
+"Battery History: %@" = "電量歷史：%@";
+"Battery History" = "電量歷史";
+"24 Hours" = "24 小時";
+"7 Days" = "7 天";
+"30 Days" = "30 天";
+"Period" = "時段";
+"Time" = "時間";
+"Charging" = "正在充電";
+"No history yet" = "尚無歷史記錄";
+"MorpheusBattery records the battery level while it is running. The chart fills up over the next hours." = "MorpheusBattery 會在執行時記錄電量，圖表將在接下來幾小時內逐漸填滿。";
+"Not enough data for an estimate yet" = "資料不足，暫無法估算";
+"Less than an hour left" = "剩餘不到 1 小時";
+"About %lld hours left" = "大約還能使用 %lld 小時";
+"About %lld days left" = "大約還能使用 %lld 天";
+"Uses %lld %% per hour" = "每小時消耗 %lld%%";
+"Uses %lld %% per day" = "每天消耗 %lld%%";
+"Record Battery History" = "記錄電量歷史";
+"Keeps the battery level of all devices for 30 days, only on this Mac." = "保留所有裝置 30 天的電量記錄，僅儲存在這台 Mac 上。";
+"Delete the recorded history of all devices" = "刪除所有裝置的歷史記錄";
+"Delete History…" = "刪除歷史…";
+"Delete History" = "刪除歷史";
+"Delete the battery history of all devices?" = "要刪除所有裝置的電量歷史嗎？";
+"Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left." = "在「裝置」視窗中按兩下裝置，或在其選單中選擇「電量歷史…」，即可查看圖表和預計剩餘時間。";
