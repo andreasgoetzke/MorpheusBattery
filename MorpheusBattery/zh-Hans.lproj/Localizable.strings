@@ -183,6 +183,10 @@
 /* 电量历史 */
 "Battery History…" = "电量历史…";
 "Battery History: %@" = "电量历史：%@";
+"Previous Device (←)" = "上一个设备（←）";
+"Next Device (→)" = "下一个设备（→）";
+"Previous Device" = "上一个设备";
+"Next Device" = "下一个设备";
 "Battery History" = "电量历史";
 "24 Hours" = "24 小时";
 "7 Days" = "7 天";

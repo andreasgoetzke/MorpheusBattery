@@ -201,6 +201,10 @@
 /* Akku-Verlauf */
 "Battery History…" = "Akku-Verlauf…";
 "Battery History: %@" = "Akku-Verlauf: %@";
+"Previous Device (←)" = "Voriges Gerät (←)";
+"Next Device (→)" = "Nächstes Gerät (→)";
+"Previous Device" = "Voriges Gerät";
+"Next Device" = "Nächstes Gerät";
 "Battery History" = "Akku-Verlauf";
 "24 Hours" = "24 Stunden";
 "7 Days" = "7 Tage";

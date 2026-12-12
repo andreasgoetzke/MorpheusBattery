@@ -183,6 +183,10 @@
 /* 電量歷史 */
 "Battery History…" = "電量歷史…";
 "Battery History: %@" = "電量歷史：%@";
+"Previous Device (←)" = "上一個裝置（←）";
+"Next Device (→)" = "下一個裝置（→）";
+"Previous Device" = "上一個裝置";
+"Next Device" = "下一個裝置";
 "Battery History" = "電量歷史";
 "24 Hours" = "24 小時";
 "7 Days" = "7 天";

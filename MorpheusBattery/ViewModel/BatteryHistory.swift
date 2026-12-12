@@ -7,6 +7,7 @@
 //
 
 import AppKit
+import Combine
 import Charts
 import SwiftUI
 
@@ -165,25 +166,82 @@ func usageText(_ e: BatteryEstimate) -> String {
 
 // MARK: - Fenster
 
+/// Welches Gerät das Verlaufsfenster zeigt; ←/→ wechselt zum vorigen/nächsten Gerät mit Akku
+final class HistorySelection: ObservableObject {
+    @Published var deviceName: String
+    @Published var fallback: Device
+
+    init(_ d: Device) {
+        deviceName = d.deviceName
+        fallback = d
+    }
+
+    /// Geräte mit Akku in der Reihenfolge des Fensters „Geräte“
+    static func candidates() -> [Device] {
+        var seen = Set<String>()
+        return deviceGroups().flatMap(\.devices).filter { $0.hasBattery && seen.insert($0.deviceName).inserted }
+    }
+
+    var canStep: Bool { Self.candidates().count > 1 }
+
+    func step(_ delta: Int) {
+        let list = Self.candidates()
+        guard list.count > 1 else { return }
+        let i = list.firstIndex { $0.deviceName == deviceName } ?? (delta > 0 ? -1 : 0)
+        let next = list[((i + delta) % list.count + list.count) % list.count]
+        fallback = next
+        deviceName = next.deviceName
+    }
+}
+
 final class HistoryWindowController {
     static let shared = HistoryWindowController()
-    private var windows: [String: NSWindow] = [:]
+    private var window: NSWindow?
+    private var selection: HistorySelection?
+    private var rangeBox = HistoryRangeBox()
+    private var keyMonitor: Any?
+    private var titleWatch: AnyCancellable?
 
-    func show(_ d: Device, range: HistoryRange = .day) {
-        let window = windows[d.deviceName] ?? {
-            let hosting = NSHostingController(rootView: BatteryHistoryView(deviceName: d.deviceName, fallback: d, range: range))
-            let window = NSWindow(contentViewController: hosting)
-            window.title = String(format: "Battery History: %@".local, d.deviceName)
-            window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-            window.setContentSize(NSSize(width: 560, height: 380))
-            window.isReleasedWhenClosed = false
-            window.center()
-            windows[d.deviceName] = window
-            return window
-        }()
+    func show(_ d: Device, range: HistoryRange? = nil) {
+        if let range { rangeBox.range = range }
+        if let window, let selection {
+            selection.fallback = d
+            selection.deviceName = d.deviceName
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            return
+        }
+        let selection = HistorySelection(d)
+        let hosting = NSHostingController(rootView: BatteryHistoryView(selection: selection, rangeBox: rangeBox))
+        let window = NSWindow(contentViewController: hosting)
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+        window.setContentSize(NSSize(width: 560, height: 380))
+        window.isReleasedWhenClosed = false
+        window.center()
+        titleWatch = selection.$deviceName.sink { [weak window] name in
+            window?.title = String(format: "Battery History: %@".local, name)
+        }
+        // ← / → ohne Zusatztaste: voriges/nächstes Gerät. Lokaler Monitor, damit es auch greift,
+        // wenn die Zeitraum-Auswahl den Fokus hat.
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak window, weak selection] event in
+            guard let window, event.window === window, let selection,
+                  event.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty else { return event }
+            switch event.keyCode {
+            case 123: selection.step(-1); return nil
+            case 124: selection.step(1); return nil
+            default: return event
+            }
+        }
+        self.window = window
+        self.selection = selection
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
     }
+}
+
+/// Zeitraum über Gerätewechsel hinweg merken
+final class HistoryRangeBox: ObservableObject {
+    @Published var range: HistoryRange = .day
 }
 
 enum HistoryRange: CaseIterable, Identifiable {
@@ -221,23 +279,39 @@ private struct ChargeSpan: Identifiable {
 }
 
 struct BatteryHistoryView: View {
-    let deviceName: String
-    let fallback: Device
+    @ObservedObject var selection: HistorySelection
+    @ObservedObject var rangeBox: HistoryRangeBox
 
-    @State var range: HistoryRange = .day
+    private var deviceName: String { selection.deviceName }
+    private var fallback: Device { selection.fallback }
+    private var range: HistoryRange { rangeBox.range }
     @State private var device: Device?
     @State private var points: [ChartPoint] = []
     @State private var spans: [ChargeSpan] = []
     @State private var estimate: BatteryEstimate?
-    @State private var selection: Date?
+    @State private var chartSelection: Date?
     @State private var now = Date()
 
     private var current: Device { device ?? fallback }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            header
-            Picker("Period", selection: $range) {
+            HStack(spacing: 10) {
+                header
+                if selection.canStep {
+                    HStack(spacing: 2) {
+                        Button { selection.step(-1) } label: { Image(systemName: "chevron.left") }
+                            .help("Previous Device (←)")
+                            .accessibilityLabel(Text("Previous Device"))
+                        Button { selection.step(1) } label: { Image(systemName: "chevron.right") }
+                            .help("Next Device (→)")
+                            .accessibilityLabel(Text("Next Device"))
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.secondary)
+                }
+            }
+            Picker("Period", selection: $rangeBox.range) {
                 ForEach(HistoryRange.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
@@ -258,6 +332,7 @@ struct BatteryHistoryView: View {
         .frame(minWidth: 440, minHeight: 320)
         .onAppear(perform: reload)
         .onChange(of: range) { reload() }
+        .onChange(of: deviceName) { chartSelection = nil; reload() }
         .onReceive(dockTimer) { _ in reload() }
     }
 
@@ -331,13 +406,13 @@ struct BatteryHistoryView: View {
                 AxisValueLabel { Text("\(value.as(Int.self) ?? 0) %") }
             }
         }
-        .chartXSelection(value: $selection)
+        .chartXSelection(value: $chartSelection)
         .accessibilityLabel(Text("Battery History"))
     }
 
     private var nearestPoint: ChartPoint? {
-        guard let selection else { return nil }
-        return points.min { abs($0.date.timeIntervalSince(selection)) < abs($1.date.timeIntervalSince(selection)) }
+        guard let chartSelection else { return nil }
+        return points.min { abs($0.date.timeIntervalSince(chartSelection)) < abs($1.date.timeIntervalSince(chartSelection)) }
     }
 
     private func reload() {
