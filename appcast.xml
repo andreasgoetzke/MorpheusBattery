@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.1</title>
+            <pubDate>Sat, 12 Dec 2026 18:53:22 +0100</pubDate>
+            <sparkle:version>184</sparkle:version>
+            <sparkle:shortVersionString>1.8.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Rechtsklick auf ein Gerät in der Menüleiste entfernt es wieder aus der Menüleiste</li>
+                <li>Im Fenster „Geräte“ öffnet ein Diagramm-Symbol am Zeilenende den Akku-Verlauf</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.1/MorpheusBattery-1.8.1.zip" sparkle:edSignature="O8EeBP0TwL3khvSZ8nyu2gbOgj/zLDISHc9iRjOcsI8hpBNIFGbFPvE6wg3h2lOuyJZNTMdYQ0ZCmOyYcUAdCw==" length="10868843" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.0</title>
             <pubDate>Sat, 12 Dec 2026 18:21:12 +0100</pubDate>
             <sparkle:version>183</sparkle:version>
