@@ -46,6 +46,24 @@ class LogitechBattery {
                     lastUpdate: Date().timeIntervalSince1970,
                     realUpdate: Date().timeIntervalSince1970))
             }
+            requestInputMonitoringOnce()
+        }
+    }
+}
+
+extension LogitechBattery {
+    /// Bittet einmalig um „Eingabeüberwachung“, sobald eine Logitech-Tastatur per Bluetooth gefunden wurde.
+    /// Danach steht die App in den Systemeinstellungen; der Hinweis in den Einstellungen führt dorthin.
+    func requestInputMonitoringOnce() {
+        guard LogitechHIDPP.needsInputMonitoring, !LogitechHIDPP.inputMonitoringGranted,
+              !ud.bool(forKey: "logitechAskedInputMonitoring") else { return }
+        ud.set(true, forKey: "logitechAskedInputMonitoring")
+        DispatchQueue.main.async { _ = IOHIDRequestAccess(kIOHIDRequestTypeListenEvent) }
+    }
+
+    static func openInputMonitoringSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+            NSWorkspace.shared.open(url)
         }
     }
 }
@@ -78,25 +96,37 @@ final class LogitechHIDPP {
     /// Fragt alle Logitech-Empfänger und direkt per Bluetooth verbundenen Logitech-Geräte ab.
     static func readAll() -> [LogitechDevice] {
         let manager = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
-        // HID++ läuft über herstellereigene Schnittstellen: 0xFF00 (Empfänger) und 0xFF43 (Bluetooth)
-        let matching = [0xFF00, 0xFF43].map { [kIOHIDVendorIDKey: vendorID, kIOHIDPrimaryUsagePageKey: $0] }
+        // HID++ läuft über herstellereigene Collections: 0xFF00 (Empfänger) und 0xFF43 (Bluetooth).
+        // Am USB-Empfänger ist das eine eigene Schnittstelle. Per Bluetooth (LE) meldet macOS das
+        // Gerät aber als ein einziges HID-Gerät, dessen Hauptnutzung Tastatur oder Maus ist; die
+        // HID++-Collection steht dann nur in DeviceUsagePairs. Deshalb über die Device-Usage suchen.
+        let matching = [0xFF00, 0xFF43].map { [kIOHIDVendorIDKey: vendorID, kIOHIDDeviceUsagePageKey: $0] }
         IOHIDManagerSetDeviceMatchingMultiple(manager, matching as CFArray)
-        guard let runLoop = CFRunLoopGetCurrent() else { return [] }
-        IOHIDManagerScheduleWithRunLoop(manager, runLoop, CFRunLoopMode.defaultMode.rawValue)
-        defer {
-            IOHIDManagerUnscheduleFromRunLoop(manager, runLoop, CFRunLoopMode.defaultMode.rawValue)
-            IOHIDManagerClose(manager, IOOptionBits(kIOHIDOptionsTypeNone))
-        }
-        guard IOHIDManagerOpen(manager, IOOptionBits(kIOHIDOptionsTypeNone)) == kIOReturnSuccess,
+        guard let runLoop = CFRunLoopGetCurrent(),
               let hidDevices = IOHIDManagerCopyDevices(manager) as? Set<IOHIDDevice> else { return [] }
 
         var result = [LogitechDevice]()
         for hidDevice in hidDevices where (property(hidDevice, kIOHIDMaxOutputReportSizeKey) as? Int ?? 0) >= longReportSize {
+            let transport = (property(hidDevice, kIOHIDTransportKey) as? String) ?? ""
+            // Bluetooth-Tastaturen lassen sich nur mit der Freigabe „Eingabeüberwachung“ öffnen
+            if transport != "USB" && IOHIDDeviceConformsTo(hidDevice, UInt32(kHIDPage_GenericDesktop), UInt32(kHIDUsage_GD_Keyboard)) {
+                needsInputMonitoring = true
+                guard inputMonitoringGranted else { continue }
+            }
+            // Jedes Gerät einzeln öffnen: Scheitert eins, sollen die anderen trotzdem gelesen werden
+            guard IOHIDDeviceOpen(hidDevice, IOOptionBits(kIOHIDOptionsTypeNone)) == kIOReturnSuccess else {
+                print("⚠️ Logitech: \(property(hidDevice, kIOHIDProductKey) as? String ?? "?") lässt sich nicht öffnen")
+                continue
+            }
+            IOHIDDeviceScheduleWithRunLoop(hidDevice, runLoop, CFRunLoopMode.defaultMode.rawValue)
+            defer {
+                IOHIDDeviceUnscheduleFromRunLoop(hidDevice, runLoop, CFRunLoopMode.defaultMode.rawValue)
+                IOHIDDeviceClose(hidDevice, IOOptionBits(kIOHIDOptionsTypeNone))
+            }
             let session = LogitechHIDPP(device: hidDevice)
             session.listen()
             let productID = property(hidDevice, kIOHIDProductIDKey) as? Int ?? 0
             let serial = (property(hidDevice, kIOHIDSerialNumberKey) as? String) ?? String(format: "%04X", productID)
-            let transport = (property(hidDevice, kIOHIDTransportKey) as? String) ?? ""
             // Am Empfänger haben die Geräte die Nummern 1 bis 6, direkt verbunden antwortet das Gerät auf 0xFF
             let indices: [UInt8] = transport == "USB" ? Array(1...6) : [0xFF]
             for index in indices {
@@ -106,6 +136,13 @@ final class LogitechHIDPP {
             }
         }
         return result
+    }
+
+    /// Wurde beim letzten Suchen eine Logitech-Tastatur per Bluetooth gefunden?
+    static var needsInputMonitoring = false
+
+    static var inputMonitoringGranted: Bool {
+        IOHIDCheckAccess(kIOHIDRequestTypeListenEvent) == kIOHIDAccessTypeGranted
     }
 
     private static func property(_ device: IOHIDDevice, _ key: String) -> Any? {

@@ -177,3 +177,5 @@
 "License" = "许可协议";
 "Play Sound" = "播放提示音";
 "Battery Alert for %@" = "“%@”的电量提醒";
+"Logitech keyboards via Bluetooth need Input Monitoring access." = "通过蓝牙连接的罗技键盘需要“输入监控”权限.";
+"Open Settings" = "打开设置";

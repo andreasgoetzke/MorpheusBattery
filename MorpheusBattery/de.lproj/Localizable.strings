@@ -195,3 +195,5 @@
 "License" = "Lizenz";
 "Play Sound" = "Ton abspielen";
 "Battery Alert for %@" = "Akku-Hinweis für „%@“";
+"Logitech keyboards via Bluetooth need Input Monitoring access." = "Logitech-Tastaturen per Bluetooth brauchen die Freigabe „Eingabeüberwachung“.";
+"Open Settings" = "Einstellungen öffnen";

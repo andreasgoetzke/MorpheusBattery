@@ -196,6 +196,14 @@ struct DevicesView: View {
                 .onChange(of: readLogitech) { newValue in
                     if newValue { LogitechBattery.shared.scanDevices() }
                 }
+                if readLogitech && LogitechHIDPP.needsInputMonitoring && !LogitechHIDPP.inputMonitoringGranted {
+                    HStack {
+                        Text("Logitech keyboards via Bluetooth need Input Monitoring access.")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Open Settings") { LogitechBattery.openInputMonitoringSettings() }
+                    }
+                }
                 Toggle(isOn: $readBLEDevice) {
                     Text("Discover more BLE devices")
                     Text("Beta. Also finds devices that aren't yours. Hide them below.")
