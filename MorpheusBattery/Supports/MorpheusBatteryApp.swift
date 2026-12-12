@@ -226,6 +226,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             SettingsView.initialTab = CommandLine.arguments[i + 1]
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { openSettingPanel() }
         }
+        // Rechtsklick-Menü des ersten angehefteten Geräts prüfen und dessen letzten Eintrag (Ablösen) wählen: -testUnpinMenu
+        if CommandLine.arguments.contains("-testUnpinMenu") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+                guard let name = pinnedItems.first?.button?.toolTip else { FileHandle.standardError.write("TESTUNPIN keine Symbole\n".data(using: .utf8)!); return }
+                let menu = PinnedItemMenu.shared.menu(for: name)
+                FileHandle.standardError.write("TESTUNPIN Menü für \(name): \(menu.items.map { $0.isSeparatorItem ? "—" : $0.title })\n".data(using: .utf8)!)
+                menu.performActionForItem(at: menu.items.count - 1)
+                FileHandle.standardError.write("TESTUNPIN danach: Symbole \(pinnedItems.compactMap { $0.button?.toolTip }), Liste \(ud.stringArray(forKey: "pinnedList") ?? [])\n".data(using: .utf8)!)
+            }
+        }
         // Akku-Verlauf eines Geräts ohne Klick: -showHistory "<Gerätename>" [-week | -month]
         if let i = CommandLine.arguments.firstIndex(of: "-showHistory"), i + 1 < CommandLine.arguments.count {
             let name = CommandLine.arguments[i + 1]
@@ -362,6 +372,34 @@ public extension UserDefaults {
     }
 }
 
+/// Rechtsklick auf ein angeheftetes Gerät in der Menüleiste: kleines Menü zum Ablösen
+final class PinnedItemMenu: NSObject {
+    static let shared = PinnedItemMenu()
+
+    @objc func clicked(_ sender: NSStatusBarButton) {
+        guard let name = sender.toolTip,
+              let item = pinnedItems.first(where: { $0.button === sender }) else { return }
+        // Menü nur für diesen Klick anhängen, sonst öffnet es auch der Linksklick
+        item.menu = menu(for: name)
+        sender.performClick(nil)
+        item.menu = nil
+    }
+
+    func menu(for name: String) -> NSMenu {
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        let title = NSMenuItem(title: name, action: nil, keyEquivalent: "")
+        title.isEnabled = false
+        menu.addItem(title)
+        if let d = deviceGroups().flatMap(\.devices).first(where: { $0.deviceName == name }), d.hasBattery {
+            menu.addItem(ActionMenuItem(title: "Battery History…".local) { HistoryWindowController.shared.show(d) })
+        }
+        menu.addItem(.separator())
+        menu.addItem(ActionMenuItem(title: "Unpin This Device".local) { DeviceActions.unpin(name) })
+        return menu
+    }
+}
+
 func refeshPinnedBar(unpin: String? = nil) {
     var pinnedList = (ud.object(forKey: "pinnedList") as? [String]) ?? []
     if let unpin = unpin { pinnedList.removeAll(where: { $0 == unpin }) }
@@ -389,6 +427,9 @@ func refeshPinnedBar(unpin: String? = nil) {
                 button.image = image
                 button.title = "\(device.batteryLevel)\(device.isCharging != 0  ? "⚡︎" : "%")"
                 button.toolTip = device.deviceName
+                button.target = PinnedItemMenu.shared
+                button.action = #selector(PinnedItemMenu.clicked(_:))
+                button.sendAction(on: [.rightMouseUp])
             }
             pinnedItems.append(statusItem)
         }

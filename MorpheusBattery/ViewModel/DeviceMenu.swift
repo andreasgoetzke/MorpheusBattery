@@ -122,12 +122,17 @@ enum DeviceActions {
         ((ud.object(forKey: "pinnedList") as? [String]) ?? []).contains(d.deviceName)
     }
 
+    static func unpin(_ name: String) {
+        var list = (ud.object(forKey: "pinnedList") as? [String]) ?? []
+        list.removeAll { $0 == name }
+        ud.set(list, forKey: "pinnedList")
+        refeshPinnedBar(unpin: name)
+    }
+
     static func togglePin(_ d: Device) {
         var list = (ud.object(forKey: "pinnedList") as? [String]) ?? []
         if list.contains(d.deviceName) {
-            list.removeAll { $0 == d.deviceName }
-            ud.set(list, forKey: "pinnedList")
-            refeshPinnedBar(unpin: d.deviceName)
+            unpin(d.deviceName)
         } else {
             list.append(d.deviceName)
             ud.set(list, forKey: "pinnedList")

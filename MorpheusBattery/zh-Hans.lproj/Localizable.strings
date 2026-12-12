@@ -205,3 +205,4 @@
 "Delete History" = "删除历史";
 "Delete the battery history of all devices?" = "要删除所有设备的电量历史吗？";
 "Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left." = "在“设备”窗口中双击设备，或在其菜单中选择“电量历史…”，即可查看图表和预计剩余时间。";
+"Unpin This Device" = "不再在菜单栏中显示";
