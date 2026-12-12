@@ -12,22 +12,31 @@ import WidgetKit
 
 struct SettingsView: View {
     @AppStorage("showDebug") var showDebug: Bool = false
+    /// Debug-Start (-showSettings): Tab, mit dem das Fenster aufgeht
+    static var initialTab = "general"
+    @State private var tab = SettingsView.initialTab
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             GeneralView()
                 .tabItem { Label("General", systemImage: "gearshape") }
+                .tag("general")
             DevicesView()
                 .tabItem { Label("Devices", systemImage: "keyboard.badge.ellipsis") }
+                .tag("devices")
             DisplayView()
                 .tabItem { Label("Display", systemImage: "menubar.dock.rectangle") }
+                .tag("display")
             WidgetView()
                 .tabItem { Label("Widgets", systemImage: "square.grid.2x2") }
+                .tag("widgets")
             NearcastView()
                 .tabItem { Label("Other Macs", systemImage: "macbook.and.iphone") }
+                .tag("nearcast")
             if showDebug {
                 DebugView()
                     .tabItem { Label("Debug", systemImage: "ladybug") }
+                    .tag("debug")
             }
         }
         .frame(width: 560)
@@ -173,6 +182,7 @@ struct DevicesView: View {
     private let intervals = [1, 2, 3, 5, 10, 15, 30]
 
     var body: some View {
+        ScrollViewReader { proxy in
         Form {
             Section("Scanner") {
                 Toggle(isOn: $readIDevice) {
@@ -263,6 +273,7 @@ struct DevicesView: View {
                 Text("Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left.")
                     .foregroundStyle(.secondary)
             }
+            .id("history")
             .confirmationDialog("Delete the battery history of all devices?", isPresented: $confirmClearHistory) {
                 Button("Delete History", role: .destructive) { BatteryHistory.shared.clear() }
             }
@@ -311,7 +322,15 @@ struct DevicesView: View {
         .formStyle(.grouped)
         .frame(height: 640)
         .onChange(of: blockedItems) { ud.setValue($0, forKey: "blockedDevices") }
-        .onAppear { hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? [] }
+        .onAppear {
+            hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? []
+            // Debug-Start (-scrollTo <id>): zu einem Abschnitt scrollen, für Bildschirmfotos
+            if let i = CommandLine.arguments.firstIndex(of: "-scrollTo"), i + 1 < CommandLine.arguments.count {
+                let id = CommandLine.arguments[i + 1]
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { proxy.scrollTo(id, anchor: .bottom) }
+            }
+        }
+        }
     }
 
     private func addBlocked() {

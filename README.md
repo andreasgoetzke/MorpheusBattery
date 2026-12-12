@@ -54,7 +54,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 <p align="center">
 <img src="./img/settings-general.png" width="400" alt="Einstellungen, Bereich Allgemein" />
-<img src="./img/settings-devices.png" width="400" alt="Einstellungen, Bereich Geräte" />
+<img src="./img/settings-devices.png" width="400" alt="Einstellungen, Bereich Geräte, mit dem neuen Abschnitt Akku-Verlauf" />
 </p>
 
 ## Voraussetzungen

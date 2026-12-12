@@ -221,6 +221,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                     iconName: "keyboard.fill", onConfirm: { _ in })
             }
         }
+        // Einstellungen auf einem Tab öffnen: -showSettings <general|devices|display|widgets|nearcast>
+        if let i = CommandLine.arguments.firstIndex(of: "-showSettings"), i + 1 < CommandLine.arguments.count {
+            SettingsView.initialTab = CommandLine.arguments[i + 1]
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { openSettingPanel() }
+        }
         // Akku-Verlauf eines Geräts ohne Klick: -showHistory "<Gerätename>" [-week | -month]
         if let i = CommandLine.arguments.firstIndex(of: "-showHistory"), i + 1 < CommandLine.arguments.count {
             let name = CommandLine.arguments[i + 1]
