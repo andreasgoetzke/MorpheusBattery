@@ -68,6 +68,7 @@ struct DeviceListView: View {
 struct DeviceRow: View {
     let device: Device
     let remote: Bool
+    @State private var hovering = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -91,13 +92,28 @@ struct DeviceRow: View {
                     .foregroundStyle(tint ?? .secondary)
                 Image(systemName: batterySymbolName(device))
                     .foregroundStyle(tint ?? .primary)
+                // Erscheint beim Überfahren und zeigt, dass es einen Verlauf gibt; Platz bleibt reserviert, damit nichts springt
+                Button { HistoryWindowController.shared.show(device) } label: {
+                    Image(systemName: "chart.xyaxis.line")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help("Battery History…")
+                .opacity(hovering ? 1 : 0)
+                .disabled(!hovering)
             }
         }
         .padding(.vertical, 2)
         .contentShape(Rectangle())
+        .onHover { hovering = $0 }
         .onTapGesture(count: 2) { if device.hasBattery { HistoryWindowController.shared.show(device) } }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText(device))
+        .accessibilityActions {
+            if device.hasBattery {
+                Button("Battery History…") { HistoryWindowController.shared.show(device) }
+            }
+        }
         .contextMenu {
             if device.hasBattery {
                 Button("Battery Alert…") { DeviceActions.editAlert(device) }
