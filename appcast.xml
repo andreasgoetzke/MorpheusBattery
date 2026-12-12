@@ -3,6 +3,19 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.11</title>
+            <pubDate>Sat, 12 Dec 2026 10:04:04 +0100</pubDate>
+            <sparkle:version>181</sparkle:version>
+            <sparkle:shortVersionString>1.7.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Logitech-Mäuse und -Tastaturen per Bluetooth (z. B. MX Master 3) erscheinen nicht mehr doppelt</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.11/MorpheusBattery-1.7.11.zip" sparkle:edSignature="jh1uEXweTub9C18qdRc61aCXC1myhHTVyfJODmk7vZoFm31yx2yMetEzHyTRXxPGDO9Cmx8ACiBF7cjpwmXdCA==" length="10689493" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.10</title>
             <pubDate>Sat, 12 Dec 2026 09:41:05 +0100</pubDate>
             <sparkle:version>180</sparkle:version>
