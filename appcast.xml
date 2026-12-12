@@ -3,6 +3,19 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.12</title>
+            <pubDate>Sat, 12 Dec 2026 17:57:35 +0100</pubDate>
+            <sparkle:version>182</sparkle:version>
+            <sparkle:shortVersionString>1.7.12</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Das zuletzt aus der Menüleiste abgelöste Gerät verschwindet sofort, nicht erst nach einem Neustart</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.12/MorpheusBattery-1.7.12.zip" sparkle:edSignature="cSSDUmpJjPPMeUh8UYCdRxHmYYmmKeRK97GehnvYkD1wxcERgXWVHWGFcJasQOExnLSgHK+qnclaeG9YQO8iCw==" length="10690680" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.11</title>
             <pubDate>Sat, 12 Dec 2026 10:04:04 +0100</pubDate>
             <sparkle:version>181</sparkle:version>
