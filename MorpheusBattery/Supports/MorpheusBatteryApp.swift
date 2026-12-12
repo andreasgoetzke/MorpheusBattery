@@ -343,9 +343,15 @@ public extension UserDefaults {
 }
 
 func refeshPinnedBar(unpin: String? = nil) {
-    var pinnedList = (ud.object(forKey: "pinnedList") ?? []) as! [String]
-    if pinnedList.isEmpty { return }
+    var pinnedList = (ud.object(forKey: "pinnedList") as? [String]) ?? []
     if let unpin = unpin { pinnedList.removeAll(where: { $0 == unpin }) }
+    // Nichts mehr angeheftet: verbliebene Symbole entfernen (sonst bleibt das zuletzt abgelöste Gerät bis zum Neustart stehen)
+    if pinnedList.isEmpty {
+        let expItems = pinnedItems
+        pinnedItems.removeAll()
+        DispatchQueue.main.async { for e in expItems { NSStatusBar.system.removeStatusItem(e) } }
+        return
+    }
     var allDevices = MorpheusBatteryModel.getAll()
     let ncFiles = getFiles(withExtension: "json", in: ncFolder)
     for ncFile in ncFiles { allDevices += MorpheusBatteryModel.ncGetAll(url: ncFile) }
