@@ -25,7 +25,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 <img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, Restlaufzeit etwa 76 Tage" />
 </p>
 
-- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Untermenü eines Geräts in der Menüleiste.
+- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Untermenü eines Geräts in der Menüleiste.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Ab dem Update:** Die Aufzeichnung beginnt mit Version 1.8.0. Das Diagramm füllt sich also erst in den nächsten Stunden und Tagen.
 
@@ -33,6 +33,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.1 | Angeheftete Geräte per Rechtsklick aus der Menüleiste entfernen; Diagramm-Symbol im Fenster „Geräte“ |
 | 1.8.0 | Akku-Verlauf mit Diagramm und geschätzter Restlaufzeit |
 | 1.7.12 | Das zuletzt aus der Menüleiste abgelöste Gerät verschwindet sofort |
 | 1.7.10 / 1.7.11 | Logitech-Geräte direkt per Bluetooth, etwa MX Keys Mini und MX Master 3 |
@@ -43,8 +44,8 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
 - **Apple Pencil:** Den Ladestand des Stifts liest MorpheusBattery über das iPad mit, an dem er gekoppelt ist, mit Namen (etwa „Apple Pencil Pro“) und Ladeanzeige.
 - **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger, seit Version 1.7.10 auch direkt per Bluetooth verbundene Geräte wie die MX Keys Mini. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
-- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, in der Menüleiste anzeigen, Namen kopieren, ausblenden.
-- **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit.
+- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, Akku-Verlauf, in der Menüleiste anzeigen, Namen kopieren, ausblenden. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
+- **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit, das Diagramm-Symbol am Zeilenende öffnet den Akku-Verlauf.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
 - **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt.
 - **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü. Die Werte bleiben auf diesem Mac.
@@ -121,6 +122,9 @@ Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet
 
 **Meine Logitech-Tastatur per Bluetooth fehlt.**
 Für sie braucht MorpheusBattery die Freigabe „Eingabeüberwachung“ (siehe „Freigaben“). Die App fragt einmal danach, sobald sie eine solche Tastatur findet. Hast du abgelehnt, steht unter Einstellungen › Geräte ein Hinweis mit „Einstellungen öffnen“. Dort MorpheusBattery einschalten; bietet macOS an, die App neu zu öffnen, das bestätigen. Fehlt die Tastatur danach noch, hilft ein Fehlerbericht mit der Ausgabe von `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (den Gerätenamen anpassen).
+
+**Wie entferne ich ein Gerät wieder aus der Menüleiste?**
+Rechtsklick auf das Gerät in der Menüleiste und „Nicht mehr in der Menüleiste anzeigen“ wählen. Alternativ im Untermenü des Geräts im MorpheusBattery-Menü den Haken bei „In der Menüleiste anzeigen“ entfernen.
 
 **Meine AirPods oder meine Bluetooth-Tastatur zeigen keinen Akkustand.**
 Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats sowie Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind. Seit Version 1.7.9 ist das behoben. Hole dir das Update über „Nach Updates suchen“.
@@ -201,7 +205,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 
 MorpheusBattery now records the battery level of all your devices and shows it as a chart for 24 hours, 7 or 30 days. Charging periods are highlighted in green, and you can hover over the line to read each value with its time. From the current discharge, the app estimates how long the battery will last: hours for an iPhone, often weeks for a mouse or keyboard (see the screenshots in the German section above).
 
-- **Open it:** double-click a device in the "Devices" window, or choose "Battery History…" in a device's submenu in the menu bar.
+- **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in a device's submenu in the menu bar.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **From the update on:** recording starts with version 1.8.0, so the chart fills up over the next hours and days.
 
@@ -209,6 +213,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.1 | Right-click a pinned device in the menu bar to remove it; chart symbol in the "Devices" window |
 | 1.8.0 | Battery history with a chart and estimated time left |
 | 1.7.12 | The last device you unpin from the menu bar disappears right away |
 | 1.7.10 / 1.7.11 | Logitech devices directly over Bluetooth, such as MX Keys Mini and MX Master 3 |
@@ -219,8 +224,8 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Trackpad, plus Bluetooth accessories from other makers.
 - **Apple Pencil:** MorpheusBattery reads the pencil's battery level through the iPad it is paired with, showing its name (such as "Apple Pencil Pro") and whether it is charging.
 - **Logitech too:** keyboards and mice such as MX Keys S and MX Master 4 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth such as the MX Keys Mini. MorpheusBattery reads their battery level directly via Logitech's HID++ protocol, without Logi Options+.
-- **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: battery alert, show in menu bar, copy name, hide.
-- **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions.
+- **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: battery alert, battery history, show in menu bar, copy name, hide. Right-click a pinned device in the menu bar to remove it again.
+- **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions; the chart symbol at the end of a row opens its battery history.
 - **Widgets** for the desktop and Notification Center.
 - **Battery alerts:** a notification when a battery drops below or rises above a level.
 - **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in its menu. The data stays on this Mac.
@@ -292,6 +297,9 @@ Under Settings › Devices, "Discover Logitech devices" must be on. Devices with
 
 **My Logitech keyboard over Bluetooth is missing.**
 MorpheusBattery needs the "Input Monitoring" permission for it (see "Permissions"). The app asks once as soon as it finds such a keyboard. If you declined, Settings › Devices shows a hint with "Open Settings". Turn on MorpheusBattery there; if macOS offers to reopen the app, confirm. If the keyboard is still missing, please file a bug report with the output of `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (adjust the device name).
+
+**How do I remove a device from the menu bar again?**
+Right-click the device in the menu bar and choose "Unpin This Device". Or, in the device's submenu in the MorpheusBattery menu, uncheck "Pin to Menu Bar".
 
 **My AirPods or my Bluetooth keyboard show no battery level.**
 On macOS 27.2 and later, the case and earbuds of AirPods and Beats were missing, as were third-party keyboards and mice connected directly over Bluetooth. This is fixed in version 1.7.9. Get the update via "Check for Updates".
