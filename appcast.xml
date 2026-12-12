@@ -3,6 +3,19 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.7.10</title>
+            <pubDate>Sat, 12 Dec 2026 09:41:05 +0100</pubDate>
+            <sparkle:version>180</sparkle:version>
+            <sparkle:shortVersionString>1.7.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Logitech-Geräte, die direkt per Bluetooth verbunden sind (z. B. MX Keys Mini), zeigen ihren Akkustand. Tastaturen brauchen dafür die Freigabe „Eingabeüberwachung“.</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.7.10/MorpheusBattery-1.7.10.zip" sparkle:edSignature="Kzo8qtYswbsVZjUGxEsvo/t6g9nLOhmlI/PGnbjVKNGe+qLHHjJif2F997lbLm9mn9nI92LW2qrzSeB+4fdPCQ==" length="10686151" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.7.9</title>
             <pubDate>Mon, 07 Dec 2026 22:18:48 +0100</pubDate>
             <sparkle:version>179</sparkle:version>
