@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.4 | Akku-Verlauf: Linie läuft durch, Ruhezustand als graues Band statt gestrichelter Brücke; markiert erst ab 2 h (24 Stunden), 8 h (7 Tage) bzw. 24 h (30 Tage) |
 | 1.8.3 | „Akku-Verlauf…“ und „Nach Updates suchen…“ direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü; im Akku-Verlauf Gerät per Aufklappmenü wählen, größere ‹ ›-Knöpfe; Ruhezustand-Lücken gestrichelt überbrückt |
 | 1.8.2 | Im Akku-Verlauf mit ← und → durch die Geräte blättern |
 | 1.8.1 | Angeheftete Geräte per Rechtsklick aus der Menüleiste entfernen; Diagramm-Symbol im Fenster „Geräte“ |
@@ -219,6 +220,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.4 | Battery history: continuous line, sleep shown as a grey band instead of a dashed bridge; marked only from 2 h (24 Hours), 8 h (7 Days) or 24 h (30 Days) |
 | 1.8.3 | "Battery History…" and "Check for Updates…" right in the menu bar menu instead of in every device submenu; pick the device in the battery history from a pop-up menu, larger ‹ › buttons; sleep gaps bridged with a dashed line |
 | 1.8.2 | Flip through devices in the battery history with ← and → |
 | 1.8.1 | Right-click a pinned device in the menu bar to remove it; chart symbol in the "Devices" window |
