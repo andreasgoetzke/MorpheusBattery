@@ -7,7 +7,7 @@
 <p align="center">Der Akkustand all deiner Geräte auf einen Blick: in der Menüleiste, im Dock und in Widgets.<br>
 Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> von lihaoyun6.</p>
 
-<p align="center"><a href="#deutsch">Deutsch</a> · <a href="#english">English</a></p>
+<p align="center"><a href="#deutsch">Deutsch</a> · <a href="#english">English</a> · <a href="CHANGELOG.md">Änderungsprotokoll / Changelog</a></p>
 
 <p align="center">
 <img src="./img/menu.png" width="390" alt="Geräte-Menü in der Menüleiste mit „Akku-Verlauf…“ und „Nach Updates suchen…“" />
