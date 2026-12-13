@@ -220,3 +220,11 @@
 "Sleep – no measurement" = "Uyku – ölçüm yok";
 "No values in this period" = "Bu dönemde değer yok";
 "The device was off or out of range. Choose a longer period to see older values." = "Aygıt kapalıydı veya kapsama alanı dışındaydı. Daha eski değerleri görmek için daha uzun bir dönem seçin.";
+"Charge Reminder" = "Şarj hatırlatıcısı";
+"For mice, keyboards and other accessories, based on the estimated time left." = "Fare, klavye ve diğer aksesuarlar için, tahmini kalan süreye göre.";
+"Off" = "Kapalı";
+"1 day ahead" = "1 gün önce";
+"2 days ahead" = "2 gün önce";
+"3 days ahead" = "3 gün önce";
+"Charge Soon" = "Yakında şarj edin";
+"\"%@\" at %lld %%: %@" = "“%@” %%%lld: %@";

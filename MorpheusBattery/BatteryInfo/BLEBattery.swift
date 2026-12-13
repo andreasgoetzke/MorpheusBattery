@@ -337,8 +337,9 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 if caseLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID, deviceType: "ap_case", deviceName: deviceName + caseSuffix, deviceModel: model, batteryLevel: Int(caseLevel), isCharging: caseCharging, lastUpdate: now)) }
                 
                 if leftLevel != 255 && rightLevel != 255 && (abs(Int(leftLevel) - Int(rightLevel)) < twsMerge) && leftCharging == rightCharging {
-                    MorpheusBatteryModel.hideDevice(deviceName + " 🄻")
-                    MorpheusBatteryModel.hideDevice(deviceName + " 🅁")
+                    // Einzelgeräte versteckt weiterführen: Der Akku-Verlauf zeichnet links und rechts getrennt auf
+                    MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_Left", deviceType: "ap_pod_left", deviceName: deviceName + " 🄻", deviceModel: model, batteryLevel: Int(leftLevel), isCharging: leftCharging, isHidden: true, parentName: deviceName + caseSuffix, lastUpdate: now))
+                    MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_Right", deviceType: "ap_pod_right", deviceName: deviceName + " 🅁", deviceModel: model, batteryLevel: Int(rightLevel), isCharging: rightCharging, isHidden: true, parentName: deviceName + caseSuffix, lastUpdate: now))
                     MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_All", deviceType: "ap_pod_all", deviceName: deviceName + " 🄻🅁", deviceModel: model, batteryLevel: Int(min(leftLevel, rightLevel)), isCharging: leftCharging, isHidden: false, parentName: deviceName + caseSuffix, lastUpdate: now))
                 } else {
                     MorpheusBatteryModel.hideDevice(deviceName + " 🄻🅁")

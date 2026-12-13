@@ -231,3 +231,11 @@
 "Open" = "打开";
 "No values in this period" = "此时间段内没有数据";
 "The device was off or out of range. Choose a longer period to see older values." = "设备已关闭或不在范围内。选择更长的时间段可查看较早的数据。";
+"Charge Reminder" = "充电提醒";
+"For mice, keyboards and other accessories, based on the estimated time left." = "适用于鼠标、键盘及其他配件，依据预计剩余时间。";
+"Off" = "关闭";
+"1 day ahead" = "提前 1 天";
+"2 days ahead" = "提前 2 天";
+"3 days ahead" = "提前 3 天";
+"Charge Soon" = "即将需要充电";
+"\"%@\" at %lld %%: %@" = "“%@”电量 %lld%%：%@";

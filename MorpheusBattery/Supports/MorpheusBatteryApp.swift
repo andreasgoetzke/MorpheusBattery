@@ -104,6 +104,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 "deviceOnWidget": "",
                 "updateInterval": 1,
                 "widgetInterval": 0,
+                "forecastReminderHours": 48,
                 "hideLevel": 90,
                 "nearCast": false,
                 "readBTHID": true,
@@ -149,6 +150,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         LoginItem.migrateHelper()
         launchAtLogin = LoginItem.isEnabled
         migrateCaseNames()
+        BatteryHistory.shared.splitMergedPods()
         print("⚙️ Launch MorpheusBattery at login = \(launchAtLogin)")
         print("⚙️ Icon mode = \(showOn)")
         if ncGroupID != "" { if nearCast { netcastService.resume() } }
@@ -238,6 +240,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { AboutWindowController.shared.show() }
         }
         // Einstellungen auf einem Tab öffnen: -showSettings <general|devices|display|widgets|nearcast>
+        // Ladeerinnerung sofort prüfen statt nach 5 Minuten: -testForecast
+        if CommandLine.arguments.contains("-testForecast") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 25) { batteryAlert() }
+        }
         if let i = CommandLine.arguments.firstIndex(of: "-showSettings"), i + 1 < CommandLine.arguments.count {
             SettingsView.initialTab = CommandLine.arguments[i + 1]
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { openSettingPanel() }

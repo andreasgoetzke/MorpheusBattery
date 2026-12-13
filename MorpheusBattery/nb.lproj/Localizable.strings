@@ -220,3 +220,11 @@
 "Sleep – no measurement" = "Dvale – ingen måling";
 "No values in this period" = "Ingen verdier i denne perioden";
 "The device was off or out of range. Choose a longer period to see older values." = "Enheten var av eller utenfor rekkevidde. Velg en lengre periode for å se eldre verdier.";
+"Charge Reminder" = "Ladepåminnelse";
+"For mice, keyboards and other accessories, based on the estimated time left." = "For mus, tastaturer og annet tilbehør, basert på anslått gjenværende tid.";
+"Off" = "Av";
+"1 day ahead" = "1 dag før";
+"2 days ahead" = "2 dager før";
+"3 days ahead" = "3 dager før";
+"Charge Soon" = "Lad snart";
+"\"%@\" at %lld %%: %@" = "«%@» på %lld %%: %@";

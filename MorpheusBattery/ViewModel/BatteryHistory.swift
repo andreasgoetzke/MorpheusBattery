@@ -75,7 +75,7 @@ final class BatteryHistory {
     func record() {
         guard Self.isEnabled, !readOnly else { return }
         for group in deviceGroups() {
-            for d in group.devices where d.hasBattery { add(d) }
+            for d in historyDevices(group.devices) where d.hasBattery { add(d) }
         }
         if dirty && Date().timeIntervalSince(lastSave) > Self.saveInterval { save() }
     }
@@ -125,6 +125,25 @@ final class BatteryHistory {
         samples[new] = ((samples[new] ?? []) + list).sorted { $0.t < $1.t }
         dirty = true
         save()
+    }
+
+    /// Bis 1.8.13 wurden zusammengefasste AirPods als „… 🄻🅁“ aufgezeichnet. Diese Werte einmalig beiden
+    /// Einzelkurven zuschlagen (zusammengefasst waren sie nur, solange sich beide kaum unterschieden).
+    func splitMergedPods() {
+        guard !readOnly, !ud.bool(forKey: "podHistorySplit") else { return }
+        for name in samples.keys where name.hasSuffix(podsBoth) {
+            guard let list = samples.removeValue(forKey: name) else { continue }
+            let base = String(name.dropLast(podsBoth.count))
+            for part in [podsLeft, podsRight] {
+                var merged = (samples[base + part] ?? []) + list
+                merged.sort { $0.t < $1.t }
+                var seen = Set<Double>()
+                samples[base + part] = merged.filter { seen.insert($0.t).inserted }
+            }
+            dirty = true
+        }
+        if dirty { save() }
+        ud.set(true, forKey: "podHistorySplit")
     }
 
     func clear() {
@@ -182,6 +201,21 @@ func usageText(_ e: BatteryEstimate) -> String {
     return String(format: "Uses %lld %% per day".local, max(1, Int((e.ratePerHour * 24).rounded())))
 }
 
+// MARK: - AirPods links und rechts
+
+let podsBoth = " 🄻🅁", podsLeft = " 🄻", podsRight = " 🅁"
+
+/// Im Verlauf haben linker und rechter Ohrhörer je eine eigene Kurve. Zusammengefasst angezeigte AirPods
+/// („… 🄻🅁“) durch die beiden Einzelgeräte ersetzen; die App führt sie dabei versteckt mit aktuellem Stand.
+func historyDevices(_ list: [Device]) -> [Device] {
+    list.flatMap { d -> [Device] in
+        guard d.deviceType == "ap_pod_all", d.deviceName.hasSuffix(podsBoth) else { return [d] }
+        let base = String(d.deviceName.dropLast(podsBoth.count))
+        let parts = [podsLeft, podsRight].compactMap { MorpheusBatteryModel.getByName(base + $0) }
+        return parts.isEmpty ? [d] : parts
+    }
+}
+
 // MARK: - Fenster
 
 /// Welches Gerät das Verlaufsfenster zeigt; ←/→ wechselt zum vorigen/nächsten Gerät mit Akku
@@ -190,6 +224,7 @@ final class HistorySelection: ObservableObject {
     @Published var fallback: Device
 
     init(_ d: Device) {
+        let d = historyDevices([d]).first ?? d
         deviceName = d.deviceName
         fallback = d
     }
@@ -197,7 +232,7 @@ final class HistorySelection: ObservableObject {
     /// Geräte mit Akku in der Reihenfolge des Fensters „Geräte“
     static func candidates() -> [Device] {
         var seen = Set<String>()
-        return deviceGroups().flatMap(\.devices).filter { $0.hasBattery && seen.insert($0.deviceName).inserted }
+        return historyDevices(deviceGroups().flatMap(\.devices)).filter { $0.hasBattery && seen.insert($0.deviceName).inserted }
     }
 
     var canStep: Bool { Self.candidates().count > 1 }
@@ -240,6 +275,7 @@ final class HistoryWindowController {
 
     func show(_ d: Device, range: HistoryRange? = nil) {
         if let range { rangeBox.range = range }
+        let d = historyDevices([d]).first ?? d
         if let window, let selection {
             selection.fallback = d
             selection.deviceName = d.deviceName
@@ -522,7 +558,7 @@ struct BatteryHistoryView: View {
 
     private func reload() {
         now = Date()
-        device = deviceGroups().flatMap(\.devices).first { $0.deviceName == deviceName }
+        device = HistorySelection.candidates().first { $0.deviceName == deviceName }
         let since = now.timeIntervalSince1970 - range.seconds
         let history = BatteryHistory.shared
         // Ein Wert vor dem Zeitraum, damit die Linie am linken Rand beginnt

@@ -18,7 +18,7 @@ struct DeviceGroup {
     let isRemote: Bool
 }
 
-private let mobileTypes: Set<String> = ["iPhone", "iPad", "iPod", "Watch", "RealityDevice", "ApplePencil", "Pencil", "MobilePhone"]
+let mobileTypes: Set<String> = ["iPhone", "iPad", "iPod", "Watch", "RealityDevice", "ApplePencil", "Pencil", "MobilePhone"]
 
 /// Alle angezeigten Geräte, nach Gruppen geordnet
 func deviceGroups(includeRemote: Bool = true) -> [DeviceGroup] {

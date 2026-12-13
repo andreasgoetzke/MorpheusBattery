@@ -220,3 +220,11 @@
 "Sleep – no measurement" = "Sluimer – geen meting";
 "No values in this period" = "Geen waarden in deze periode";
 "The device was off or out of range. Choose a longer period to see older values." = "Het apparaat was uit of buiten bereik. Kies een langere periode om oudere waarden te zien.";
+"Charge Reminder" = "Laadherinnering";
+"For mice, keyboards and other accessories, based on the estimated time left." = "Voor muizen, toetsenborden en andere accessoires, op basis van de geschatte resterende tijd.";
+"Off" = "Uit";
+"1 day ahead" = "1 dag van tevoren";
+"2 days ahead" = "2 dagen van tevoren";
+"3 days ahead" = "3 dagen van tevoren";
+"Charge Soon" = "Binnenkort opladen";
+"\"%@\" at %lld %%: %@" = "‘%@’ op %lld %%: %@";

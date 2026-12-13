@@ -230,3 +230,11 @@
 "Sleep – no measurement" = "Ruhezustand – keine Messung";
 "No values in this period" = "Keine Werte in diesem Zeitraum";
 "The device was off or out of range. Choose a longer period to see older values." = "Das Gerät war aus oder außer Reichweite. Wähle einen längeren Zeitraum, um ältere Werte zu sehen.";
+"Charge Reminder" = "Ladeerinnerung";
+"For mice, keyboards and other accessories, based on the estimated time left." = "Für Maus, Tastatur und anderes Zubehör, nach der geschätzten Restlaufzeit.";
+"Off" = "Aus";
+"1 day ahead" = "1 Tag vorher";
+"2 days ahead" = "2 Tage vorher";
+"3 days ahead" = "3 Tage vorher";
+"Charge Soon" = "Bald laden";
+"\"%@\" at %lld %%: %@" = "„%@“ bei %lld %%: %@";

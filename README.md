@@ -28,6 +28,8 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste.
 - **Gerät wechseln:** Über das Aufklappmenü links über dem Diagramm wählst du ein Gerät direkt; die Knöpfe ‹ › daneben oder die Tasten ← und → wechseln zum vorigen oder nächsten Gerät. Der gewählte Zeitraum bleibt.
 - **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Die Linie läuft trotzdem durch; solche Zeiträume liegen als graues Band dahinter – ab 2 Stunden Pause in „24 Stunden“, ab 8 Stunden in „7 Tage“, ab 24 Stunden in „30 Tage“, damit längere Zeiträume nicht von jeder Nacht zerstückelt werden. Beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
+- **AirPods:** Linker und rechter Ohrhörer haben je eine eigene Kurve, auch wenn das Menü sie zusammengefasst zeigt.
+- **Ladeerinnerung:** Reicht der Akku von Maus, Tastatur oder anderem Zubehör laut Schätzung nur noch 2 Tage, meldet sich MorpheusBattery mit „Bald laden“. Den Vorlauf (1, 2 oder 3 Tage) oder „Aus“ wählst du unter Einstellungen › Geräte › Akku-Verlauf. iPhone, Watch und AirPods sind ausgenommen, die lädt man ohnehin regelmäßig.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Seit 1.8.0:** Die Aufzeichnung beginnt mit Version 1.8.0. Nach dem Update füllt sich das Diagramm also erst in den folgenden Stunden und Tagen.
 
@@ -95,7 +97,7 @@ macOS fragt beim ersten Start oder bei der ersten Nutzung nach diesen Freigaben.
 |---|---|---|
 | Bluetooth | AirPods, Magic Keyboard, Mäuse, Tastaturen und anderes Zubehör | Es fehlen alle Bluetooth-Geräte. |
 | Lokales Netzwerk | iPhone, iPad und Apple Watch über WLAN, Nearcast | iPhone, iPad und die Geräte anderer Macs fehlen. |
-| Mitteilungen | Akku-Hinweise | Die Hinweise erscheinen nicht. |
+| Mitteilungen | Akku-Hinweise, Ladeerinnerung | Die Hinweise erscheinen nicht. |
 | Eingabeüberwachung | Nur Logitech-Tastaturen, die direkt per Bluetooth verbunden sind | Diese Tastaturen fehlen, alles andere läuft. |
 
 Die Eingabeüberwachung verlangt macOS für jedes Programm, das eine Tastatur öffnet. MorpheusBattery fragt darüber nur den Akkustand ab und wertet keine Tastenanschläge aus. Logitech-Geräte am Empfänger und Mäuse per Bluetooth brauchen die Freigabe nicht.
@@ -205,6 +207,8 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in the menu bar menu.
 - **Switch devices:** pick a device directly in the pop-up menu above the chart; the ‹ › buttons next to it or the ← and → keys switch to the previous or next device. The chosen period stays.
 - **Gaps:** while the Mac is asleep, MorpheusBattery takes no readings. The line still runs through; such periods appear as a grey band behind it: pauses of at least 2 hours in "24 Hours", 8 hours in "7 Days" and 24 hours in "30 Days", so longer ranges aren't broken up by every night. Hover over it to see "Sleep – no measurement" with the time span and the level before and after.
+- **AirPods:** the left and right earbuds each get their own line, even when the menu shows them combined.
+- **Charge reminder:** when the estimate says a mouse, keyboard or other accessory will only last 2 more days, MorpheusBattery notifies you with "Charge Soon". Choose 1, 2 or 3 days ahead, or "Off", under Settings › Devices › Battery History. iPhone, Watch and AirPods are left out, since you charge them regularly anyway.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **Since 1.8.0:** recording started with version 1.8.0, so after updating, the chart fills up over the following hours and days.
 
@@ -267,7 +271,7 @@ macOS asks for these permissions on first launch or first use. You can change al
 |---|---|---|
 | Bluetooth | AirPods, Magic Keyboard, mice, keyboards and other accessories | All Bluetooth devices are missing. |
 | Local Network | iPhone, iPad and Apple Watch over Wi-Fi, Nearcast | iPhone, iPad and the devices of other Macs are missing. |
-| Notifications | Battery alerts | The alerts don't appear. |
+| Notifications | Battery alerts, charge reminder | The alerts don't appear. |
 | Input Monitoring | Only Logitech keyboards connected directly over Bluetooth | These keyboards are missing, everything else works. |
 
 macOS requires Input Monitoring for any app that opens a keyboard. MorpheusBattery only uses it to ask for the battery level and does not look at keystrokes. Logitech devices on a receiver and mice over Bluetooth don't need this permission.

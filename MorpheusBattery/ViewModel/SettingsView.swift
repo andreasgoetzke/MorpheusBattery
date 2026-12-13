@@ -174,6 +174,7 @@ struct DevicesView: View {
     @AppStorage("twsMerge") var twsMerge = 5
     @AppStorage("whitelistMode") var whitelistMode = false
     @AppStorage("recordHistory") var recordHistory = true
+    @AppStorage("forecastReminderHours") var forecastReminderHours = 48
     @State private var confirmClearHistory = false
 
     @State private var hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? []
@@ -264,6 +265,16 @@ struct DevicesView: View {
                     Text("Record Battery History")
                     Text("Keeps the battery level of all devices for 30 days, only on this Mac.")
                 }
+                Picker(selection: $forecastReminderHours) {
+                    Text("Off").tag(0)
+                    Text("1 day ahead").tag(24)
+                    Text("2 days ahead").tag(48)
+                    Text("3 days ahead").tag(72)
+                } label: {
+                    Text("Charge Reminder")
+                    Text("For mice, keyboards and other accessories, based on the estimated time left.")
+                }
+                .disabled(!recordHistory)
                 LabeledContent("Delete the recorded history of all devices") {
                     Button("Delete History…") { confirmClearHistory = true }
                 }
