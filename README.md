@@ -188,8 +188,9 @@ Weitere verwendete Projekte:
 
 - [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): Programme und Bibliotheken für die Verbindung zu iPhone und iPad (1.4.0, mit libplist 2.8.1, libimobiledevice-glue 1.3.3, libusbmuxd 2.1.1 und [OpenSSL](https://www.openssl.org) 3.5.10 LTS). Universal gebaut mit `Tools/build-libimobiledevice.sh`; die Lizenztexte liegen in `MorpheusBattery/libimobiledevice/licenses`.
 - [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) von nikias: Vorbild für das eigene `Tools/libimobiledevice-tools/comptest.c`, das den Akkustand der Apple Watch über das iPhone liest (ohne Warten auf das Gerät und ohne den Absturz des Originals, wenn das iPhone nicht erreichbar ist).
-- [MultipeerKit](https://github.com/insidegui/MultipeerKit) von insidegui: Nearcast im lokalen Netzwerk.
-- [Sparkle](https://sparkle-project.org): Updates.
+- [MultipeerKit](https://github.com/insidegui/MultipeerKit) 0.4.0 von insidegui: Nearcast im lokalen Netzwerk.
+- [Sparkle](https://sparkle-project.org) 2.10.1: Updates, signiert mit EdDSA.
+- [Swift Argument Parser](https://github.com/apple/swift-argument-parser) 1.5.0 von Apple: Optionen des Terminal-Befehls `morpheusbattery`.
 
 Wenn dir MorpheusBattery nützt, freue ich mich über einen ⭐ auf GitHub. Das hilft anderen, die App zu finden. Fehler und Wünsche gern als [Issue](https://github.com/andreasgoetzke/MorpheusBattery/issues). Ein Dank geht auch an [AirBattery](https://github.com/lihaoyun6/AirBattery), auf dem MorpheusBattery aufbaut.
 
@@ -367,8 +368,9 @@ Other projects used:
 
 - [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): tools and libraries for connecting to iPhone and iPad (1.4.0, with libplist 2.8.1, libimobiledevice-glue 1.3.3, libusbmuxd 2.1.1 and [OpenSSL](https://www.openssl.org) 3.5.10 LTS). Built as universal binaries with `Tools/build-libimobiledevice.sh`; the license texts are in `MorpheusBattery/libimobiledevice/licenses`.
 - [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) by nikias: model for our own `Tools/libimobiledevice-tools/comptest.c`, which reads the Apple Watch battery level through the iPhone (without waiting for the device and without the original's crash when the iPhone is unreachable).
-- [MultipeerKit](https://github.com/insidegui/MultipeerKit) by insidegui: Nearcast on the local network.
-- [Sparkle](https://sparkle-project.org): updates.
+- [MultipeerKit](https://github.com/insidegui/MultipeerKit) 0.4.0 by insidegui: Nearcast on the local network.
+- [Sparkle](https://sparkle-project.org) 2.10.1: updates, signed with EdDSA.
+- [Swift Argument Parser](https://github.com/apple/swift-argument-parser) 1.5.0 by Apple: options of the `morpheusbattery` terminal command.
 
 If MorpheusBattery is useful to you, a ⭐ on GitHub is much appreciated. It helps others find the app. Bugs and ideas are welcome as an [issue](https://github.com/andreasgoetzke/MorpheusBattery/issues). Thanks also to [AirBattery](https://github.com/lihaoyun6/AirBattery), which MorpheusBattery is based on.
 
