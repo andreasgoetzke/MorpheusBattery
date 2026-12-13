@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.6</title>
+            <pubDate>Sun, 13 Dec 2026 10:57:22 +0100</pubDate>
+            <sparkle:version>191</sparkle:version>
+            <sparkle:shortVersionString>1.8.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Akku-Verlauf: breiteres Fenster, Gerätenamen im Aufklappmenü werden nicht mehr abgeschnitten</li>
+                <li>Info-Fenster: nennt Logitech-Geräte jetzt auch per Bluetooth</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.6/MorpheusBattery-1.8.6.zip" sparkle:edSignature="0XO+1oPPkTW8obTc8EPNEhM8RXCYbBYDADxP1yiU2S3um2YG1mpXWBcpJNN1qPgorFIuyE8RgFDCMDpUqfGYDQ==" length="11638259" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.5</title>
             <pubDate>Sun, 13 Dec 2026 09:34:40 +0100</pubDate>
             <sparkle:version>190</sparkle:version>
