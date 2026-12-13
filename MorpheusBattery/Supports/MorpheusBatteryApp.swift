@@ -225,6 +225,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                     iconName: "keyboard.fill", onConfirm: { _ in })
             }
         }
+        // Menüleisten-Menü nach <Sekunden> öffnen (für Screenshots): -showMenu <Sekunden>
+        if let i = CommandLine.arguments.firstIndex(of: "-showMenu"), i + 1 < CommandLine.arguments.count,
+           let delay = Double(CommandLine.arguments[i + 1]) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { statusBarItem.button?.performClick(nil) }
+        }
+        // Info-Fenster öffnen (für Screenshots): -showAbout
+        if let i = CommandLine.arguments.firstIndex(of: "-showAbout") {
+            let delay = i + 1 < CommandLine.arguments.count ? Double(CommandLine.arguments[i + 1]) ?? 2 : 2
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { AboutWindowController.shared.show() }
+        }
         // Einstellungen auf einem Tab öffnen: -showSettings <general|devices|display|widgets|nearcast>
         if let i = CommandLine.arguments.firstIndex(of: "-showSettings"), i + 1 < CommandLine.arguments.count {
             SettingsView.initialTab = CommandLine.arguments[i + 1]

@@ -40,7 +40,9 @@ final class BatteryHistory {
     private var samples: [String: [BatterySample]] = [:]
     private var dirty = false
     private var lastSave = Date()
-    private let url: URL
+    private var url: URL
+    /// Nur Testversion: Beispieldaten lesen, nichts aufzeichnen oder speichern (-historyFile <Pfad>)
+    private var readOnly = false
     private let saveQueue = DispatchQueue(label: "MorpheusBattery.history", qos: .utility)
     private var timer: Timer?
 
@@ -51,6 +53,12 @@ final class BatteryHistory {
             .appendingPathComponent(Bundle.main.bundleIdentifier ?? "MorpheusBattery")
         try? fd.createDirectory(at: dir, withIntermediateDirectories: true)
         url = dir.appendingPathComponent("history.json")
+        #if DEBUG
+        if let i = CommandLine.arguments.firstIndex(of: "-historyFile"), i + 1 < CommandLine.arguments.count {
+            url = URL(fileURLWithPath: CommandLine.arguments[i + 1])
+            readOnly = true
+        }
+        #endif
         if let data = try? Data(contentsOf: url),
            let decoded = try? JSONDecoder().decode([String: [BatterySample]].self, from: data) {
             samples = decoded
@@ -65,7 +73,7 @@ final class BatteryHistory {
     }
 
     func record() {
-        guard Self.isEnabled else { return }
+        guard Self.isEnabled, !readOnly else { return }
         for group in deviceGroups() {
             for d in group.devices where d.hasBattery { add(d) }
         }
@@ -90,6 +98,7 @@ final class BatteryHistory {
     }
 
     func save() {
+        guard !readOnly else { return }
         let cutoff = Date().timeIntervalSince1970 - Self.keepDays * 86400
         for (name, list) in samples {
             let kept = list.filter { $0.t >= cutoff }
@@ -109,6 +118,7 @@ final class BatteryHistory {
     }
 
     func clear() {
+        guard !readOnly else { return }
         samples = [:]
         dirty = false
         let url = self.url
