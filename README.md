@@ -27,15 +27,15 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 - **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste.
 - **Gerät wechseln:** Über das Aufklappmenü links über dem Diagramm wählst du ein Gerät direkt; die Knöpfe ‹ › daneben oder die Tasten ← und → wechseln zum vorigen oder nächsten Gerät. Der gewählte Zeitraum bleibt.
-- **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Die Linie läuft trotzdem durch, solche Zeiträume liegen als graues Band dahinter – ab 2 Stunden Pause in „24 Stunden“, ab 8 Stunden in „7 Tage“, ab 24 Stunden in „30 Tage“, damit längere Zeiträume nicht von jeder Nacht zerstückelt werden. Beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
+- **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Die Linie läuft trotzdem durch; solche Zeiträume liegen als graues Band dahinter – ab 2 Stunden Pause in „24 Stunden“, ab 8 Stunden in „7 Tage“, ab 24 Stunden in „30 Tage“, damit längere Zeiträume nicht von jeder Nacht zerstückelt werden. Beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
-- **Ab dem Update:** Die Aufzeichnung beginnt mit Version 1.8.0. Das Diagramm füllt sich also erst in den nächsten Stunden und Tagen.
+- **Seit 1.8.0:** Die Aufzeichnung beginnt mit Version 1.8.0. Nach dem Update füllt sich das Diagramm also erst in den folgenden Stunden und Tagen.
 
 ### Zuletzt neu
 
 | Version | Neu |
 |---|---|
-| 1.8.5 | Fehlerkorrekturen aus einer vollständigen Code-Prüfung („Übertragen an…“ entfernt, Log-Leser für weitere BT-Geräte repariert, keine verwaisten Pencil-Mithörer, Akku-Hinweise einmal je Schwelle u. v. m.); libimobiledevice 1.4.0 und OpenSSL 3.5 LTS; Apple Watch in 1–2 s statt bis zu 45 s |
+| 1.8.5 | Fehlerkorrekturen aus einer vollständigen Code-Prüfung („Übertragen an…“ entfernt, Log-Leser für weitere Bluetooth-Geräte repariert, keine verwaisten Pencil-Mithörer, Akku-Hinweise einmal je Schwelle u. v. m.); libimobiledevice 1.4.0 und OpenSSL 3.5 LTS; Apple Watch in 1–2 s statt bis zu 45 s |
 | 1.8.4 | Akku-Verlauf: Linie läuft durch, Ruhezustand als graues Band statt gestrichelter Brücke; markiert erst ab 2 h (24 Stunden), 8 h (7 Tage) bzw. 24 h (30 Tage) |
 | 1.8.3 | „Akku-Verlauf…“ und „Nach Updates suchen…“ direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü; im Akku-Verlauf Gerät per Aufklappmenü wählen, größere ‹ ›-Knöpfe; Ruhezustand-Lücken gestrichelt überbrückt |
 | 1.8.2 | Im Akku-Verlauf mit ← und → durch die Geräte blättern |
@@ -50,11 +50,11 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Magic Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
 - **Apple Pencil:** Den Ladestand des Stifts liest MorpheusBattery über das iPad mit, an dem er gekoppelt ist, mit Namen (etwa „Apple Pencil Pro“) und Ladeanzeige.
 - **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger, seit Version 1.7.10 auch direkt per Bluetooth verbundene Geräte wie die MX Keys Mini. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
-- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, Akku-Verlauf, in der Menüleiste anzeigen, Namen kopieren, ausblenden. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
+- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: „Akku-Hinweis…“, „Akku-Verlauf…“, „In der Menüleiste anzeigen“, „Gerätenamen kopieren“, „Ausblenden“. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit, das Diagramm-Symbol am Zeilenende öffnet den Akku-Verlauf.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
-- **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt – einmal pro Unter- bzw. Überschreiten; „30 Minuten später“ erinnert danach erneut.
-- **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü der Menüleiste. Die Werte bleiben auf diesem Mac.
+- **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter einen Wert fällt oder über einen Wert steigt – einmal pro Unter- bzw. Überschreiten; „In 30 Minuten erinnern“ erinnert danach erneut.
+- **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („Reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü der Menüleiste. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
 - **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
 - **Deutsch, Englisch und Chinesisch.** Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
@@ -71,7 +71,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 ## Installieren
 
-Die aktuelle Version lädst du unter [Releases](https://github.com/andreasgoetzke/MorpheusBattery/releases/latest). ZIP entpacken, MorpheusBattery nach „Programme“ ziehen und starten. Die App ist von Apple notarisiert und aktualisiert sich danach selbst.
+Die aktuelle Version lädst du unter [Releases](https://github.com/andreasgoetzke/MorpheusBattery/releases/latest) herunter. ZIP entpacken, MorpheusBattery nach „Programme“ ziehen und starten. Die App ist von Apple notarisiert und aktualisiert sich danach selbst.
 
 ### Selbst bauen
 
@@ -115,7 +115,7 @@ Die Eingabeüberwachung verlangt macOS für jedes Programm, das eine Tastatur ö
 ## Fragen und Antworten
 
 **Mein iPhone oder iPad fehlt.**
-Prüfe, ob das Gerät diesem Mac vertraut und im selben Netzwerk ist (siehe oben). iPhone und iPad mit Mobilfunk lassen sich zusätzlich per Bluetooth finden. Das schaltest du unter Einstellungen › Geräte ein.
+Prüfe, ob das Gerät diesem Mac vertraut und im selben Netzwerk ist (siehe oben). iPhone und iPad mit Mobilfunk lassen sich zusätzlich per Bluetooth finden: Dafür unter Einstellungen › Geräte „iPhone und iPad per Bluetooth suchen“ einschalten.
 
 **Ein Gerät zeigt „Vor 12 Min. aktualisiert“.**
 Der letzte Wert ist mindestens zehn Minuten alt. Das Gerät ist dann meist ausgeschaltet, schläft oder ist außer Reichweite.
@@ -127,7 +127,7 @@ Prüfe, ob „Apple Pencil über das iPad“ eingeschaltet ist und das iPad selb
 Unter Einstellungen › Geräte muss „Logitech-Geräte suchen“ eingeschaltet sein. Unterstützt werden Geräte mit HID++ 2.0 am Logi-Bolt- oder Unifying-Empfänger und, seit Version 1.7.10, direkt per Bluetooth verbundene Geräte. Nach dem Aufwachen des Mac dauert es etwa zehn Sekunden, bis die Werte wieder da sind.
 
 **Meine Logitech-Tastatur per Bluetooth fehlt.**
-Für sie braucht MorpheusBattery die Freigabe „Eingabeüberwachung“ (siehe „Freigaben“). Die App fragt einmal danach, sobald sie eine solche Tastatur findet. Hast du abgelehnt, steht unter Einstellungen › Geräte ein Hinweis mit „Einstellungen öffnen“. Dort MorpheusBattery einschalten; bietet macOS an, die App neu zu öffnen, das bestätigen. Fehlt die Tastatur danach noch, hilft ein Fehlerbericht mit der Ausgabe von `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (den Gerätenamen anpassen).
+Für sie braucht MorpheusBattery die Freigabe „Eingabeüberwachung“ (siehe „Freigaben“). Die App fragt einmal danach, sobald sie eine solche Tastatur findet. Hast du abgelehnt, steht unter Einstellungen › Geräte ein Hinweis mit „Einstellungen öffnen“. Dort MorpheusBattery einschalten; bietet macOS an, die App zu beenden und neu zu öffnen, das bestätigen. Fehlt die Tastatur danach noch, hilft ein Fehlerbericht mit der Ausgabe von `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (den Gerätenamen anpassen).
 
 **Wie entferne ich ein Gerät wieder aus der Menüleiste?**
 Rechtsklick auf das Gerät in der Menüleiste und „Nicht mehr in der Menüleiste anzeigen“ wählen. Alternativ im Untermenü des Geräts im MorpheusBattery-Menü den Haken bei „In der Menüleiste anzeigen“ entfernen.
@@ -136,12 +136,12 @@ Rechtsklick auf das Gerät in der Menüleiste und „Nicht mehr in der Menüleis
 Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats sowie Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind. Seit Version 1.7.9 ist das behoben. Hole dir das Update über „Nach Updates suchen…“ im Menü der Menüleiste oder in den Einstellungen.
 
 **Warum braucht MorpheusBattery Bluetooth?**
-Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest diese Werte, es verbindet sich nicht mit fremden Geräten.
+Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest nur diese Werte und verbindet sich nicht mit fremden Geräten.
 
 **Der Akku-Verlauf zeigt keine Restlaufzeit.**
 Die Schätzung braucht mindestens eine Stunde Entladung und 3 % Verbrauch seit dem letzten Laden. Bei Mäusen und Tastaturen, die nur etwa 1 % am Tag verbrauchen, dauert das ein paar Tage. Während ein Gerät lädt, gibt es keine Schätzung.
 
-**Im Akku-Verlauf ist die Linie unterbrochen.**
+**Im Akku-Verlauf liegt ein graues Band hinter der Linie.**
 Fehlen für ein Gerät länger Werte, war es meist ausgeschaltet, außer Reichweite oder der Mac war im Ruhezustand. Das graue Band zeigt, dass die Linie dort nur den Wert davor mit dem danach verbindet, ohne Messungen dazwischen.
 
 **Wie nutze ich den Befehl im Terminal?**
@@ -153,7 +153,7 @@ Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren�
 
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, eingetragen in `MorpheusBattery/Info.plist` zusammen mit dem öffentlichen EdDSA-Schlüssel.
 - Der private Schlüssel liegt im Anmelde-Schlüsselbund, Konto „MorpheusBattery“. Signieren mit `sign_update --account MorpheusBattery <Datei>` oder `generate_appcast --account MorpheusBattery <Ordner>`. Sichern mit `generate_keys --account MorpheusBattery -x <Datei>`. Ohne diesen Schlüssel lassen sich keine Updates mehr ausliefern.
-- Vor jedem Release die Build-Nummer (`CURRENT_PROJECT_VERSION`) erhöhen, Sparkle vergleicht sie.
+- Vor jedem Release die Build-Nummer (`CURRENT_PROJECT_VERSION`) erhöhen; Sparkle vergleicht sie.
 - `Tools/release.sh` baut, signiert (auch libimobiledevice und Sparkle), notarisiert, heftet und packt das ZIP. Danach in dieser Reihenfolge:
   1. Den Eintrag in `appcast.xml` ergänzen (Signatur und Länge stehen in `build/dist/MorpheusBattery-<Version>.sparkle.txt`), als „Appcast: X.Y.Z“ committen und darauf den Tag `vX.Y.Z` setzen.
   2. Nur den Tag pushen und den GitHub-Release mit dem ZIP anlegen: `gh release create vX.Y.Z build/dist/MorpheusBattery-X.Y.Z.zip --verify-tag`.
@@ -170,7 +170,7 @@ Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren�
 
 ## Mitwirken
 
-Fehlerberichte und Pull Requests sind willkommen, bitte hier gegen [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery) und nicht gegen AirBattery. Hilfreich sind die macOS-Version, das betroffene Gerät und, bei Bluetooth-Geräten, der passende Ausschnitt aus `system_profiler SPBluetoothDataType -json`, bei Logitech-Geräten zusätzlich die `ioreg`-Ausgabe von oben.
+Fehlerberichte und Pull Requests sind willkommen – bitte hier in [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery) und nicht bei AirBattery. Hilfreich sind die macOS-Version, das betroffene Gerät und, bei Bluetooth-Geräten, der passende Ausschnitt aus `system_profiler SPBluetoothDataType -json`, bei Logitech-Geräten zusätzlich die `ioreg`-Ausgabe von oben.
 
 Danke an alle, die beigetragen haben:
 
@@ -325,7 +325,7 @@ Many devices only send their battery level via Bluetooth. MorpheusBattery reads 
 **The battery history shows no time left.**
 The estimate needs at least one hour of discharge and 3 % used since the last charge. For mice and keyboards that use about 1 % a day, that takes a few days. While a device is charging, there is no estimate.
 
-**The line in the battery history has gaps.**
+**The battery history shows a grey band behind the line.**
 If a device sent no values for a longer time, it was usually switched off, out of range, or the Mac was asleep. The grey band shows that the line there simply connects the value before the gap to the one after it, without readings in between.
 
 **How do I use the terminal command?**
