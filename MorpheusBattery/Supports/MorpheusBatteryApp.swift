@@ -488,7 +488,7 @@ enum LoginItem {
     }
 }
 
-/// Bis 1.8.10 hieß die Ladecase auf Chinesisch „(充电盒)“ bzw. „(充電盒)“, weil der Zusatz übersetzt in den
+/// Bis 1.8.9 hieß die Ladecase auf Chinesisch „(充电盒)“ bzw. „(充電盒)“, weil der Zusatz übersetzt in den
 /// Gerätenamen einging. Verlauf, Hinweise, Sperr- und Ausblendliste sowie angeheftete Geräte einmalig auf den
 /// einheitlichen Namen umstellen.
 func migrateCaseNames() {
