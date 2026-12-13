@@ -3,6 +3,21 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.3</title>
+            <pubDate>Sun, 13 Dec 2026 01:47:54 +0100</pubDate>
+            <sparkle:version>188</sparkle:version>
+            <sparkle:shortVersionString>1.8.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>„Akku-Verlauf…“ und „Nach Updates suchen…“ stehen jetzt direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü</li>
+                <li>Im Akku-Verlauf das Gerät per Aufklappmenü wählen; größere Knöpfe ‹ › zum Blättern</li>
+                <li>Lücken im Verlauf (Mac im Ruhezustand) werden gestrichelt überbrückt, mit Hinweis „Ruhezustand – keine Messung“</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.3/MorpheusBattery-1.8.3.zip" sparkle:edSignature="TervNZF1MEGati19PVK7JgTlhNxgigLpddoSVPHfehIf9KJ2i/RXj8mmPL8+G781KKv/DCq95aBM4E2kiUTNCw==" length="10919145" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.2</title>
             <pubDate>Sat, 12 Dec 2026 21:57:05 +0100</pubDate>
             <sparkle:version>185</sparkle:version>
