@@ -117,6 +117,16 @@ final class BatteryHistory {
         saveQueue.sync {}
     }
 
+    var allNames: [String] { Array(samples.keys) }
+
+    /// Verlauf unter einem neuen Gerätenamen weiterführen (einmalige Umstellung alter Namen)
+    func rename(_ old: String, to new: String) {
+        guard !readOnly, let list = samples.removeValue(forKey: old) else { return }
+        samples[new] = ((samples[new] ?? []) + list).sorted { $0.t < $1.t }
+        dirty = true
+        save()
+    }
+
     func clear() {
         guard !readOnly else { return }
         samples = [:]
@@ -245,7 +255,7 @@ final class HistoryWindowController {
         window.isReleasedWhenClosed = false
         window.center()
         titleWatch = selection.$deviceName.sink { [weak window] name in
-            window?.title = String(format: "Battery History: %@".local, name)
+            window?.title = String(format: "Battery History: %@".local, name.displayName)
         }
         // ← / → ohne Zusatztaste: voriges/nächstes Gerät. Lokaler Monitor, damit es auch greift,
         // wenn die Zeitraum-Auswahl den Fokus hat.
@@ -344,7 +354,7 @@ struct BatteryHistoryView: View {
                     // Gerät direkt wählen; ‹ › als normal große Knöpfe statt kleiner Pfeile
                     Picker("Device", selection: Binding(get: { selection.deviceName }, set: { selection.select($0) })) {
                         ForEach(HistorySelection.candidates(), id: \.deviceName) { d in
-                            Text(d.deviceName).tag(d.deviceName)
+                            Text(d.deviceName.displayName).tag(d.deviceName)
                         }
                     }
                     .labelsHidden()
@@ -408,7 +418,7 @@ struct BatteryHistoryView: View {
                 .scaledToFit()
                 .frame(width: 28, height: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(deviceName).font(.headline)
+                Text(deviceName.displayName).font(.headline)
                 Text(statusLine).font(.callout).foregroundStyle(.secondary)
             }
             Spacer()

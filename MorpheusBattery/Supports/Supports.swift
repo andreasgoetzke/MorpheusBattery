@@ -103,9 +103,15 @@ class LogReader {
     }
 }
 
+/// Namenszusatz der AirPods-Ladecase. Intern in jeder Sprache gleich, weil Verlauf, Hinweise, Sperrliste
+/// und angeheftete Symbole den Gerätenamen als Schlüssel nutzen; übersetzt wird erst bei der Anzeige.
+let caseSuffix = " (Case)"
+
 extension String {
     var boolValue: Bool { return (self as NSString).boolValue }
     var local: String { return NSLocalizedString(self, comment: "") }
+    /// Gerätename für die Anzeige: „(Case)“ in der Sprache der App
+    var displayName: String { hasSuffix(caseSuffix) ? String(dropLast(caseSuffix.count)) + caseSuffix.local : self }
     /// Akkustand aus „100%“, „85 %“ oder „100\u{a0}%“ (macOS 27 setzt ein geschütztes Leerzeichen).
     /// Nur ASCII-Ziffern zählen; nil, wenn keine Zahl von 0 bis 100 drinsteht.
     var percentLevel: Int? {

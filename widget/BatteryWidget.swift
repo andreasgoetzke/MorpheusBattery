@@ -184,7 +184,7 @@ struct LargeWidgetView : View {
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
                                         .frame(width: 20, height: 20, alignment: .center)
-                                    Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.deviceName)")
+                                    Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.deviceName.displayName)")
                                         .font(.system(size: 11))
                                         .frame(height: 31, alignment: .center)
                                         .padding(.horizontal, 7)

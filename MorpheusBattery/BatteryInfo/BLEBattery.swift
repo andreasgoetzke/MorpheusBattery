@@ -303,7 +303,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             let flip = (strtoul(String(dataHex[index]), nil, 16) & 0x02) == 0
             let deviceID = peripheral.identifier.uuidString
             var model = (messageType == "open" ? getHeadphoneModel(String(format: "%02x%02x", data[6], data[5])) : "Airpods Pro 2")
-            if let Case = MorpheusBatteryModel.getByName(deviceName + " (Case)".local) { model = Case.deviceModel ?? model }
+            if let Case = MorpheusBatteryModel.getByName(deviceName + caseSuffix) { model = Case.deviceModel ?? model }
             
             var caseLevel = data[messageType == "open" ? 16 : 12]
             var caseCharging = 0
@@ -330,16 +330,16 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             }else{ rightLevel = getLevel(deviceName, "Right") }
             
             if !["Airpods Max", "Beats Solo Pro", "Beats Solo 3", "Beats Studio Pro"].contains(model) {
-                if caseLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID, deviceType: "ap_case", deviceName: deviceName + " (Case)".local, deviceModel: model, batteryLevel: Int(caseLevel), isCharging: caseCharging, lastUpdate: now)) }
+                if caseLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID, deviceType: "ap_case", deviceName: deviceName + caseSuffix, deviceModel: model, batteryLevel: Int(caseLevel), isCharging: caseCharging, lastUpdate: now)) }
                 
                 if leftLevel != 255 && rightLevel != 255 && (abs(Int(leftLevel) - Int(rightLevel)) < twsMerge) && leftCharging == rightCharging {
                     MorpheusBatteryModel.hideDevice(deviceName + " 🄻")
                     MorpheusBatteryModel.hideDevice(deviceName + " 🅁")
-                    MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_All", deviceType: "ap_pod_all", deviceName: deviceName + " 🄻🅁", deviceModel: model, batteryLevel: Int(min(leftLevel, rightLevel)), isCharging: leftCharging, isHidden: false, parentName: deviceName + " (Case)".local, lastUpdate: now))
+                    MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_All", deviceType: "ap_pod_all", deviceName: deviceName + " 🄻🅁", deviceModel: model, batteryLevel: Int(min(leftLevel, rightLevel)), isCharging: leftCharging, isHidden: false, parentName: deviceName + caseSuffix, lastUpdate: now))
                 } else {
                     MorpheusBatteryModel.hideDevice(deviceName + " 🄻🅁")
-                    if leftLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_Left", deviceType: "ap_pod_left", deviceName: deviceName + " 🄻", deviceModel: model, batteryLevel: Int(leftLevel), isCharging: leftCharging, isHidden: false, parentName: deviceName + " (Case)".local ,lastUpdate: now)) }
-                    if rightLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_Right", deviceType: "ap_pod_right", deviceName: deviceName + " 🅁", deviceModel: model, batteryLevel: Int(rightLevel), isCharging: rightCharging, isHidden: false, parentName: deviceName + " (Case)".local, lastUpdate: now)) }
+                    if leftLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_Left", deviceType: "ap_pod_left", deviceName: deviceName + " 🄻", deviceModel: model, batteryLevel: Int(leftLevel), isCharging: leftCharging, isHidden: false, parentName: deviceName + caseSuffix ,lastUpdate: now)) }
+                    if rightLevel != 255 { MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID + "_Right", deviceType: "ap_pod_right", deviceName: deviceName + " 🅁", deviceModel: model, batteryLevel: Int(rightLevel), isCharging: rightCharging, isHidden: false, parentName: deviceName + caseSuffix, lastUpdate: now)) }
                 }
             } else {
                 if model == "Beats Studio Pro" {

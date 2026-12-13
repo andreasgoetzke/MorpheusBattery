@@ -57,9 +57,7 @@ struct GeneralView: View {
         Form {
             Section {
                 Toggle("Launch at Login", isOn: $launchAtLogin)
-                    .onChange(of: launchAtLogin) { newValue in
-                        SMLoginItemSetEnabled("de.morpheusbattery.helper" as CFString, newValue)
-                    }
+                    .onChange(of: launchAtLogin) { newValue in LoginItem.set(newValue) }
                 Picker("Show MorpheusBattery", selection: $showOn) {
                     Text("Menu Bar").tag("sbar")
                     Text("Dock").tag("dock")
@@ -283,7 +281,7 @@ struct DevicesView: View {
                     Text("No hidden devices").foregroundStyle(.secondary)
                 }
                 ForEach(hiddenNames, id: \.self) { name in
-                    LabeledContent(name) {
+                    LabeledContent(name.displayName) {
                         Button("Show") {
                             hiddenNames.removeAll { $0 == name }
                             ud.set(hiddenNames, forKey: "blackList")

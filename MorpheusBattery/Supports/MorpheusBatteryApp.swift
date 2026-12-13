@@ -146,7 +146,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         nc.addObserver(self, selector: #selector(onDisplayWake), name: NSWorkspace.screensDidWakeNotification, object: nil)
         IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceIsConnected(notification:fromDevice:)))
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURLEvent(_:replyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
-        launchAtLogin = NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == "de.morpheusbattery.helper" }
+        launchAtLogin = LoginItem.isEnabled
+        migrateCaseNames()
         print("⚙️ Launch MorpheusBattery at login = \(launchAtLogin)")
         print("⚙️ Icon mode = \(showOn)")
         if ncGroupID != "" { if nearCast { netcastService.resume() } }
@@ -466,4 +467,51 @@ func refeshPinnedBar(unpin: String? = nil) {
     let expNames = expItems.map({ $0.button?.toolTip ?? "" })
     DispatchQueue.main.async { for e in expItems { NSStatusBar.system.removeStatusItem(e) } }
     pinnedItems.removeAll{ expNames.contains($0.button?.toolTip ?? "") }
+}
+
+/// „Beim Anmelden öffnen“ über SMAppService (ersetzt das seit macOS 13 veraltete SMLoginItemSetEnabled).
+/// Der Helfer in Contents/Library/LoginItems bleibt derselbe; ein früher eingeschaltetes Anmeldeobjekt
+/// meldet SMAppService ebenfalls als eingeschaltet.
+enum LoginItem {
+    static let service = SMAppService.loginItem(identifier: "de.morpheusbattery.helper")
+
+    static var isEnabled: Bool {
+        service.status == .enabled || NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == "de.morpheusbattery.helper" }
+    }
+
+    static func set(_ enabled: Bool) {
+        do {
+            if enabled { try service.register() } else { try service.unregister() }
+        } catch {
+            print("⚠️ Anmeldeobjekt: \(error.localizedDescription)")
+        }
+    }
+}
+
+/// Bis 1.8.10 hieß die Ladecase auf Chinesisch „(充电盒)“ bzw. „(充電盒)“, weil der Zusatz übersetzt in den
+/// Gerätenamen einging. Verlauf, Hinweise, Sperr- und Ausblendliste sowie angeheftete Geräte einmalig auf den
+/// einheitlichen Namen umstellen.
+func migrateCaseNames() {
+    guard !ud.bool(forKey: "caseNamesMigrated") else { return }
+    let old = [" (充电盒)", " (充電盒)"]
+    func fixed(_ name: String) -> String {
+        for o in old where name.hasSuffix(o) { return String(name.dropLast(o.count)) + caseSuffix }
+        return name
+    }
+    for key in ["pinnedList", "blockedDevices", "blackList"] {
+        if let list = ud.object(forKey: key) as? [String] {
+            var seen = Set<String>()
+            ud.set(list.map(fixed).filter { seen.insert($0).inserted }, forKey: key)
+        }
+    }
+    if let alerts = ud.get(objectType: [btAlert].self, forKey: "alertList") {
+        var seen = Set<String>()
+        let renamed = alerts.map { btAlert(name: fixed($0.name), full: $0.full, fullOn: $0.fullOn, fullSound: $0.fullSound, low: $0.low, lowOn: $0.lowOn, lowSound: $0.lowSound) }
+        ud.set(object: renamed.filter { seen.insert($0.name).inserted }, forKey: "alertList")
+    }
+    if let single = ud.string(forKey: "deviceOnWidget") { ud.set(fixed(single), forKey: "deviceOnWidget") }
+    for name in BatteryHistory.shared.allNames where fixed(name) != name {
+        BatteryHistory.shared.rename(name, to: fixed(name))
+    }
+    ud.set(true, forKey: "caseNamesMigrated")
 }

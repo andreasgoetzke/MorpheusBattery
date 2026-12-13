@@ -60,7 +60,7 @@ struct AlertInputView: View {
                             .renderingMode(.template)
                             .scaledToFit()
                             .frame(width: 24, height: 24)
-                        Text(name).font(.headline)
+                        Text(name.displayName).font(.headline)
                     }
                 }
                 Section {
@@ -150,7 +150,7 @@ final class AlertWindowController {
         } else {
             window?.contentViewController = hosting
         }
-        window?.title = String(format: "Battery Alert for %@".local, alert.name)
+        window?.title = String(format: "Battery Alert for %@".local, alert.name.displayName)
         window?.center()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
@@ -187,14 +187,14 @@ func batteryAlert() {
         let lowKey = "low:" + device.deviceName, fullKey = "full:" + device.deviceName
         if device.batteryLevel < alert.low && device.isCharging == 0 && alert.lowOn {
             notify(lowKey, title: "Low Battery".local,
-                   body: String(format: "\"%@\" remaining battery %d%%".local, device.deviceName, device.batteryLevel),
+                   body: String(format: "\"%@\" remaining battery %d%%".local, device.deviceName.displayName, device.batteryLevel),
                    sound: alert.lowSound, device: device)
         } else {
             batteryAlertsSent.remove(lowKey)
         }
         if device.batteryLevel > alert.full && device.isCharging != 0 && alert.fullOn {
             notify(fullKey, title: "Fully Charged".local,
-                   body: String(format: "\"%@\" battery has reached %d%%".local, device.deviceName, device.batteryLevel),
+                   body: String(format: "\"%@\" battery has reached %d%%".local, device.deviceName.displayName, device.batteryLevel),
                    sound: alert.fullSound, device: device)
         } else {
             batteryAlertsSent.remove(fullKey)

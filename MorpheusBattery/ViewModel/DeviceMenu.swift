@@ -82,7 +82,7 @@ func staleText(_ d: Device) -> String? {
 /// Vorlesetext für VoiceOver, z. B. „MX Master 4, 40 Prozent, lädt“
 func accessibilityText(_ d: Device) -> String {
     guard d.hasBattery else { return d.deviceName }
-    var text = String(format: "%@, %lld percent".local, d.deviceName, d.batteryLevel)
+    var text = String(format: "%@, %lld percent".local, d.deviceName.displayName, d.batteryLevel)
     if isCharging(d) { text += ", " + "charging".local }
     return text
 }
@@ -233,7 +233,7 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
     }
 
     private func deviceItem(_ d: Device, remote: Bool) -> NSMenuItem {
-        let item = NSMenuItem(title: d.deviceName, action: nil, keyEquivalent: "")
+        let item = NSMenuItem(title: d.deviceName.displayName, action: nil, keyEquivalent: "")
         item.image = deviceIconImage(d)
         // Ab macOS 27 blendet AppKit Bilder in Menüpunkten sonst aus.
         if #available(macOS 27.0, *) { item.preferredImageVisibility = .visible }

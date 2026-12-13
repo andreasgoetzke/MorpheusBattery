@@ -173,7 +173,7 @@ struct AboutView: View {
                 Text(devices.count == 1 ? "1 device found".local : String(format: "%lld devices found".local, devices.count))
                     .font(.callout.weight(.semibold))
                 if let lowest {
-                    Text(String(format: "Lowest battery: %@ with %lld %%".local, lowest.deviceName, lowest.batteryLevel))
+                    Text(String(format: "Lowest battery: %@ with %lld %%".local, lowest.deviceName.displayName, lowest.batteryLevel))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 } else {

@@ -79,7 +79,7 @@ struct DeviceRow: View {
                 .frame(width: 20, height: 20)
                 .foregroundStyle(.primary)
             VStack(alignment: .leading, spacing: 1) {
-                Text(device.deviceName)
+                Text(device.deviceName.displayName)
                 if let stale = staleText(device) {
                     Text(stale).font(.caption).foregroundStyle(.secondary)
                 }
