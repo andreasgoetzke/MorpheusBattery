@@ -92,17 +92,20 @@ struct MorpheusBatteryCommand: ParsableCommand {
             return
         }
         
-        var rows = items.map { "\($0.device)\t\(String(format: "%3d", $0.level))%\t\($0.status)" }
-        rows.insert("Device\tLevel\tStatus",at:0)
-        var joined = rows.joined(separator: "\n") + "\n"
-        
         if csv {
-            print(joined.replacingOccurrences(of: "\t", with: ","))
+            // Ohne Auffüllen, Felder mit Komma oder Anführungszeichen in Anführungszeichen (RFC 4180)
+            func field(_ s: String) -> String {
+                s.contains(",") || s.contains("\"") ? "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : s
+            }
+            let lines = ["Device,Level,Status"] + items.map { "\(field($0.device)),\($0.level)%,\($0.status)" }
+            print(lines.joined(separator: "\n"))
             return
         }
-        
+
+        var rows = items.map { "\($0.device)\t\(String(format: "%3d", $0.level))%\t\($0.status)" }
+        rows.insert("Device\tLevel\tStatus",at:0)
         rows.insert("-------\t------\t-------",at:1)
-        joined = rows.joined(separator: "\n") + "\n"
+        let joined = rows.joined(separator: "\n") + "\n"
         let process = Process()
         process.launchPath = "/usr/bin/env"
         process.arguments = ["column", "-t", "-s", "\t"]

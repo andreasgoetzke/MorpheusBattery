@@ -37,10 +37,26 @@ class IDeviceBattery {
         process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/\(name)", arguments: arguments.filter { !$0.isEmpty }, timeout: timeout)
     }
 
-    /// Wert hinter „Schlüssel: “ in der Ausgabe von ideviceinfo/comptest
-    private static func value(_ key: String, in lines: [String]) -> String? {
-        guard let line = lines.first(where: { $0.contains(key) }), let v = line.components(separatedBy: ": ").last else { return nil }
-        return v.trimmingCharacters(in: .whitespaces)
+    /// Wert hinter „Schlüssel: “ in der Ausgabe von ideviceinfo/comptest. Nur Zeilen, die genau mit dem
+    /// Schlüssel beginnen; der Wert darf selbst „: “ enthalten (Gerätename „iPhone: Arbeit“).
+    static func value(_ key: String, in lines: [String]) -> String? {
+        let prefix = key + ": "
+        guard let line = lines.first(where: { $0.trimmingCharacters(in: .whitespaces).hasPrefix(prefix) }) else { return nil }
+        return String(line.trimmingCharacters(in: .whitespaces).dropFirst(prefix.count)).trimmingCharacters(in: .whitespaces)
+    }
+
+    /// comptest-Ausgabe in Abschnitte je Watch zerlegen („Checking watch <ID>“ und die Zeilen danach),
+    /// damit sich die Werte mehrerer Watches nicht vermischen
+    static func watchSections(_ lines: [String]) -> [(id: String, lines: [String])] {
+        var sections = [(id: String, lines: [String])]()
+        for line in lines {
+            if line.hasPrefix("Checking watch "), let id = line.components(separatedBy: " ").last, !id.isEmpty {
+                sections.append((id, []))
+            } else if !sections.isEmpty {
+                sections[sections.count - 1].lines.append(line)
+            }
+        }
+        return sections
     }
     
     /// Stift eines iPads: Der Mithörer läuft dauerhaft (je iPad einer) und hält den letzten Stand frisch.
@@ -90,15 +106,15 @@ class IDeviceBattery {
         guard let level = Self.value("BatteryCurrentCapacity", in: b).flatMap({ Int($0) }), (0...100).contains(level) else { return }
         let charging = Self.value("BatteryIsCharging", in: b) == "true"
         MorpheusBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: deviceName, deviceModel: model, batteryLevel: level, isCharging: charging ? 1 : 0, lastUpdate: lastUpdate))
-        // Gekoppelte Apple Watch (comptest stürzt in libimobiledevice gelegentlich ab; dann einfach kein Wert)
+        // Gekoppelte Apple Watches; eine, die gerade nicht antwortet, liefert keine Werte und wird übersprungen
         guard let watchInfo = tool("comptest", [id], timeout: 20) else { return }
-        let w = watchInfo.components(separatedBy: .newlines)
-        if let watchID = w.first(where: { $0.contains("Checking watch") })?.components(separatedBy: " ").last,
-           let watchName = Self.value("DeviceName", in: w),
-           let watchModel = Self.value("ProductType", in: w),
-           let watchLevel = Self.value("BatteryCurrentCapacity", in: w).flatMap({ Int($0) }), (0...100).contains(watchLevel) {
+        for watch in Self.watchSections(watchInfo.components(separatedBy: .newlines)) {
+            let w = watch.lines
+            guard let watchName = Self.value("DeviceName", in: w),
+                  let watchModel = Self.value("ProductType", in: w),
+                  let watchLevel = Self.value("BatteryCurrentCapacity", in: w).flatMap({ Int($0) }), (0...100).contains(watchLevel) else { continue }
             let watchCharging = Self.value("BatteryIsCharging", in: w) == "true"
-            MorpheusBatteryModel.updateDevice(Device(deviceID: watchID, deviceType: "Watch", deviceName: watchName, deviceModel: watchModel, batteryLevel: watchLevel, isCharging: watchCharging ? 1 : 0, parentName: deviceName, lastUpdate: lastUpdate))
+            MorpheusBatteryModel.updateDevice(Device(deviceID: watch.id, deviceType: "Watch", deviceName: watchName, deviceModel: watchModel, batteryLevel: watchLevel, isCharging: watchCharging ? 1 : 0, parentName: deviceName, lastUpdate: lastUpdate))
         }
     }
 }

@@ -2,8 +2,9 @@
  * comptest.c
  * Akkustand der Apple Watch(es), die mit einem iPhone gekoppelt sind.
  *
- * Ersetzt das gleichnamige Programm aus AirBattery, dessen Quelltext nie veröffentlicht wurde.
- * Die Ausgabe ist gleich aufgebaut, damit MorpheusBattery sie unverändert auswerten kann:
+ * Nach dem Vorbild von comptest von nikias (https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088),
+ * aber ohne Warten auf ein Geräte-Ereignis und ohne dessen Absturz, wenn das iPhone nicht erreichbar ist.
+ * Mehrere Watches erscheinen nacheinander, jede mit eigener Zeile „Checking watch“:
  *
  *   Checking watch <UDID>
  *   ProductType: Watch7,5

@@ -51,7 +51,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Magic Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
 - **Apple Pencil:** Den Ladestand des Stifts liest MorpheusBattery über das iPad mit, an dem er gekoppelt ist, mit Namen (etwa „Apple Pencil Pro“) und Ladeanzeige.
 - **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger, seit Version 1.7.10 auch direkt per Bluetooth verbundene Geräte wie die MX Keys Mini. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
-- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: „Akku-Hinweis…“, „Akku-Verlauf…“, „In der Menüleiste anzeigen“, „Gerätenamen kopieren“, „Ausblenden“. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
+- **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: „Akku-Hinweis…“, „In der Menüleiste anzeigen“, „Gerätenamen kopieren“, „Ausblenden“. „Akku-Verlauf…“ steht im Hauptmenü. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit, das Diagramm-Symbol am Zeilenende öffnet den Akku-Verlauf.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
 - **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter einen Wert fällt oder über einen Wert steigt – einmal pro Unter- bzw. Überschreiten; „In 30 Minuten erinnern“ erinnert danach erneut.
@@ -241,7 +241,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Magic Trackpad, plus Bluetooth accessories from other makers.
 - **Apple Pencil:** MorpheusBattery reads the pencil's battery level through the iPad it is paired with, showing its name (such as "Apple Pencil Pro") and whether it is charging.
 - **Logitech too:** keyboards and mice such as MX Keys S and MX Master 4 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth such as the MX Keys Mini. MorpheusBattery reads their battery level directly via Logitech's HID++ protocol, without Logi Options+.
-- **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: "Battery Alert…", "Battery History…", "Pin to Menu Bar", "Copy Device Name", "Hide From List". Right-click a pinned device in the menu bar to remove it again.
+- **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: "Battery Alert…", "Pin to Menu Bar", "Copy Device Name", "Hide From List". "Battery History…" is in the main menu. Right-click a pinned device in the menu bar to remove it again.
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions; the chart symbol at the end of a row opens its battery history.
 - **Widgets** for the desktop and Notification Center.
 - **Battery alerts:** a notification when a battery drops below or rises above a level – once each time the level is crossed; "Snooze for 30 minutes" reminds you again afterwards.

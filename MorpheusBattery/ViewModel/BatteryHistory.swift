@@ -423,12 +423,13 @@ struct BatteryHistoryView: View {
 
     private var chart: some View {
         Chart {
+            // Bänder am linken Rand abschneiden: Swift Charts zeichnet sonst über die Achse hinaus
             ForEach(gaps) { gap in
-                RectangleMark(xStart: .value("Start", gap.start), xEnd: .value("End", gap.end))
+                RectangleMark(xStart: .value("Start", max(gap.start, domainStart)), xEnd: .value("End", gap.end))
                     .foregroundStyle(Color.secondary.opacity(0.12))
             }
             ForEach(spans) { span in
-                RectangleMark(xStart: .value("Start", span.start), xEnd: .value("End", span.end))
+                RectangleMark(xStart: .value("Start", max(span.start, domainStart)), xEnd: .value("End", span.end))
                     .foregroundStyle(Color.green.opacity(0.15))
             }
             ForEach(points) { p in
@@ -468,7 +469,7 @@ struct BatteryHistoryView: View {
                     }
             }
         }
-        .chartXScale(domain: now.addingTimeInterval(-range.seconds)...now)
+        .chartXScale(domain: domainStart...now)
         .chartYScale(domain: 0...100)
         .chartYAxis {
             AxisMarks(position: .leading, values: [0, 25, 50, 75, 100]) { value in
@@ -479,6 +480,8 @@ struct BatteryHistoryView: View {
         .chartXSelection(value: $chartSelection)
         .accessibilityLabel(Text("Battery History"))
     }
+
+    private var domainStart: Date { now.addingTimeInterval(-range.seconds) }
 
     /// Maus über einer Lücke: Hinweis statt des nächstgelegenen Messwerts
     private var selectedGap: GapSpan? {
@@ -531,13 +534,22 @@ struct BatteryHistoryView: View {
         if let start = spanStart, let last = list.last {
             newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: last.t)))
         }
+        // Der Wert vor dem Zeitraum kann Tage zurückliegen: die Linie mit dem Zwischenwert am linken Rand
+        // beginnen lassen, sonst ragt sie über die Achse hinaus
+        if list.count > 1, list[0].t < since {
+            let a = list[0], b = list[1]
+            let level = Double(a.l) + Double(b.l - a.l) * (since - a.t) / (b.t - a.t)
+            newPoints[0] = ChartPoint(id: 0, date: Date(timeIntervalSince1970: since), level: Int(level.rounded()))
+        }
         points = newPoints
         spans = newSpans
         gaps = newGaps
+        #if DEBUG
         // Debug-Start -selectGap: Auswahl in die Mitte der letzten Lücke setzen (Hinweis prüfen)
         if CommandLine.arguments.contains("-selectGap"), let gap = newGaps.last {
             chartSelection = gap.start.addingTimeInterval(gap.end.timeIntervalSince(gap.start) / 2)
         }
+        #endif
         estimate = history.estimate(for: deviceName, level: current.batteryLevel)
     }
 }
