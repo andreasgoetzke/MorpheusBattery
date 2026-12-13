@@ -10,7 +10,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 <p align="center"><a href="#deutsch">Deutsch</a> · <a href="#english">English</a></p>
 
 <p align="center">
-<img src="./img/menu.png" width="420" alt="Geräte-Menü in der Menüleiste" />
+<img src="./img/menu.png" width="390" alt="Geräte-Menü in der Menüleiste mit „Akku-Verlauf…“ und „Nach Updates suchen…“" />
 <img src="./img/devices-window.png" width="380" alt="Fenster „Geräte“" />
 </p>
 
@@ -21,8 +21,8 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als Diagramm, wahlweise für 24 Stunden, 7 oder 30 Tage. Ladephasen sind grün hinterlegt, und mit der Maus liest du jeden Wert mit Uhrzeit ab. Aus der aktuellen Entladephase schätzt die App, wie lange der Akku noch reicht: beim iPhone in Stunden, bei Maus und Tastatur oft in Wochen.
 
 <p align="center">
-<img src="./img/history-week.png" width="440" alt="Akku-Verlauf des iPhone über 7 Tage: tägliche Ladephasen grün hinterlegt, Restlaufzeit etwa 5 Stunden" />
-<img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, Restlaufzeit etwa 76 Tage" />
+<img src="./img/history-week.png" width="440" alt="Akku-Verlauf des iPhone über 7 Tage: tägliche Ladephasen grün hinterlegt, eine Nacht im Ruhezustand als graues Band, Restlaufzeit etwa 25 Stunden" />
+<img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, zwei längere Pausen als graues Band, Restlaufzeit etwa 81 Tage" />
 </p>
 
 - **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste.
