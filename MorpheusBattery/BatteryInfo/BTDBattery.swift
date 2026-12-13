@@ -16,15 +16,25 @@ class BTDBattery {
     
     func startScan() {
         let interval = TimeInterval(59 * updateInterval)
-        scanTimer = Timer.scheduledTimer(timeInterval: interval, target: self, selector: #selector(scanDevices), userInfo: nil, repeats: true)
+        scanTimer = Timer.scheduledTimer(timeInterval: interval, target: self, selector: #selector(timerScan), userInfo: nil, repeats: true)
         print("ℹ️ Start scanning Bluetooth HID devices...")
         scanDevices(longScan: true)
     }
     
-    @objc func scanDevices(longScan: Bool = false) {
+    /// Vom Timer: nur die Protokollmeldungen seit dem letzten Lauf (mit Überlappung). Nicht direkt
+    /// scanDevices(longScan:) als Selector nehmen: Der Timer übergibt sich selbst als Argument, das kam als
+    /// longScan = true an, und jede Minute wurden zwei Stunden Systemprotokoll gelesen.
+    @objc func timerScan() { scanDevices(longScan: false) }
+
+    func scanDevices(longScan: Bool = false) {
+        let window = "\(max(2, updateInterval * 2))m"
         Thread.detachNewThread {
             if self.readBTHID {
-                if longScan { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
+                if longScan {
+                    BTDBattery.getOtherDevice(last: "2h", timeout: 25)
+                } else {
+                    BTDBattery.getOtherDevice(last: window, timeout: 15)
+                }
                 let connects = BTDBattery.getConnected()
                 BTDBattery.allDevicesLock.lock()
                 let names = BTDBattery.allDevices.filter({ connects.contains($0) })

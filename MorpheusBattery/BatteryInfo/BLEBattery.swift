@@ -117,13 +117,17 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     func startScan() {
         // 每隔一段时间启动一次扫描
         let interval = TimeInterval(29 * updateInterval)
-        scanTimer = Timer.scheduledTimer(timeInterval: interval, target: self, selector: #selector(scan), userInfo: nil, repeats: true)
+        scanTimer = Timer.scheduledTimer(timeInterval: interval, target: self, selector: #selector(timerScan), userInfo: nil, repeats: true)
         print("ℹ️ Start scanning BLE devices...")
         // 立即启动一次扫描
         scan(longScan: true)
     }
 
-    @objc func scan(longScan: Bool = false) {
+    /// Vom Timer: kurzer Suchlauf. Nicht direkt scan(longScan:) als Selector nehmen, denn der Timer übergibt
+    /// sich selbst als Argument, und das kam als longScan = true an (15 statt 5 Sekunden Funk alle 29 Sekunden).
+    @objc func timerScan() { scan(longScan: false) }
+
+    func scan(longScan: Bool = false) {
         if centralManager.state == .poweredOn && !centralManager.isScanning {
             centralManager.scanForPeripherals(withServices: nil, options: nil)
             DispatchQueue.main.asyncAfter(deadline: .now() + (longScan ? 15.0 : 5.0)) {
