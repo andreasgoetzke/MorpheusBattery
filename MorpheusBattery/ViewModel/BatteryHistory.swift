@@ -192,6 +192,13 @@ final class HistorySelection: ObservableObject {
         fallback = next
         deviceName = next.deviceName
     }
+
+    /// Direkt ein Gerät wählen (Aufklappmenü im Fenster)
+    func select(_ name: String) {
+        guard let d = Self.candidates().first(where: { $0.deviceName == name }) else { return }
+        fallback = d
+        deviceName = name
+    }
 }
 
 final class HistoryWindowController {
@@ -307,10 +314,18 @@ struct BatteryHistoryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 10) {
-                header
+            header
+            HStack(spacing: 8) {
                 if selection.canStep {
-                    HStack(spacing: 2) {
+                    // Gerät direkt wählen; ‹ › als normal große Knöpfe statt kleiner Pfeile
+                    Picker("Device", selection: Binding(get: { selection.deviceName }, set: { selection.select($0) })) {
+                        ForEach(HistorySelection.candidates(), id: \.deviceName) { d in
+                            Text(d.deviceName).tag(d.deviceName)
+                        }
+                    }
+                    .labelsHidden()
+                    .frame(maxWidth: 220)
+                    ControlGroup {
                         Button { selection.step(-1) } label: { Image(systemName: "chevron.left") }
                             .help("Previous Device (←)")
                             .accessibilityLabel(Text("Previous Device"))
@@ -318,15 +333,18 @@ struct BatteryHistoryView: View {
                             .help("Next Device (→)")
                             .accessibilityLabel(Text("Next Device"))
                     }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
+                    .fixedSize()
+                    Spacer(minLength: 12)
                 }
+                Picker("Period", selection: $rangeBox.range) {
+                    ForEach(HistoryRange.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .fixedSize()
+                if !selection.canStep { Spacer() }
             }
-            Picker("Period", selection: $rangeBox.range) {
-                ForEach(HistoryRange.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
+            .controlSize(.large)
             if points.isEmpty {
                 VStack(spacing: 6) {
                     Text("No history yet").font(.headline)

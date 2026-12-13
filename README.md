@@ -26,7 +26,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 </p>
 
 - **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste; im Fenster blätterst du mit ← / → durch die Geräte.
-- **Durchblättern:** Mit ← und → (oder den Pfeilen oben rechts) wechselt das Fenster zum vorigen oder nächsten Gerät, der gewählte Zeitraum bleibt.
+- **Gerät wechseln:** Über das Aufklappmenü links über dem Diagramm wählst du ein Gerät direkt; die Knöpfe ‹ › daneben oder die Tasten ← und → wechseln zum vorigen oder nächsten Gerät. Der gewählte Zeitraum bleibt.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Ab dem Update:** Die Aufzeichnung beginnt mit Version 1.8.0. Das Diagramm füllt sich also erst in den nächsten Stunden und Tagen.
 
@@ -34,7 +34,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
-| 1.8.3 | „Akku-Verlauf…“ und „Nach Updates suchen…“ direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü |
+| 1.8.3 | „Akku-Verlauf…“ und „Nach Updates suchen…“ direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü; im Akku-Verlauf Gerät per Aufklappmenü wählen, größere ‹ ›-Knöpfe |
 | 1.8.2 | Im Akku-Verlauf mit ← und → durch die Geräte blättern |
 | 1.8.1 | Angeheftete Geräte per Rechtsklick aus der Menüleiste entfernen; Diagramm-Symbol im Fenster „Geräte“ |
 | 1.8.0 | Akku-Verlauf mit Diagramm und geschätzter Restlaufzeit |
@@ -209,7 +209,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 MorpheusBattery now records the battery level of all your devices and shows it as a chart for 24 hours, 7 or 30 days. Charging periods are highlighted in green, and you can hover over the line to read each value with its time. From the current discharge, the app estimates how long the battery will last: hours for an iPhone, often weeks for a mouse or keyboard (see the screenshots in the German section above).
 
 - **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in the menu bar menu; in the window, ← / → step through the devices.
-- **Flip through:** press ← and → (or click the arrows at the top right) to switch to the previous or next device; the chosen period stays.
+- **Switch devices:** pick a device directly in the pop-up menu above the chart; the ‹ › buttons next to it or the ← and → keys switch to the previous or next device. The chosen period stays.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **From the update on:** recording starts with version 1.8.0, so the chart fills up over the next hours and days.
 
@@ -217,7 +217,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
-| 1.8.3 | "Battery History…" and "Check for Updates…" right in the menu bar menu instead of in every device submenu |
+| 1.8.3 | "Battery History…" and "Check for Updates…" right in the menu bar menu instead of in every device submenu; pick the device in the battery history from a pop-up menu, larger ‹ › buttons |
 | 1.8.2 | Flip through devices in the battery history with ← and → |
 | 1.8.1 | Right-click a pinned device in the menu bar to remove it; chart symbol in the "Devices" window |
 | 1.8.0 | Battery history with a chart and estimated time left |
