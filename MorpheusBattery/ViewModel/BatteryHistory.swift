@@ -290,6 +290,15 @@ private struct ChartPoint: Identifiable {
     var isolated = false
 }
 
+/// Zeitraum ohne Messwerte (Mac im Ruhezustand): gestrichelt vom letzten Wert davor zum ersten danach
+private struct GapSpan: Identifiable {
+    let id: Int
+    let start: Date
+    let end: Date
+    let startLevel: Int
+    let endLevel: Int
+}
+
 private struct ChargeSpan: Identifiable {
     let id: Int
     let start: Date
@@ -306,6 +315,7 @@ struct BatteryHistoryView: View {
     @State private var device: Device?
     @State private var points: [ChartPoint] = []
     @State private var spans: [ChargeSpan] = []
+    @State private var gaps: [GapSpan] = []
     @State private var estimate: BatteryEstimate?
     @State private var chartSelection: Date?
     @State private var now = Date()
@@ -402,7 +412,7 @@ struct BatteryHistoryView: View {
                     .foregroundStyle(Color.green.opacity(0.15))
             }
             ForEach(points) { p in
-                LineMark(x: .value("Time", p.date), y: .value("Level", p.level), series: .value("Segment", p.segment))
+                LineMark(x: .value("Time", p.date), y: .value("Level", p.level), series: .value("Segment", "s\(p.segment)"))
                     .foregroundStyle(Color.accentColor)
                     .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
                 if p.isolated {
@@ -411,7 +421,25 @@ struct BatteryHistoryView: View {
                         .symbolSize(20)
                 }
             }
-            if let selected = nearestPoint {
+            ForEach(gaps) { gap in
+                ForEach([(gap.start, gap.startLevel), (gap.end, gap.endLevel)], id: \.0) { point in
+                    LineMark(x: .value("Time", point.0), y: .value("Level", point.1), series: .value("Segment", "g\(gap.id)"))
+                        .foregroundStyle(Color.accentColor.opacity(0.6))
+                        .lineStyle(StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [4, 4]))
+                }
+            }
+            if let gap = selectedGap, let chartSelection {
+                RuleMark(x: .value("Time", chartSelection))
+                    .foregroundStyle(.secondary.opacity(0.5))
+                    .annotation(position: .top, alignment: .center, overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
+                        VStack(spacing: 1) {
+                            Text("Sleep – no measurement").font(.callout.bold())
+                            Text(gapRangeText(gap)).font(.caption).foregroundStyle(.secondary).monospacedDigit()
+                        }
+                        .padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 5))
+                    }
+            } else if let selected = nearestPoint {
                 RuleMark(x: .value("Time", selected.date))
                     .foregroundStyle(.secondary.opacity(0.5))
                 PointMark(x: .value("Time", selected.date), y: .value("Level", selected.level))
@@ -439,6 +467,19 @@ struct BatteryHistoryView: View {
         .accessibilityLabel(Text("Battery History"))
     }
 
+    /// Maus über einer Lücke: Hinweis statt des nächstgelegenen Messwerts
+    private var selectedGap: GapSpan? {
+        guard let chartSelection else { return nil }
+        return gaps.first { $0.start < chartSelection && chartSelection < $0.end }
+    }
+
+    private func gapRangeText(_ gap: GapSpan) -> String {
+        let sameDay = Calendar.current.isDate(gap.start, inSameDayAs: gap.end)
+        let from = gap.start.formatted(.dateTime.day().month().hour().minute())
+        let to = sameDay ? gap.end.formatted(.dateTime.hour().minute()) : gap.end.formatted(.dateTime.day().month().hour().minute())
+        return "\(from) – \(to) · \(gap.startLevel) % → \(gap.endLevel) %"
+    }
+
     private var nearestPoint: ChartPoint? {
         guard let chartSelection else { return nil }
         return points.min { abs($0.date.timeIntervalSince(chartSelection)) < abs($1.date.timeIntervalSince(chartSelection)) }
@@ -456,11 +497,14 @@ struct BatteryHistoryView: View {
 
         var newPoints = [ChartPoint]()
         var newSpans = [ChargeSpan]()
+        var newGaps = [GapSpan]()
         var segment = 0
         var spanStart: Double?
         for (i, s) in list.enumerated() {
             if i > 0 && s.t - list[i - 1].t > BatteryHistory.gapInterval {
                 segment += 1
+                let prev = list[i - 1]
+                newGaps.append(GapSpan(id: newGaps.count, start: Date(timeIntervalSince1970: prev.t), end: Date(timeIntervalSince1970: s.t), startLevel: prev.l, endLevel: s.l))
                 if let start = spanStart {
                     newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: list[i - 1].t)))
                     spanStart = nil
@@ -483,6 +527,11 @@ struct BatteryHistoryView: View {
         }
         points = newPoints
         spans = newSpans
+        gaps = newGaps
+        // Debug-Start -selectGap: Auswahl in die Mitte der letzten Lücke setzen (Hinweis prüfen)
+        if CommandLine.arguments.contains("-selectGap"), let gap = newGaps.last {
+            chartSelection = gap.start.addingTimeInterval(gap.end.timeIntervalSince(gap.start) / 2)
+        }
         estimate = history.estimate(for: deviceName, level: current.batteryLevel)
     }
 }
