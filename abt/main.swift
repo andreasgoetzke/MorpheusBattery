@@ -48,10 +48,11 @@ struct MorpheusBatteryCommand: ParsableCommand {
     /// Version der App, in der das Werkzeug liegt (…/MorpheusBattery.app/Contents/Resources/abt,
     /// meist über den Link /usr/local/bin/morpheusbattery aufgerufen)
     static var appVersion: String {
-        let exe = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
+        // Nicht CommandLine.arguments[0]: Über den Suchpfad aufgerufen steht dort nur „morpheusbattery“
+        guard let exe = Bundle.main.executableURL?.resolvingSymlinksInPath() else { return "unknown" }
         let plist = exe.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Info.plist")
         guard let info = NSDictionary(contentsOf: plist),
-              let version = info["CFBundleShortVersionString"] as? String else { return "unbekannt" }
+              let version = info["CFBundleShortVersionString"] as? String else { return "unknown" }
         if let build = info["CFBundleVersion"] as? String { return "\(version) (\(build))" }
         return version
     }
