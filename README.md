@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.9 | Chinesisch vollständig; Sprachwahl erkennt Sprachen mit Region (z. B. pt-BR); Akku-Verlauf zeigt einen Hinweis, wenn im Zeitraum kein Wert liegt |
 | 1.8.8 | Zehn weitere Sprachen: Dänisch, Französisch, Italienisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Schwedisch, Spanisch, Türkisch |
 | 1.8.7 | Akku-Verlauf ragt nicht mehr über den Diagrammrand, wenn der letzte Wert lange zurückliegt; mehrere Apple Watches an einem iPhone; Gerätenamen mit „: “; `morpheusbattery --csv` ohne Leerzeichen |
 | 1.8.6 | Akku-Verlauf: breiteres Fenster, Gerätenamen im Aufklappmenü nicht mehr abgeschnitten; Info-Fenster nennt Logitech-Geräte per Bluetooth |
@@ -227,6 +228,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.9 | Chinese complete; language setting recognizes languages with a region (e.g. pt-BR); battery history shows a note when the period has no values |
 | 1.8.8 | Ten more languages: Danish, Dutch, French, Italian, Norwegian, Polish, Portuguese, Spanish, Swedish, Turkish |
 | 1.8.7 | Battery history no longer spills over the chart edge when the last value is long ago; several Apple Watches on one iPhone; device names containing ": "; `morpheusbattery --csv` without padding |
 | 1.8.6 | Battery history: wider window, device names in the pop-up menu no longer cut off; About window mentions Logitech devices over Bluetooth |
