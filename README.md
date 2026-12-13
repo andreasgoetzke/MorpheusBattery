@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.13 | `morpheusbattery --version` zeigt die Version der App; „WLAN-Verbindungen erlauben“ am iPhone wird nur noch bei Bedarf eingeschaltet statt bei jeder Abfrage |
 | 1.8.12 | Sparsamere Gerätesuche: Bluetooth LE funkt alle 29 Sekunden nur noch 5 statt 15 Sekunden, Bluetooth-Mäuse und -Tastaturen lesen jede Minute nur die letzten Minuten des Systemprotokolls |
 | 1.8.11 | „Beim Anmelden öffnen“: MorpheusBattery erscheint in den Systemeinstellungen unter „Anmeldeobjekte > Beim Anmelden öffnen“ |
 | 1.8.10 | „Beim Anmelden öffnen“ über die aktuelle macOS-Schnittstelle; AirPods-Case behält auf Chinesisch den Verlauf nach einem Sprachwechsel; möglicher Absturz im Reiter „Widgets“ unter macOS 15 behoben; Nearcast-Meldung korrigiert |
@@ -231,6 +232,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.13 | `morpheusbattery --version` shows the app version; "Allow Wi-Fi connections" on the iPhone is only switched on when needed instead of on every query |
 | 1.8.12 | More efficient device search: Bluetooth LE scans 5 instead of 15 seconds every 29 seconds; Bluetooth mice and keyboards read only the last few minutes of the system log each minute |
 | 1.8.11 | "Launch at Login": MorpheusBattery appears in System Settings under "Login Items > Open at Login" |
 | 1.8.10 | "Launch at Login" uses the current macOS API; AirPods case keeps its history in Chinese after a language switch; possible crash in the Widgets tab on macOS 15 fixed; Nearcast message corrected |
