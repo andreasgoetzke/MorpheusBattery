@@ -25,7 +25,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 <img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, Restlaufzeit etwa 76 Tage" />
 </p>
 
-- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste; im Fenster blätterst du mit ← / → durch die Geräte.
+- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste.
 - **Gerät wechseln:** Über das Aufklappmenü links über dem Diagramm wählst du ein Gerät direkt; die Knöpfe ‹ › daneben oder die Tasten ← und → wechseln zum vorigen oder nächsten Gerät. Der gewählte Zeitraum bleibt.
 - **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Die Linie läuft trotzdem durch, solche Zeiträume liegen als graues Band dahinter – ab 2 Stunden Pause in „24 Stunden“, ab 8 Stunden in „7 Tage“, ab 24 Stunden in „30 Tage“, damit längere Zeiträume nicht von jeder Nacht zerstückelt werden. Beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
@@ -47,7 +47,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 ## Was MorpheusBattery kann
 
-- **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
+- **Alle Geräte an einer Stelle:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse und Magic Trackpad, dazu Bluetooth-Zubehör anderer Hersteller.
 - **Apple Pencil:** Den Ladestand des Stifts liest MorpheusBattery über das iPad mit, an dem er gekoppelt ist, mit Namen (etwa „Apple Pencil Pro“) und Ladeanzeige.
 - **Auch Logitech:** Tastaturen und Mäuse wie MX Keys S und MX Master 4 am Logi-Bolt- oder Unifying-Empfänger, seit Version 1.7.10 auch direkt per Bluetooth verbundene Geräte wie die MX Keys Mini. Den Akkustand liest MorpheusBattery direkt über das Logitech-Protokoll HID++, ohne Logi Options+.
 - **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, Akku-Verlauf, in der Menüleiste anzeigen, Namen kopieren, ausblenden. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
@@ -118,7 +118,7 @@ Die Eingabeüberwachung verlangt macOS für jedes Programm, das eine Tastatur ö
 Prüfe, ob das Gerät diesem Mac vertraut und im selben Netzwerk ist (siehe oben). iPhone und iPad mit Mobilfunk lassen sich zusätzlich per Bluetooth finden. Das schaltest du unter Einstellungen › Geräte ein.
 
 **Ein Gerät zeigt „Vor 12 Min. aktualisiert“.**
-Der letzte Wert ist älter als zehn Minuten. Das Gerät ist dann meist ausgeschaltet, schläft oder ist außer Reichweite.
+Der letzte Wert ist mindestens zehn Minuten alt. Das Gerät ist dann meist ausgeschaltet, schläft oder ist außer Reichweite.
 
 **Mein Apple Pencil fehlt oder zeigt einen alten Stand.**
 Prüfe, ob „Apple Pencil über das iPad“ eingeschaltet ist und das iPad selbst angezeigt wird. Setze den Stift einmal ans iPad an oder öffne dort das Batterien-Widget, damit iPadOS seinen Stand meldet. Die Erkennung ist in Erprobung und kann den Akku des iPad etwas schneller leeren.
