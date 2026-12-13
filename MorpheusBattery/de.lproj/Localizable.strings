@@ -71,7 +71,7 @@
 "Cycle through all found devices in the Dock icon" = "Zeigt im Dock-Symbol alle gefundenen Geräte nacheinander.";
 "If the difference in battery usage between the left and right earbuds is less than this value, MorpheusBattery will show them as one device." = "Unterscheiden sich linker und rechter Ohrhörer um weniger als diesen Wert, zeigt MorpheusBattery sie als ein Gerät.";
 "System Default" = "Systemvorgabe";
-"System Default: Determined by macOS\n\nNearbility: Same as Nearbility setting" = "Systemvorgabe: macOS entscheidet, wann die Widgets aktualisiert werden.\n\nWie die Gerätesuche: so oft, wie MorpheusBattery nach Geräten sucht.";
+"System Default: Determined by macOS\n\nSame as Refresh Interval: as often as MorpheusBattery looks for devices" = "Systemvorgabe: macOS entscheidet, wann die Widgets aktualisiert werden.\n\nWie die Gerätesuche: so oft, wie MorpheusBattery nach Geräten sucht.";
 "MorpheusBattery battery usage widget" = "MorpheusBattery-Akku-Widget";
 "Configuration" = "Konfiguration";
 "Enter Device Name" = "Gerätename eingeben";
@@ -106,7 +106,7 @@
 "Scanner" = "Gerätesuche";
 "Peer Info" = "Andere Macs";
 "Local ID" = "Eigene ID";
-"Same as Nearbility" = "Wie die Gerätesuche";
+"Same as Refresh Interval" = "Wie die Gerätesuche";
 "Reload" = "Neu laden";
 "Allowlist Mode" = "Nur diese Geräte anzeigen";
 "Only the following devices will be showed" = "MorpheusBattery zeigt nur die Geräte dieser Liste.";

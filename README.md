@@ -52,7 +52,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: Akku-Hinweis, Akku-Verlauf, in der Menüleiste anzeigen, Namen kopieren, ausblenden. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit, das Diagramm-Symbol am Zeilenende öffnet den Akku-Verlauf.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
-- **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt.
+- **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt – einmal pro Unter- bzw. Überschreiten; „30 Minuten später“ erinnert danach erneut.
 - **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü der Menüleiste. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
 - **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
@@ -237,7 +237,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: battery alert, battery history, show in menu bar, copy name, hide. Right-click a pinned device in the menu bar to remove it again.
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions; the chart symbol at the end of a row opens its battery history.
 - **Widgets** for the desktop and Notification Center.
-- **Battery alerts:** a notification when a battery drops below or rises above a level.
+- **Battery alerts:** a notification when a battery drops below or rises above a level – once each time the level is crossed; "Snooze for 30 minutes" reminds you again afterwards.
 - **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in the menu bar menu. The data stays on this Mac.
 - **Other Macs:** with Nearcast you also see the devices of other Macs on your local network.
 - **Terminal:** the `morpheusbattery` command lists all devices, as JSON or CSV if you like.

@@ -93,7 +93,8 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     @AppStorage("twsMerge") var twsMerge = 5
     
     var centralManager: CBCentralManager!
-    var peripherals: [CBPeripheral?] = []
+    /// Gerade verbundene Geräte; nach dem Auslesen (spätestens nach 15 s) wird die Verbindung wieder getrennt
+    var peripherals: [CBPeripheral] = []
     var otherAppleDevices: [String] = []
     var bleDevicesLevel: [String:UInt8] = [:]
     var bleDevicesVendor: [String:String] = [:]
@@ -166,10 +167,24 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 }
             }
         }
-        if get {
-            self.peripherals.append(peripheral)
-            self.centralManager.connect(peripheral, options: nil)
+        // Nicht doppelt verbinden, solange eine Abfrage für dieses Gerät läuft
+        if get && !peripherals.contains(peripheral) {
+            peripherals.append(peripheral)
+            centralManager.connect(peripheral, options: nil)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in self?.finish(peripheral) }
         }
+    }
+
+    /// Verbindung trennen: Akkustand und Modell sind dann gelesen. Offen gelassene Verbindungen kosten
+    /// das Gerät Akku, und die Liste wuchs bei jedem Abruf.
+    private func finish(_ peripheral: CBPeripheral) {
+        guard let index = peripherals.firstIndex(of: peripheral) else { return }
+        peripherals.remove(at: index)
+        centralManager.cancelPeripheralConnection(peripheral)
+    }
+
+    func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
+        if let index = peripherals.firstIndex(of: peripheral) { peripherals.remove(at: index) }
     }
     
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
@@ -181,24 +196,21 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
         guard let characteristics = service.characteristics else { return }
-        var clear = true
         if service.uuid == CBUUID(string: "180F") || service.uuid == CBUUID(string: "180A") {
             for characteristic in characteristics {
                 if characteristic.uuid == CBUUID(string: "2A19") || characteristic.uuid == CBUUID(string: "2A24") || characteristic.uuid == CBUUID(string: "2A29") {
-                    clear = false
                     peripheral.readValue(for: characteristic)
                 }
             }
         }
-        if clear { if let index = self.peripherals.firstIndex(of: peripheral) { self.peripherals.remove(at: index) } }
-        
+
     }
     
     //电量信息
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
         
         if characteristic.uuid == CBUUID(string: "2A19"){
-            if let data = characteristic.value, let deviceName = peripheral.name {
+            if let data = characteristic.value, !data.isEmpty, let deviceName = peripheral.name {
                 let now = Date().timeIntervalSince1970
                 let level = Int(data[0])
                 if level > 100 { return }
@@ -249,10 +261,10 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     func getLevel(_ name: String, _ side: String) -> UInt8{
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-        let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any],
+        let SPBluetoothDataType = SPBluetoothDataTypeRaw.first as? [String: Any],
         let device_connected = SPBluetoothDataType["device_connected"] as? [Any] {
             for device in device_connected{
-                let d = device as! [String: Any]
+                guard let d = device as? [String: Any] else { continue }
                 if let n = d.keys.first,n == name,let info = d[n] as? [String: Any] {
                     if let level = info["device_batteryLevel"+side] as? String {
                         return level.percentLevel.map(UInt8.init) ?? 255
@@ -266,10 +278,10 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     func getType(_ name: String) -> String{
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-        let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any],
+        let SPBluetoothDataType = SPBluetoothDataTypeRaw.first as? [String: Any],
         let device_connected = SPBluetoothDataType["device_connected"] as? [Any] {
             for device in device_connected{
-                let d = device as! [String: Any]
+                guard let d = device as? [String: Any] else { continue }
                 if let n = d.keys.first,n == name,let info = d[n] as? [String: Any] {
                     if let type = info["device_minorType"] as? String {
                         return type
@@ -298,6 +310,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             if caseLevel != 255 {
                 caseCharging = caseLevel > 100 ? 1 : 0
                 caseLevel = (caseLevel ^ 128) & caseLevel
+                if caseLevel > 100 { caseLevel = 255 }  // unplausibel: wie „kein Wert“ behandeln
             }else{ caseLevel = getLevel(deviceName, "Case") }
             
             var leftLevel = data[messageType == "open" ? (flip ? 15 : 14) : 13]
@@ -305,6 +318,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             if leftLevel != 255 {
                 leftCharging = leftLevel > 100 ? 1 : 0
                 leftLevel = (leftLevel ^ 128) & leftLevel
+                if leftLevel > 100 { leftLevel = 255 }  // unplausibel: wie „kein Wert“ behandeln
             }else{ leftLevel = getLevel(deviceName, "Left") }
             
             var rightLevel = data[messageType == "open" ? (flip ? 14 : 15) : 14]
@@ -312,6 +326,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             if rightLevel != 255 {
                 rightCharging = rightLevel > 100 ? 1 : 0
                 rightLevel = (rightLevel ^ 128) & rightLevel
+                if rightLevel > 100 { rightLevel = 255 }  // unplausibel: wie „kein Wert“ behandeln
             }else{ rightLevel = getLevel(deviceName, "Right") }
             
             if !["Airpods Max", "Beats Solo Pro", "Beats Solo 3", "Beats Studio Pro"].contains(model) {
@@ -328,6 +343,8 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 }
             } else {
                 if model == "Beats Studio Pro" {
+                    // 255 heißt: kein Wert
+                    guard rightLevel != 255 else { return }
                     MorpheusBatteryModel.updateDevice(Device(deviceID: deviceID, deviceType: "ap_case", deviceName: deviceName, deviceModel: model, batteryLevel: Int(rightLevel), isCharging: rightCharging, lastUpdate: now))
                 } else {
                     leftLevel = leftLevel != 255 ? leftLevel : 0

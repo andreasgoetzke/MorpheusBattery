@@ -150,7 +150,6 @@ struct mainBatteryView: View {
         .onReceive(dockTimer) { t in refeshPinnedBar() }
         .onReceive(mainTimer) { t in
             if item.hasBattery {
-                InternalBattery.status = getPowerState()
                 let width = statusBarItem.button?.frame.size.width
                 if intBattOnStatusBar {
                     if test_debug {
@@ -169,6 +168,7 @@ struct mainBatteryView: View {
                         }
                     }
                 } else {
+                    InternalBattery.status = getPowerState()
                     if width != 36 { setStatusBar(width: 36) }
                 }
             } else {

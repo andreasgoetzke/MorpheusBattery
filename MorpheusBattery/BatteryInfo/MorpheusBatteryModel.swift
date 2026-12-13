@@ -54,36 +54,42 @@ struct Device: Hashable, Codable {
 }
 
 class MorpheusBatteryModel {
-    static var lock = false
-    static var Devices: [Device] = []
+    /// Die Geräteliste wird von vielen Threads zugleich gelesen und geschrieben (Bluetooth, Logitech,
+    /// iPhone/iPad, Protokoll-Leser, Oberfläche). Jeder Zugriff läuft deshalb unter diesem Schloss.
+    private static let devicesLock = NSLock()
+    private static var devices: [Device] = []
     static let machineType = ud.string(forKey: "machineType") ?? "Mac"
     static let key = "de.morpheusbattery.app.widget"
+
+    /// Momentaufnahme der Liste
+    static var Devices: [Device] {
+        devicesLock.lock(); defer { devicesLock.unlock() }
+        return devices
+    }
     
     static func updateDevice(_ device: Device) {
-        if lock { return }
-        lock = true
-        if let index = self.Devices.firstIndex(where: { $0.deviceName == device.deviceName }) {
-            self.Devices[index] = device
+        devicesLock.lock(); defer { devicesLock.unlock() }
+        if let index = devices.firstIndex(where: { $0.deviceName == device.deviceName }) {
+            devices[index] = device
         } else {
-            self.Devices.append(device)
+            devices.append(device)
         }
-        lock = false
     }
     
     static func hideDevice(_ name: String) {
-        for index in Devices.indices {
-            if Devices[index].deviceName == name {
-                Devices[index].isHidden = true
-            }
+        devicesLock.lock(); defer { devicesLock.unlock() }
+        for index in devices.indices where devices[index].deviceName == name {
+            devices[index].isHidden = true
         }
     }
     
     static func getAll(reverse: Bool = false, noFilter: Bool = false) -> [Device] {
         let thisMac = ud.string(forKey: "deviceName")
-        let disappearTime = (ud.object(forKey: "disappearTime") ?? 20) as! Int
-        let blackList = (ud.object(forKey: "blackList") ?? []) as! [String]
+        let disappearTime = ud.object(forKey: "disappearTime") as? Int ?? 20
+        let blackList = ud.object(forKey: "blackList") as? [String] ?? []
         let now = Double(Date().timeIntervalSince1970)
-        var list = (reverse ? Array(Devices.reversed()) : Devices).filter { (now - $0.lastUpdate < Double(disappearTime * 60)) }
+        let snapshot = Devices
+        var list = (reverse ? Array(snapshot.reversed()) : snapshot).filter { (now - $0.lastUpdate < Double(disappearTime * 60)) }
         if !noFilter { list = list.filter { !blackList.contains($0.deviceName) && !$0.isHidden } }
         var newList: [Device] = list.filter({ $0.parentName == thisMac })
         for d in list {
@@ -141,7 +147,8 @@ class MorpheusBatteryModel {
         if ibStatus.hasBattery { devices.insert(ib2ab(ibStatus), at: 0) }
         do {
             let jsonData = try JSONEncoder().encode(devices)
-            try jsonData.write(to: getJsonURL())
+            // Atomar: Das Widget liest die Datei jederzeit und soll nie eine halb geschriebene sehen
+            try jsonData.write(to: getJsonURL(), options: .atomic)
         } catch {
             print("Write JSON error：\(error)")
         }
@@ -159,7 +166,7 @@ class MorpheusBatteryModel {
     }
     
     static func ncGetAll(url: URL, fromWidget: Bool = false) -> [Device] {
-        let disappearTime = (ud.object(forKey: "disappearTime") ?? 20) as! Int
+        let disappearTime = ud.object(forKey: "disappearTime") as? Int ?? 20
         let devices = readData(url: url)
         let now = Double(Date().timeIntervalSince1970)
         var localDevices = getAll().map({ $0.deviceName })

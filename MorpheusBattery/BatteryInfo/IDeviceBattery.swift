@@ -20,11 +20,27 @@ class IDeviceBattery {
         scanDevices()
     }
     
+    /// Läuft gerade eine Suche? Der Auslöser kommt alle 5 s; hängt ein Abruf (iPhone schläft, WLAN weg),
+    /// sollen sich nicht Threads und Prozesse stapeln.
+    private let scanLock = NSLock()
+
     @objc func scanDevices() {
+        guard readIDevice else { return }
         Thread.detachNewThread {
-            if !self.readIDevice { return }
+            guard self.scanLock.try() else { return }
+            defer { self.scanLock.unlock() }
             self.getIDeviceBattery()
         }
+    }
+
+    private func tool(_ name: String, _ arguments: [String], timeout: Int) -> String? {
+        process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/\(name)", arguments: arguments.filter { !$0.isEmpty }, timeout: timeout)
+    }
+
+    /// Wert hinter „Schlüssel: “ in der Ausgabe von ideviceinfo/comptest
+    private static func value(_ key: String, in lines: [String]) -> String? {
+        guard let line = lines.first(where: { $0.contains(key) }), let v = line.components(separatedBy: ": ").last else { return nil }
+        return v.trimmingCharacters(in: .whitespaces)
     }
     
     /// Stift eines iPads: Der Mithörer läuft dauerhaft (je iPad einer) und hält den letzten Stand frisch.
@@ -38,8 +54,8 @@ class IDeviceBattery {
     }
     
     func getIDeviceBattery() {
-        if let result = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevice_id", arguments: ["-n"]) {
-            for id in result.components(separatedBy: .newlines) {
+        if let result = tool("idevice_id", ["-n"], timeout: 10) {
+            for id in result.components(separatedBy: .newlines) where !id.isEmpty {
                 if let d = MorpheusBatteryModel.getByID(id) {
                     if (Double(Date().timeIntervalSince1970) - d.lastUpdate) > Double(60 * updateInterval) { writeBatteryInfo(id, "-n") }
                     getPencil(d: d, type: "-n")
@@ -48,8 +64,8 @@ class IDeviceBattery {
                 }
             }
         }
-        if let result = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevice_id", arguments: ["-l"]) {
-            for id in result.components(separatedBy: .newlines) {
+        if let result = tool("idevice_id", ["-l"], timeout: 10) {
+            for id in result.components(separatedBy: .newlines) where !id.isEmpty {
                 if let d = MorpheusBatteryModel.getByID(id) {
                     if (Double(Date().timeIntervalSince1970) - d.lastUpdate) > Double(60 * updateInterval) { writeBatteryInfo(id, "") }
                     getPencil(d: d)
@@ -62,30 +78,27 @@ class IDeviceBattery {
     
     func writeBatteryInfo(_ id: String, _ connectType: String) {
         let lastUpdate = Date().timeIntervalSince1970
-        if connectType == "" { _ = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/wificonnection", arguments: ["-u", id, "true"]) }
-        if let deviceInfo = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/ideviceinfo", arguments: [connectType, "-u", id]){
-            let i = deviceInfo.components(separatedBy: .newlines)
-            if let deviceName = i.filter({ $0.contains("DeviceName") }).first?.components(separatedBy: ": ").last,
-               let model = i.filter({ $0.contains("ProductType") }).first?.components(separatedBy: ": ").last,
-               let type = i.filter({ $0.contains("DeviceClass") }).first?.components(separatedBy: ": ").last {
-                if let batteryInfo = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/ideviceinfo", arguments: [connectType, "-u", id, "-q", "com.apple.mobile.battery"]) {
-                    let b = batteryInfo.components(separatedBy: .newlines)
-                    if let level = b.filter({ $0.contains("BatteryCurrentCapacity") }).first?.components(separatedBy: ": ").last,
-                       let charging = b.filter({ $0.contains("BatteryIsCharging") }).first!.components(separatedBy: ": ").last {
-                        MorpheusBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: deviceName, deviceModel: model, batteryLevel: Int(level)!, isCharging: Bool(charging)! ? 1 : 0, lastUpdate: lastUpdate))
-                        if let watchInfo = process(path: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/comptest", arguments: [id]) {
-                            let w = watchInfo.components(separatedBy: .newlines)
-                            if let watchID = w.filter({ $0.contains("Checking watch") }).first?.components(separatedBy: " ").last,
-                               let watchName = w.filter({ $0.contains("DeviceName") }).first?.components(separatedBy: ": ").last,
-                               let watchModel = w.filter({ $0.contains("ProductType") }).first?.components(separatedBy: ": ").last,
-                               let watchLevel = w.filter({ $0.contains("BatteryCurrentCapacity") }).first?.components(separatedBy: ": ").last,
-                               let watchCharging = w.filter({ $0.contains("BatteryIsCharging") }).first?.components(separatedBy: ": ").last {
-                                MorpheusBatteryModel.updateDevice(Device(deviceID: watchID, deviceType: "Watch", deviceName: watchName, deviceModel: watchModel, batteryLevel: Int(watchLevel)!, isCharging: Bool(watchCharging)! ? 1 : 0, parentName: deviceName, lastUpdate: lastUpdate))
-                            }
-                        }
-                    }
-                }
-            }
+        if connectType == "" { _ = tool("wificonnection", ["-u", id, "true"], timeout: 10) }
+        // Fehlende oder unerwartete Felder überspringen das Gerät, statt die App abstürzen zu lassen
+        guard let deviceInfo = tool("ideviceinfo", [connectType, "-u", id], timeout: 15) else { return }
+        let i = deviceInfo.components(separatedBy: .newlines)
+        guard let deviceName = Self.value("DeviceName", in: i),
+              let model = Self.value("ProductType", in: i),
+              let type = Self.value("DeviceClass", in: i),
+              let batteryInfo = tool("ideviceinfo", [connectType, "-u", id, "-q", "com.apple.mobile.battery"], timeout: 15) else { return }
+        let b = batteryInfo.components(separatedBy: .newlines)
+        guard let level = Self.value("BatteryCurrentCapacity", in: b).flatMap({ Int($0) }), (0...100).contains(level) else { return }
+        let charging = Self.value("BatteryIsCharging", in: b) == "true"
+        MorpheusBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: deviceName, deviceModel: model, batteryLevel: level, isCharging: charging ? 1 : 0, lastUpdate: lastUpdate))
+        // Gekoppelte Apple Watch (comptest stürzt in libimobiledevice gelegentlich ab; dann einfach kein Wert)
+        guard let watchInfo = tool("comptest", [id], timeout: 20) else { return }
+        let w = watchInfo.components(separatedBy: .newlines)
+        if let watchID = w.first(where: { $0.contains("Checking watch") })?.components(separatedBy: " ").last,
+           let watchName = Self.value("DeviceName", in: w),
+           let watchModel = Self.value("ProductType", in: w),
+           let watchLevel = Self.value("BatteryCurrentCapacity", in: w).flatMap({ Int($0) }), (0...100).contains(watchLevel) {
+            let watchCharging = Self.value("BatteryIsCharging", in: w) == "true"
+            MorpheusBatteryModel.updateDevice(Device(deviceID: watchID, deviceType: "Watch", deviceName: watchName, deviceModel: watchModel, batteryLevel: watchLevel, isCharging: watchCharging ? 1 : 0, parentName: deviceName, lastUpdate: lastUpdate))
         }
     }
 }
@@ -152,18 +165,43 @@ final class PencilListener {
     }
 
     func stopAll() {
-        queue.async {
-            for task in self.tasks.values where task.process.isRunning { task.process.terminate() }
-            self.tasks.removeAll()
-            self.readings.removeAll()
-        }
+        queue.async { self.terminateAll() }
     }
+
+    /// Beim Beenden der App: alle Mithörer sofort stoppen (nur die eigenen, nicht fremde idevicesyslog)
+    func stopAllNow() {
+        queue.sync { self.terminateAll() }
+    }
+
+    private func terminateAll() {
+        for task in tasks.values where task.process.isRunning { task.process.terminate() }
+        tasks.removeAll()
+        readings.removeAll()
+    }
+
+    /// Mithörer, die eine abgestürzte oder hart beendete frühere Instanz zurückgelassen hat
+    static func killOrphans() {
+        let path = "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog"
+        _ = process(path: "/usr/bin/pkill", arguments: ["-f", "^" + NSRegularExpression.escapedPattern(for: path)], timeout: 5)
+    }
+
+    /// Startet idevicesyslog in einer Shell-Hülle: Sie beendet den Mithörer, wenn sie selbst beendet
+    /// wird (terminate) oder wenn die App nicht mehr läuft (Absturz, kill). Sonst liefe er weiter,
+    /// hielte die Verbindung zum iPad offen und kostete dort Akku.
+    private static let watchdog = """
+    trap 'kill $c 2>/dev/null; exit 0' TERM INT HUP
+    "$0" "$@" & c=$!
+    p=$PPID
+    while kill -0 $p 2>/dev/null && kill -0 $c 2>/dev/null; do sleep 5 & wait $!; done
+    kill $c 2>/dev/null
+    """
 
     private func start(iPad: Device, network: Bool) {
         let task = Process()
-        task.executableURL = URL(fileURLWithPath: "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog")
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
         // Ohne „-m Pencil“: Jede SpringBoard-Zeile ist ein Lebenszeichen; Stift-Meldungen filtert consume()
-        task.arguments = (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard"]
+        task.arguments = ["-c", Self.watchdog, "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog"]
+            + (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard"]
         let pipe = Pipe()
         task.standardOutput = pipe
         task.standardError = FileHandle.nullDevice

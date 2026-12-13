@@ -424,7 +424,8 @@ struct WidgetView: View {
     @AppStorage("widgetInterval") var widgetInterval = 0
     @AppStorage("deviceName") var deviceName = "Mac"
 
-    @State var ib = getMacDeviceType().lowercased().contains("book")
+    // Gerätetyp ermittelt die App beim Start; nicht bei jedem Neuzeichnen system_profiler aufrufen
+    @State var ib = (ud.string(forKey: "machineType") ?? "").lowercased().contains("book")
     @State var devices = [String]()
 
     var body: some View {
@@ -433,7 +434,7 @@ struct WidgetView: View {
                 Toggle("Reverse Device List", isOn: $revListOnWidget)
                 Picker("Refresh Interval", selection: $widgetInterval) {
                     Text("System Default").tag(-1)
-                    Text("Same as Nearbility").tag(0)
+                    Text("Same as Refresh Interval").tag(0)
                 }
                 if #unavailable(macOS 14) {
                     Picker("Single Device Widget", selection: $deviceOnWidget) {
@@ -454,7 +455,7 @@ struct WidgetView: View {
             } header: {
                 Text("Widgets")
             } footer: {
-                Text("System Default: Determined by macOS\n\nNearbility: Same as Nearbility setting")
+                Text("System Default: Determined by macOS\n\nSame as Refresh Interval: as often as MorpheusBattery looks for devices")
                     .foregroundStyle(.secondary)
             }
         }

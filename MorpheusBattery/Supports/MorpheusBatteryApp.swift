@@ -80,6 +80,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         if response.actionIdentifier == "DELAY_30_MIN" {
             let deviceName = response.notification.request.content.userInfo["customInfo"] as? String ?? ""
             lowPowerNoteDelay[deviceName] = Date().timeIntervalSince1970 + 1800
+            // Nach Ablauf der 30 Minuten soll der Hinweis erneut erscheinen
+            batteryAlertsSent = batteryAlertsSent.filter { !$0.hasSuffix(":" + deviceName) }
         }
         completionHandler()
     }
@@ -155,6 +157,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
         UNUserNotificationCenter.current().delegate = self
         
+        // Von einer abgestürzten früheren Instanz übrig gebliebene Pencil-Mithörer beenden
+        PencilListener.killOrphans()
         bleBattery.startScan()
         btdBattery.startScan()
         MagicBattery.shared.startScan()
@@ -276,7 +280,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         if let act = keepAliveActivity { ProcessInfo.processInfo.endActivity(act) }
         BatteryHistory.shared.flush()
 
-        _ = process(path: "/usr/bin/killall", arguments: ["idevicesyslog"])
+        // Nur die eigenen Mithörer beenden, nicht jedes idevicesyslog auf dem Mac
+        PencilListener.shared.stopAllNow()
     }
     
     func userNotificationCenter(_ center: UNUserNotificationCenter,

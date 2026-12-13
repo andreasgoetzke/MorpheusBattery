@@ -26,7 +26,9 @@ class BTDBattery {
             if self.readBTHID {
                 if longScan { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
                 let connects = BTDBattery.getConnected()
+                BTDBattery.allDevicesLock.lock()
                 let names = BTDBattery.allDevices.filter({ connects.contains($0) })
+                BTDBattery.allDevicesLock.unlock()
                 for name in names {
                     if var device = MorpheusBatteryModel.getByName(name) {
                         device.lastUpdate = Date().timeIntervalSince1970
@@ -47,43 +49,35 @@ class BTDBattery {
         return bluetoothDevices.map({ $0.name ?? "" }).filter({ $0 != "" })
     }
     
+    private static let allDevicesLock = NSLock()
+
     static func getOtherDevice(last: String = "10m", timeout: Int = 0) {
         let parent = ud.string(forKey: "deviceName") ?? "Mac"
         guard let result = process(path: "/bin/bash", arguments: ["\(Bundle.main.resourcePath!)/logReader.sh", "mac", last], timeout: timeout) else { return }
         let connected = getConnected(mac: true)
-        var list = [[String : Any]]()
-        let devices = result.components(separatedBy: "\n")
-        for device in devices {
-            if let json = try? JSONSerialization.jsonObject(with: Data(device.utf8), options: []) as? [String: Any] {
-                if let index = list.firstIndex(where: { dict in
-                    let name = dict["name"] as! String
-                    let mac = dict["mac"] as! String
-                    let type = dict["type"] as! String
-                    let nameNow = json["name"] as! String
-                    let macNow = json["mac"] as! String
-                    let typeNow = json["type"] as! String
-                    return (name == nameNow && mac == macNow && type == typeNow)
-                }) {
-                    list[index] = json
-                } else {
-                    list.append(json)
-                }
-            }
+        // Je Gerät (Name, Adresse, Typ) nur die letzte Meldung; Zeilen mit fehlenden Feldern überspringen
+        var latest = [String: [String: Any]]()
+        var order = [String]()
+        for line in result.components(separatedBy: "\n") {
+            guard let json = try? JSONSerialization.jsonObject(with: Data(line.utf8)) as? [String: Any],
+                  let mac = json["mac"] as? String, let name = json["name"] as? String, let type = json["type"] as? String,
+                  json["level"] is Int else { continue }
+            let key = name + "|" + mac + "|" + type
+            if latest[key] == nil { order.append(key) }
+            latest[key] = json
         }
-        for d in list {
-            let mac = d["mac"] as! String
-            var name = d["name"] as! String
-            let type = d["type"] as! String
-            let time = d["time"] as! String
-            let level = d["level"] as! Int
-            let status = (d["status"] as! String) == "+" ? 1 : 0
+        for key in order {
+            guard let d = latest[key], let mac = d["mac"] as? String, var name = d["name"] as? String,
+                  let type = d["type"] as? String, let level = d["level"] as? Int else { continue }
+            let time = d["time"] as? String ?? ""
+            let status = (d["status"] as? String) == "+" ? 1 : 0
             if name == "" { name = "\(type) (\(mac))" }
             if connected.contains(mac) {
-                if let index = allDevices.firstIndex(of: name) { allDevices[index] = name } else { allDevices.append(name) }
+                allDevicesLock.lock()
+                if !allDevices.contains(name) { allDevices.append(name) }
+                allDevicesLock.unlock()
                 MorpheusBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: isoFormatter.date(from: time)?.timeIntervalSince1970 ?? 0.0))
+            }
         }
-                    }
-
-        
     }
 }

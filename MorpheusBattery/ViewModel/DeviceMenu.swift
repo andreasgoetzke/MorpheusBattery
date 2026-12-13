@@ -154,20 +154,9 @@ enum DeviceActions {
         refeshPinnedBar()
     }
 
-    static func canTransfer(_ d: Device) -> Bool {
-        ud.bool(forKey: "nearCast") && ["Trackpad", "Keyboard", "Mouse", "MMouse"].contains(d.deviceType)
-    }
-
-    static func transfer(_ d: Device, to peer: String) {
-        createNotification(title: "Transmitting".local, message: String(format: "%@ from %@".local, d.deviceName, peer), interval: 1)
-        DispatchQueue.global(qos: .background).async {
-            if BTTool.disconnect(mac: d.deviceID) {
-                netcastService.transDevice(device: d, to: peer)
-            } else {
-                createNotification(title: "Transmission Failed".local, message: String(format: "Failed to disconnect %@!".local, d.deviceName))
-            }
-        }
-    }
+    // „Übertragen an…“ gibt es nicht mehr: Es trennte das Gerät und entfernte die Kopplung auf diesem Mac,
+    // der Empfang auf dem anderen Mac war aber nie fertig (seit 2024 auskommentiert). Das Gerät war danach
+    // mit keinem Mac mehr gekoppelt.
 }
 
 // MARK: - Menü
@@ -298,22 +287,6 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
             submenu.addItem(pinItem)
         }
         submenu.addItem(ActionMenuItem(title: "Copy Device Name".local) { copyToClipboard(d.deviceName) })
-        if !remote && DeviceActions.canTransfer(d) {
-            let transferItem = NSMenuItem(title: "Transfer to...".local, action: nil, keyEquivalent: "")
-            let peers = NSMenu()
-            let available = netcastService.transceiver.availablePeers
-            if available.isEmpty {
-                let none = NSMenuItem(title: "No Available Peers".local, action: nil, keyEquivalent: "")
-                none.isEnabled = false
-                peers.addItem(none)
-            }
-            for peer in available {
-                peers.addItem(ActionMenuItem(title: peer.name) { DeviceActions.transfer(d, to: peer.name) })
-            }
-            transferItem.submenu = peers
-            submenu.addItem(.separator())
-            submenu.addItem(transferItem)
-        }
         if !remote && d.deviceID != "@MacInternalBattery" {
             submenu.addItem(.separator())
             submenu.addItem(ActionMenuItem(title: "Hide From List".local) { DeviceActions.hide(d) })

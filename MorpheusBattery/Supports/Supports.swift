@@ -27,7 +27,7 @@ class LogReader {
     static let shared = LogReader()
 
     @AppStorage("readBTHID") var readBTHID = true
-    @AppStorage("logReaderLastTS") var lastTS: String = ""   // e.g. "2025-07-01 12:34:56 +0000"
+    @AppStorage("logReaderLastTS") var lastTS: String = ""   // z. B. "2025-07-01 12:34:56+0000"
 
     private var isRunning = false
     private var queued = false
@@ -35,7 +35,8 @@ class LogReader {
     private let fmt: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "yyyy-MM-dd HH:mm:ss ZZZZZ"
+        // `log show --start` versteht nur „Y-M-D H:m:s+zzzz“ (ohne Leerzeichen und Doppelpunkt in der Zone)
+        f.dateFormat = "yyyy-MM-dd HH:mm:ssZ"
         return f
     }()
 
@@ -74,14 +75,10 @@ class LogReader {
     }
 
     private func computeStart(_ trigger: Trigger) -> String? {
-        if lastTS.isEmpty {
-            let t = Date(timeIntervalSinceNow: -20*60)
-            return fmt.string(from: t)
-        }
-        if let prev = fmt.date(from: lastTS) {
-            return fmt.string(from: prev.addingTimeInterval(-2))
-        }
-        return nil
+        // Höchstens 20 Minuten zurück; ein unlesbarer alter Zeitstempel (früheres Format) zählt wie keiner
+        let earliest = Date(timeIntervalSinceNow: -20*60)
+        guard let prev = fmt.date(from: lastTS) else { return fmt.string(from: earliest) }
+        return fmt.string(from: max(earliest, prev.addingTimeInterval(-2)))
     }
 
     private func advanceLastTS() {
@@ -150,7 +147,7 @@ public func process(path: String, arguments: [String], timeout: Int = 0) -> Stri
     let task = Process()
     task.launchPath = path
     task.arguments = arguments
-    task.standardError = Pipe()
+    task.standardError = FileHandle.nullDevice
 
     let outputPipe = Pipe()
     defer { outputPipe.fileHandleForReading.closeFile() }
@@ -326,7 +323,7 @@ func getMacDeviceType() -> String {
     guard let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPHardwareDataType", "-json"]) else { return "Mac" }
     if let json = try? JSONSerialization.jsonObject(with: Data(result.utf8), options: []) as? [String: Any],
        let SPHardwareDataTypeRaw = json["SPHardwareDataType"] as? [Any],
-       let SPHardwareDataType = SPHardwareDataTypeRaw[0] as? [String: Any],
+       let SPHardwareDataType = SPHardwareDataTypeRaw.first as? [String: Any],
        let model = SPHardwareDataType["machine_name"] as? String{
         return model.lowercased().replacingOccurrences(of: " ", with: "")
     }
@@ -337,7 +334,7 @@ func getMacDeviceUUID() -> String? {
     let dev = IOServiceMatching("IOPlatformExpertDevice")
     let platformExpert: io_service_t = IOServiceGetMatchingService(kIOMasterPortDefault, dev)
     if platformExpert != 0 {
-        if let serialNumberAsCFString = IORegistryEntryCreateCFProperty(platformExpert, kIOPlatformUUIDKey as CFString, kCFAllocatorDefault, 0)?.takeUnretainedValue() {
+        if let serialNumberAsCFString = IORegistryEntryCreateCFProperty(platformExpert, kIOPlatformUUIDKey as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() {
             IOObjectRelease(platformExpert)
             return serialNumberAsCFString as? String
         }
@@ -368,17 +365,18 @@ func getMacDeviceName() -> String {
     return machineType
 }
 
-func generateSymmetricKey(password: String) -> SymmetricKey {
-    let pass = substring(from: password, start: 15, length: 8)
+func generateSymmetricKey(password: String) -> SymmetricKey? {
+    // Gruppen-IDs sind 23 Zeichen lang; eine kürzere (z. B. aus einer alten Version) ergäbe keinen Schlüssel
+    guard let pass = substring(from: password, start: 15, length: 8) else { return nil }
     let salt = String(password.prefix(15))
-    let passwordData = Data(pass!.utf8)
-    let saltData = salt.data(using: .utf8)!
+    let passwordData = Data(pass.utf8)
+    let saltData = Data(salt.utf8)
     let derivedKey = HKDF<SHA256>.deriveKey(inputKeyMaterial: SymmetricKey(data: passwordData), salt: saltData, info: Data(), outputByteCount: 32)
     return derivedKey
 }
 
 func encryptString(_ string: String, password: String) -> String? {
-    let key = generateSymmetricKey(password: password)
+    guard let key = generateSymmetricKey(password: password) else { return nil }
     let stringData = Data(string.utf8)
     
     do {
@@ -391,7 +389,7 @@ func encryptString(_ string: String, password: String) -> String? {
 }
 
 func decryptString(_ string: String, password: String) -> String? {
-    let key = generateSymmetricKey(password: password)
+    guard let key = generateSymmetricKey(password: password) else { return nil }
     
     do {
         guard let data = Data(base64Encoded: string) else { return nil }
@@ -427,7 +425,7 @@ func getFiles(withExtension fileExtension: String, in directory: URL) -> [URL] {
 }
 
 func getHeadphoneModel(_ model: String) -> String {
-    switch model {
+    switch model.lowercased() {
     case "2002":
         return "Airpods"
     case "200e":
@@ -440,8 +438,8 @@ func getHeadphoneModel(_ model: String) -> String {
         return "Airpods 2"
     case "2013":
         return "Airpods 3"
-    case "201B", "2019":
-        ///201B: ANC
+    case "201b", "2019":
+        ///201b: ANC
         ///2019: no ANC
         return "Airpods 4"
     case "2014", "2024":

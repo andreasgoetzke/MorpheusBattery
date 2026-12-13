@@ -78,10 +78,10 @@ class MagicBattery {
     func getDeviceType(_ mac: String, _ def: String) -> String {
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
            let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-           let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
+           let SPBluetoothDataType = SPBluetoothDataTypeRaw.first as? [String: Any]{
             if let device_connected = SPBluetoothDataType["device_connected"] as? [Any]{
                 for device in device_connected{
-                    let d = device as! [String: Any]
+                    guard let d = device as? [String: Any] else { continue }
                     if let n = d.keys.first, let info = d[n] as? [String: Any] {
                         if let id = info["device_address"] as? String,
                            let type = info["device_minorType"] as? String{
@@ -101,19 +101,18 @@ class MagicBattery {
         var percent = 0
         var productName = ""
         let lastUpdate = Date().timeIntervalSince1970
-        if let productProperty = IORegistryEntryCreateCFProperty(object, "DeviceAddress" as CFString, kCFAllocatorDefault, 0) {
-            mac = productProperty.takeRetainedValue() as! String
-            mac = mac.replacingOccurrences(of:"-", with:":").uppercased()
+        // Unerwartete Typen (z. B. Adresse als Daten) überspringen statt abzustürzen
+        if let address = IORegistryEntryCreateCFProperty(object, "DeviceAddress" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? String {
+            mac = address.replacingOccurrences(of:"-", with:":").uppercased()
         }
-        if let percentProperty = IORegistryEntryCreateCFProperty(object, "BatteryStatusFlags" as CFString, kCFAllocatorDefault, 0) {
-            status = percentProperty.takeRetainedValue() as! Int
-            if status == 4 { status = 0 }
+        if let flags = IORegistryEntryCreateCFProperty(object, "BatteryStatusFlags" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? Int {
+            status = flags == 4 ? 0 : flags
         }
-        if let percentProperty = IORegistryEntryCreateCFProperty(object, "BatteryPercent" as CFString, kCFAllocatorDefault, 0) {
-            percent = percentProperty.takeRetainedValue() as! Int
-        }
-        if let productProperty = IORegistryEntryCreateCFProperty(object, "Product" as CFString, kCFAllocatorDefault, 0) {
-            productName = productProperty.takeRetainedValue() as! String
+        guard let level = IORegistryEntryCreateCFProperty(object, "BatteryPercent" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? Int,
+              (0...100).contains(level) else { return }
+        percent = level
+        if let product = IORegistryEntryCreateCFProperty(object, "Product" as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? String {
+            productName = product
             if productName.contains("Trackpad") { type = "Trackpad" }
             if productName.contains("Keyboard") { type = "Keyboard" }
             if productName.contains("Mouse") { type = "MMouse" }
@@ -131,161 +130,30 @@ class MagicBattery {
         }
     }
 
-    func getMagicBattery() {
-        var serialPortIterator = io_iterator_t()
-        var object : io_object_t
-        let masterPort: mach_port_t
-        if #available(macOS 12.0, *) {
-            masterPort = kIOMainPortDefault // New name in macOS 12 and higher
-        } else {
-            masterPort = kIOMasterPortDefault // Old name in macOS 11 and lower
-        }
-        let matchingDict : CFDictionary = IOServiceMatching("AppleDeviceManagementHIDEventService")
-        let kernResult = IOServiceGetMatchingServices(masterPort, matchingDict, &serialPortIterator)
-        
-        if KERN_SUCCESS == kernResult {
-            repeat {
-                object = IOIteratorNext(serialPortIterator)
-                if object != 0 { readMagicBattery(object: object) }
-            } while object != 0
+    /// Alle IOKit-Dienste einer Klasse auslesen. Jedes Objekt wird danach freigegeben (früher blieb bei
+    /// jedem Durchlauf, alle 24 s, pro Gerät eins liegen).
+    private func readServices(_ className: String) {
+        var iterator = io_iterator_t()
+        guard IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching(className), &iterator) == KERN_SUCCESS else { return }
+        defer { IOObjectRelease(iterator) }
+        while case let object = IOIteratorNext(iterator), object != 0 {
+            readMagicBattery(object: object)
             IOObjectRelease(object)
         }
-        IOObjectRelease(serialPortIterator)
     }
-    
-    func getOldMagicKeyboard() {
-        var serialPortIterator = io_iterator_t()
-        var object : io_object_t
-        let masterPort: mach_port_t
-        if #available(macOS 12.0, *) { masterPort = kIOMainPortDefault } else { masterPort = kIOMasterPortDefault }
-        let matchingDict : CFDictionary = IOServiceMatching("AppleBluetoothHIDKeyboard")
-        let kernResult = IOServiceGetMatchingServices(masterPort, matchingDict, &serialPortIterator)
-        if KERN_SUCCESS == kernResult {
-            repeat {
-                object = IOIteratorNext(serialPortIterator)
-                if object != 0 { readMagicBattery(object: object) }
-            } while object != 0
-            IOObjectRelease(object)
-        }
-        IOObjectRelease(serialPortIterator)
-    }
-    
-    func getOldMagicTrackpad() {
-        var serialPortIterator = io_iterator_t()
-        var object : io_object_t
-        let masterPort: mach_port_t
-        if #available(macOS 12.0, *) { masterPort = kIOMainPortDefault } else { masterPort = kIOMasterPortDefault }
-        let matchingDict : CFDictionary = IOServiceMatching("BNBTrackpadDevice")
-        let kernResult = IOServiceGetMatchingServices(masterPort, matchingDict, &serialPortIterator)
-        if KERN_SUCCESS == kernResult {
-            repeat {
-                object = IOIteratorNext(serialPortIterator)
-                if object != 0 { readMagicBattery(object: object) }
-            } while object != 0
-            IOObjectRelease(object)
-        }
-        IOObjectRelease(serialPortIterator)
-    }
-    
-    func getOldMagicMouse() {
-        var serialPortIterator = io_iterator_t()
-        var object : io_object_t
-        let masterPort: mach_port_t
-        if #available(macOS 12.0, *) { masterPort = kIOMainPortDefault } else { masterPort = kIOMasterPortDefault }
-        let matchingDict : CFDictionary = IOServiceMatching("BNBMouseDevice")
-        let kernResult = IOServiceGetMatchingServices(masterPort, matchingDict, &serialPortIterator)
-        if KERN_SUCCESS == kernResult {
-            repeat {
-                object = IOIteratorNext(serialPortIterator)
-                if object != 0 { readMagicBattery(object: object) }
-            } while object != 0
-            IOObjectRelease(object)
-        }
-        IOObjectRelease(serialPortIterator)
-    }
-    
-    func getAirpods() {
-        let now = Date().timeIntervalSince1970
-        if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
-        let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-        let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
-            if let device_connected = SPBluetoothDataType["device_connected"] as? [Any]{
-                for device in device_connected{
-                    let d = device as! [String: Any]
-                    if let n = d.keys.first, let info = d[n] as? [String: Any] {
-                        var productID = "200e"
-                        var mainDevice: Device?
-                        var subDevices: [Device] = []
-                        if let level = info["device_batteryLevelCase"] as? String {
-                            var id = n
-                            if let mac = info["device_address"] as? String { id = mac }
-                            if let pid = info["device_productID"] as? String { productID = pid.replacingOccurrences(of: "0x", with: "") }
-                            if let level = level.percentLevel {
-                                if var apCase = MorpheusBatteryModel.getByName(n + " (Case)".local) {
-                                    apCase.batteryLevel = level
-                                    apCase.lastUpdate = now
-                                    mainDevice = apCase
-                                } else {
-                                    mainDevice = Device(deviceID: id, deviceType: "ap_case", deviceName: n + " (Case)".local, deviceModel: getHeadphoneModel(productID), batteryLevel: level, isCharging: 0, lastUpdate: now)
-                                }
-                            }
-                        }
-                        if let level = info["device_batteryLevelLeft"] as? String {
-                            var id = n
-                            if let mac = info["device_address"] as? String { id = mac }
-                            if let pid = info["device_productID"] as? String { productID = pid.replacingOccurrences(of: "0x", with: "") }
-                            if let level = level.percentLevel {
-                                if var apLeft = MorpheusBatteryModel.getByName(n + " 🄻") {
-                                    apLeft.batteryLevel = level
-                                    apLeft.lastUpdate = now
-                                    subDevices.append(apLeft)
-                                } else {
-                                    subDevices.append(Device(deviceID: id, deviceType: "ap_pod_left", deviceName: n + " 🄻", deviceModel: getHeadphoneModel(productID), batteryLevel: level, isCharging: 0, parentName: n + " (Case)".local, lastUpdate: now))
-                                }
-                            }
-                            mainDevice?.deviceModel = getHeadphoneModel(productID)
-                        }
-                        if let level = info["device_batteryLevelRight"] as? String {
-                            var id = n
-                            if let mac = info["device_address"] as? String { id = mac }
-                            if let pid = info["device_productID"] as? String { productID = pid.replacingOccurrences(of: "0x", with: "") }
-                            if let level = level.percentLevel {
-                                if var apRight = MorpheusBatteryModel.getByName(n + " 🅁") {
-                                    apRight.batteryLevel = level
-                                    apRight.lastUpdate = now
-                                    subDevices.append(apRight)
-                                } else {
-                                    subDevices.append(Device(deviceID: id, deviceType: "ap_pod_right", deviceName: n + " 🅁", deviceModel: getHeadphoneModel(productID), batteryLevel: level, isCharging: 0, parentName: n + " (Case)".local, lastUpdate: now))
-                                }
-                            }
-                            mainDevice?.deviceModel = getHeadphoneModel(productID)
-                        }
-                        if let apCase = mainDevice { MorpheusBatteryModel.updateDevice(apCase) }
-                        if subDevices.count != 0 {
-                            if subDevices.count == 2 {
-                                if abs(Int(subDevices[0].batteryLevel) - Int(subDevices[1].batteryLevel)) < 3 {
-                                    MorpheusBatteryModel.hideDevice(n + " 🄻")
-                                    MorpheusBatteryModel.hideDevice(n + " 🅁")
-                                    MorpheusBatteryModel.updateDevice(Device(deviceID: n + "_All", deviceType: "ap_pod_all", deviceName: n + " 🄻🅁", deviceModel: getHeadphoneModel(productID), batteryLevel: Int(min(subDevices[0].batteryLevel, subDevices[1].batteryLevel)), isCharging: 0, parentName: n + " (Case)".local, lastUpdate: now))
-                                }
-                            } else {
-                                MorpheusBatteryModel.hideDevice(n + " 🄻🅁")
-                                for pod in subDevices { MorpheusBatteryModel.updateDevice(pod) }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+
+    func getMagicBattery() { readServices("AppleDeviceManagementHIDEventService") }
+    func getOldMagicKeyboard() { readServices("AppleBluetoothHIDKeyboard") }
+    func getOldMagicTrackpad() { readServices("BNBTrackpadDevice") }
+    func getOldMagicMouse() { readServices("BNBMouseDevice") }
     
     func getOtherBTBattery() {
         if let json = try? JSONSerialization.jsonObject(with: Data(SPBluetoothDataModel.shared.data.utf8), options: []) as? [String: Any],
         let SPBluetoothDataTypeRaw = json["SPBluetoothDataType"] as? [Any],
-        let SPBluetoothDataType = SPBluetoothDataTypeRaw[0] as? [String: Any]{
+        let SPBluetoothDataType = SPBluetoothDataTypeRaw.first as? [String: Any]{
             if let device_connected = SPBluetoothDataType["device_connected"] as? [Any]{
                 for device in device_connected{
-                    let d = device as! [String: Any]
+                    guard let d = device as? [String: Any] else { continue }
                     if let n = d.keys.first, let info = d[n] as? [String: Any] {
                         if let level = info["device_batteryLevelMain"] as? String,
                            let id = info["device_address"] as? String,

@@ -76,8 +76,11 @@ class MultipeerService: ObservableObject {
                     print("Data received.")
                     if let jsonString = decryptString(message.content, password: self.ncGroupID) {
                         if let jsonData = jsonString.data(using: .utf8) {
-                            let url = ncFolder.appendingPathComponent("\(message.sender).json")
-                            try? jsonData.write(to: url)
+                            // Absender kommt unverschlüsselt im Paket: nur als harmlosen Dateinamen verwenden
+                            let safe = String(message.sender.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) || $0 == "-" || $0 == "_" })
+                            guard !safe.isEmpty else { return }
+                            let url = ncFolder.appendingPathComponent("\(safe).json")
+                            try? jsonData.write(to: url, options: .atomic)
                         } else {
                             print("Failed to convert JSON string to Data.")
                         }
@@ -122,21 +125,6 @@ class MultipeerService: ObservableObject {
         print("ℹ️ Pulling data...")
         let message = NCMessage(id: String(ncGroupID.prefix(15)), sender: systemUUID ?? self.deviceName, command: "resend", content: "")
         self.sendMessage(message)
-    }
-    
-    func transDevice(device: Device, to name: String) {
-        do {
-            let btd = btdDevice(time: Date(), vid: "", pid: "", type: device.deviceType, mac: device.deviceID.replacingOccurrences(of: ":", with: "-").lowercased(), name: device.deviceName, level: device.batteryLevel)
-            let jsonData = try JSONEncoder().encode(btd)
-            guard let jsonString = String(data: jsonData, encoding: .utf8) else { return }
-            guard let data = encryptString(jsonString, password: self.ncGroupID) else { return }
-            let message = NCMessage(id: String(self.ncGroupID.prefix(15)), sender: systemUUID ?? self.deviceName, command: "trans", content: data)
-            for peer in transceiver.availablePeers.filter({ $0.name == name }) {
-                self.sendMessage(message, peerID: peer.id)
-            }
-        } catch {
-            print("Write JSON error：\(error)")
-        }
     }
     
     func createInfo(type: Int = 0, title: String, info: String, atta: String = "") -> NCMessage? {

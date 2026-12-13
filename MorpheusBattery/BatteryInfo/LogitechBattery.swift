@@ -104,11 +104,19 @@ final class LogitechHIDPP {
     private static let longReportSize = 20
 
     private let device: IOHIDDevice
-    private var inputBuffer = [UInt8](repeating: 0, count: 64)
+    /// IOKit schreibt eingehende Berichte auch nach dem Registrieren in diesen Puffer. Ein `&array` wäre nur
+    /// während des Aufrufs gültig; deshalb ein eigener Speicherbereich, der so lange lebt wie die Sitzung.
+    private static let inputBufferSize = 64
+    private let inputBuffer = UnsafeMutablePointer<UInt8>.allocate(capacity: LogitechHIDPP.inputBufferSize)
     private var response: [UInt8]?
 
     private init(device: IOHIDDevice) {
         self.device = device
+        inputBuffer.initialize(repeating: 0, count: Self.inputBufferSize)
+    }
+
+    deinit {
+        inputBuffer.deallocate()
     }
 
     /// Fragt alle Logitech-Empfänger und direkt per Bluetooth verbundenen Logitech-Geräte ab.
@@ -143,6 +151,8 @@ final class LogitechHIDPP {
             }
             let session = LogitechHIDPP(device: hidDevice)
             session.listen()
+            // Rückruf abmelden, solange die Sitzung (und ihr Puffer) sicher noch lebt
+            defer { session.stopListening() }
             let productID = property(hidDevice, kIOHIDProductIDKey) as? Int ?? 0
             let serial = (property(hidDevice, kIOHIDSerialNumberKey) as? String) ?? String(format: "%04X", productID)
             // Am Empfänger haben die Geräte die Nummern 1 bis 6, direkt verbunden antwortet das Gerät auf 0xFF
@@ -178,9 +188,13 @@ final class LogitechHIDPP {
         IOHIDDeviceGetProperty(device, key as CFString)
     }
 
+    private func stopListening() {
+        IOHIDDeviceRegisterInputReportCallback(device, inputBuffer, Self.inputBufferSize, nil, nil)
+    }
+
     private func listen() {
         let context = Unmanaged.passUnretained(self).toOpaque()
-        IOHIDDeviceRegisterInputReportCallback(device, &inputBuffer, inputBuffer.count, { context, _, _, _, reportID, report, length in
+        IOHIDDeviceRegisterInputReportCallback(device, inputBuffer, Self.inputBufferSize, { context, _, _, _, reportID, report, length in
             guard let context, length >= 4 else { return }
             let session = Unmanaged<LogitechHIDPP>.fromOpaque(context).takeUnretainedValue()
             let bytes = Array(UnsafeBufferPointer(start: report, count: length))

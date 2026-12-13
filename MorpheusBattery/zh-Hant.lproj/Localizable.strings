@@ -73,7 +73,7 @@
 "Cycle through all found devices in the Dock icon" = "在 Dock 圖示中迴圈顯示所有已發現的裝置";
 "If the difference in battery usage between the left and right earbuds is less than this value, MorpheusBattery will show them as one device." = "若一副立體聲耳機的左右兩側的電量差距小於此值, MorpheusBattery 會將它們合併顯示為一個裝置.";
 "System Default" = "跟隨系統預設";
-"System Default: Determined by macOS\n\nNearbility: Same as Nearbility setting" = "跟隨系統預設: 由 macOS 決定小工具何時更新\n\nNearbility: 與 Nearbility 更新頻率保持一致";
+"System Default: Determined by macOS\n\nSame as Refresh Interval: as often as MorpheusBattery looks for devices" = "跟隨系統預設: 由 macOS 決定小工具何時更新\n\n與更新間隔同步: 與 MorpheusBattery 尋找裝置的頻率保持一致";
 "MorpheusBattery battery usage widget" = "MorpheusBattery 電量小工具";
 "Configuration" = "組態設定";
 "Enter Device Name" = "請輸入裝置名稱";
@@ -108,7 +108,7 @@
 "Scanner" = "掃描設定";
 "Peer Info" = "節點資訊";
 "Local ID" = "本機 ID";
-"Same as Nearbility" = "與 Nearbility 同步";
+"Same as Refresh Interval" = "與更新間隔同步";
 "Reload" = "過載";
 "Allowlist Mode" = "白名單模式";
 "Only the following devices will be showed" = "MorpheusBattery 僅會顯示下列裝置";

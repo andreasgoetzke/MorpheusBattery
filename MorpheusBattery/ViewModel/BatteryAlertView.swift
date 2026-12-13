@@ -157,6 +157,10 @@ final class AlertWindowController {
     }
 }
 
+/// Bereits gezeigte Hinweise („low:Name“ / „full:Name“). Ein Hinweis erscheint einmal, wenn die Schwelle
+/// über- bzw. unterschritten wird, und erst wieder, nachdem der Zustand vorbei war oder „30 Minuten später“ abgelaufen ist.
+var batteryAlertsSent = Set<String>()
+
 func batteryAlert() {
     @AppStorage("nearCast") var nearCast = false
     
@@ -165,30 +169,35 @@ func batteryAlert() {
     
     let alertList = ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []
     var allDevices = MorpheusBatteryModel.getAll()
-    allDevices.append(ib2ab(InternalBattery.status))
+    let ibStatus = InternalBattery.status
+    if ibStatus.hasBattery { allDevices.append(ib2ab(ibStatus)) }
     let ncFiles = getFiles(withExtension: "json", in: ncFolder)
     for ncFile in ncFiles { allDevices += MorpheusBatteryModel.ncGetAll(url: ncFile) }
-    
-    for device in allDevices.filter({ alertList.map({$0.name}).contains($0.deviceName) }) {
-        if let alert = alertList.first(where: { $0.name == device.deviceName }) {
-            if device.batteryLevel < alert.low && device.isCharging == 0 && alert.lowOn {
-                if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { return }
-                let title = "Low Battery".local
-                let body = String(format: "\"%@\" remaining battery %d%%".local, device.deviceName, device.batteryLevel)
-                createNotification(title: title, message: body, alertSound: alert.lowSound, delay: true, info: device.deviceName)
-                if nearCast {
-                    if let info = netcastService.createInfo(title: title, info: body) { netcastService.sendMessage(info) }
-                }
-            }
-            if device.batteryLevel > alert.full && device.isCharging != 0 && alert.fullOn {
-                if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { return }
-                let title = "Fully Charged".local
-                let body = String(format: "\"%@\" battery has reached %d%%".local, device.deviceName, device.batteryLevel)
-                createNotification(title: title, message: body, alertSound: alert.fullSound, delay: true, info: device.deviceName)
-                if nearCast {
-                    if let info = netcastService.createInfo(title: title, info: body) { netcastService.sendMessage(info) }
-                }
-            }
+
+    func notify(_ key: String, title: String, body: String, sound: Bool, device: Device) {
+        // Zurückgestellt: dieses Gerät überspringen (nicht die Prüfung aller weiteren abbrechen)
+        if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { return }
+        guard batteryAlertsSent.insert(key).inserted else { return }
+        createNotification(title: title, message: body, alertSound: sound, delay: true, info: device.deviceName)
+        if nearCast, let info = netcastService.createInfo(title: title, info: body) { netcastService.sendMessage(info) }
+    }
+
+    for device in allDevices {
+        guard let alert = alertList.first(where: { $0.name == device.deviceName }) else { continue }
+        let lowKey = "low:" + device.deviceName, fullKey = "full:" + device.deviceName
+        if device.batteryLevel < alert.low && device.isCharging == 0 && alert.lowOn {
+            notify(lowKey, title: "Low Battery".local,
+                   body: String(format: "\"%@\" remaining battery %d%%".local, device.deviceName, device.batteryLevel),
+                   sound: alert.lowSound, device: device)
+        } else {
+            batteryAlertsSent.remove(lowKey)
+        }
+        if device.batteryLevel > alert.full && device.isCharging != 0 && alert.fullOn {
+            notify(fullKey, title: "Fully Charged".local,
+                   body: String(format: "\"%@\" battery has reached %d%%".local, device.deviceName, device.batteryLevel),
+                   sound: alert.fullSound, device: device)
+        } else {
+            batteryAlertsSent.remove(fullKey)
         }
     }
 }
