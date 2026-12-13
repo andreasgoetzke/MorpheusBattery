@@ -595,8 +595,18 @@ struct DebugView: View {
 enum AppLanguage {
     static let system = "system"
     static let languages: [(code: String, name: String)] = [
+        ("da", "Dansk"),
         ("de", "Deutsch"),
         ("en", "English"),
+        ("es", "Español"),
+        ("fr", "Français"),
+        ("it", "Italiano"),
+        ("nl", "Nederlands"),
+        ("nb", "Norsk bokmål"),
+        ("pl", "Polski"),
+        ("pt", "Português"),
+        ("sv", "Svenska"),
+        ("tr", "Türkçe"),
         ("zh-Hans", "简体中文"),
         ("zh-Hant", "繁體中文"),
     ]

@@ -1,0 +1,7 @@
+/*
+  InfoPlist.strings
+  MorpheusBattery
+*/
+"NSBluetoothAlwaysUsageDescription" = "MorpheusBattery, yakındaki aygıtlarınızın pil düzeyini okumak için Bluetooth’u kullanır.";
+"NSLocalNetworkUsageDescription" = "MorpheusBattery, aygıtlarınızın pil düzeyini okumak için yerel ağı kullanır.";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. lihaoyun6’nın AirBattery’sine dayanır © 2024–2025. Lisans: AGPL-3.0.";
