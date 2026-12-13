@@ -236,6 +236,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 FileHandle.standardError.write("TESTUNPIN danach: Symbole \(pinnedItems.compactMap { $0.button?.toolTip }), Liste \(ud.stringArray(forKey: "pinnedList") ?? [])\n".data(using: .utf8)!)
             }
         }
+        // Hauptmenü aufbauen, Einträge und Gerätemenüs ausgeben, dann „Battery History…“ wählen: -testMainMenu
+        if CommandLine.arguments.contains("-testMainMenu") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+                let controller = DeviceMenuController()
+                controller.rebuild()
+                let items = controller.menu.items
+                FileHandle.standardError.write("TESTMENU \(items.map { $0.isSeparatorItem ? "—" : "\($0.title)\($0.isEnabled ? "" : " (aus)")" })\n".data(using: .utf8)!)
+                for item in items where item.submenu != nil {
+                    FileHandle.standardError.write("TESTMENU   \(item.title): \(item.submenu!.items.map { $0.isSeparatorItem ? "—" : $0.title })\n".data(using: .utf8)!)
+                }
+                if let i = items.firstIndex(where: { $0.title == "Battery History…".local }) { controller.menu.performActionForItem(at: i) }
+            }
+        }
         // Akku-Verlauf eines Geräts ohne Klick: -showHistory "<Gerätename>" [-week | -month]
         if let i = CommandLine.arguments.firstIndex(of: "-showHistory"), i + 1 < CommandLine.arguments.count {
             let name = CommandLine.arguments[i + 1]

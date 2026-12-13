@@ -25,7 +25,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 <img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, Restlaufzeit etwa 76 Tage" />
 </p>
 
-- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Untermenü eines Geräts in der Menüleiste.
+- **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste; im Fenster blätterst du mit ← / → durch die Geräte.
 - **Durchblättern:** Mit ← und → (oder den Pfeilen oben rechts) wechselt das Fenster zum vorigen oder nächsten Gerät, der gewählte Zeitraum bleibt.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Ab dem Update:** Die Aufzeichnung beginnt mit Version 1.8.0. Das Diagramm füllt sich also erst in den nächsten Stunden und Tagen.
@@ -50,7 +50,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit, das Diagramm-Symbol am Zeilenende öffnet den Akku-Verlauf.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
 - **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter oder über einen Wert fällt.
-- **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü. Die Werte bleiben auf diesem Mac.
+- **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü der Menüleiste. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
 - **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
 - **Deutsch, Englisch und Chinesisch.** Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
@@ -129,7 +129,7 @@ Für sie braucht MorpheusBattery die Freigabe „Eingabeüberwachung“ (siehe �
 Rechtsklick auf das Gerät in der Menüleiste und „Nicht mehr in der Menüleiste anzeigen“ wählen. Alternativ im Untermenü des Geräts im MorpheusBattery-Menü den Haken bei „In der Menüleiste anzeigen“ entfernen.
 
 **Meine AirPods oder meine Bluetooth-Tastatur zeigen keinen Akkustand.**
-Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats sowie Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind. Seit Version 1.7.9 ist das behoben. Hole dir das Update über „Nach Updates suchen“.
+Unter macOS 27.2 und neuer fehlten Ladecase und Ohrhörer von AirPods und Beats sowie Tastaturen und Mäuse anderer Hersteller, die direkt per Bluetooth verbunden sind. Seit Version 1.7.9 ist das behoben. Hole dir das Update über „Nach Updates suchen…“ im Menü der Menüleiste oder in den Einstellungen.
 
 **Warum braucht MorpheusBattery Bluetooth?**
 Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest diese Werte, es verbindet sich nicht mit fremden Geräten.
@@ -207,7 +207,7 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 
 MorpheusBattery now records the battery level of all your devices and shows it as a chart for 24 hours, 7 or 30 days. Charging periods are highlighted in green, and you can hover over the line to read each value with its time. From the current discharge, the app estimates how long the battery will last: hours for an iPhone, often weeks for a mouse or keyboard (see the screenshots in the German section above).
 
-- **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in a device's submenu in the menu bar.
+- **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in the menu bar menu; in the window, ← / → step through the devices.
 - **Flip through:** press ← and → (or click the arrows at the top right) to switch to the previous or next device; the chosen period stays.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **From the update on:** recording starts with version 1.8.0, so the chart fills up over the next hours and days.
@@ -232,7 +232,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions; the chart symbol at the end of a row opens its battery history.
 - **Widgets** for the desktop and Notification Center.
 - **Battery alerts:** a notification when a battery drops below or rises above a level.
-- **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in its menu. The data stays on this Mac.
+- **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in the menu bar menu. The data stays on this Mac.
 - **Other Macs:** with Nearcast you also see the devices of other Macs on your local network.
 - **Terminal:** the `morpheusbattery` command lists all devices, as JSON or CSV if you like.
 - **German, English and Chinese.** You can choose the language in Settings, independently of macOS.
@@ -306,7 +306,7 @@ MorpheusBattery needs the "Input Monitoring" permission for it (see "Permissions
 Right-click the device in the menu bar and choose "Unpin This Device". Or, in the device's submenu in the MorpheusBattery menu, uncheck "Pin to Menu Bar".
 
 **My AirPods or my Bluetooth keyboard show no battery level.**
-On macOS 27.2 and later, the case and earbuds of AirPods and Beats were missing, as were third-party keyboards and mice connected directly over Bluetooth. This is fixed in version 1.7.9. Get the update via "Check for Updates".
+On macOS 27.2 and later, the case and earbuds of AirPods and Beats were missing, as were third-party keyboards and mice connected directly over Bluetooth. This is fixed in version 1.7.9. Get the update via "Check for Updates…" in the menu bar menu or in Settings.
 
 **Why does MorpheusBattery need Bluetooth?**
 Many devices only send their battery level via Bluetooth. MorpheusBattery reads these values. It does not connect to other people's devices.

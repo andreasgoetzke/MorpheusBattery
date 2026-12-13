@@ -225,4 +225,4 @@
 "Delete History…" = "Verlauf löschen…";
 "Delete History" = "Verlauf löschen";
 "Delete the battery history of all devices?" = "Akku-Verlauf aller Geräte löschen?";
-"Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left." = "Doppelklicke im Fenster „Geräte“ auf ein Gerät oder wähle in seinem Menü „Akku-Verlauf…“, um das Diagramm und die geschätzte Restlaufzeit zu sehen.";
+"Double-click a device in the Devices window or choose Battery History… in the menu bar menu to see the chart and the estimated time left." = "Doppelklicke im Fenster „Geräte“ auf ein Gerät oder wähle im Menüleisten-Menü „Akku-Verlauf…“, um das Diagramm und die geschätzte Restlaufzeit zu sehen.";

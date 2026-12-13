@@ -225,6 +225,17 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
         // Im Dock-Menü ergänzt macOS selbst „Optionen“, „Einblenden“ und „Beenden“
         guard !forDock else { return }
         menu.addItem(.separator())
+        // Akku-Verlauf für alle Geräte (im Fenster mit ← / → blättern) und Update-Suche
+        let history = ActionMenuItem(title: "Battery History…".local) { HistoryWindowController.shared.showAny() }
+        history.isEnabled = !HistorySelection.candidates().isEmpty
+        menu.addItem(history)
+        let updates = ActionMenuItem(title: "Check for Updates…".local) {
+            NSApp.activate(ignoringOtherApps: true)
+            updaterController.checkForUpdates(nil)
+        }
+        updates.isEnabled = updaterController?.updater.canCheckForUpdates ?? false
+        menu.addItem(updates)
+        menu.addItem(.separator())
         let settings = ActionMenuItem(title: "Settings...".local, key: ",") { openSettingPanel() }
         menu.addItem(settings)
         menu.addItem(ActionMenuItem(title: "About MorpheusBattery".local) { openAboutPanel() })
@@ -280,7 +291,6 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
             let alertItem = ActionMenuItem(title: "Battery Alert…".local) { DeviceActions.editAlert(d) }
             alertItem.state = DeviceActions.alert(for: d) != nil ? .on : .off
             submenu.addItem(alertItem)
-            submenu.addItem(ActionMenuItem(title: "Battery History…".local) { HistoryWindowController.shared.show(d) })
         }
         if d.deviceID != "@MacInternalBattery" {
             let pinItem = ActionMenuItem(title: "Pin to Menu Bar".local) { DeviceActions.togglePin(d) }

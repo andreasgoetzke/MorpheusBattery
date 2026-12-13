@@ -270,7 +270,7 @@ struct DevicesView: View {
             } header: {
                 Text("Battery History")
             } footer: {
-                Text("Double-click a device in the Devices window or choose Battery History… in its menu to see the chart and the estimated time left.")
+                Text("Double-click a device in the Devices window or choose Battery History… in the menu bar menu to see the chart and the estimated time left.")
                     .foregroundStyle(.secondary)
             }
             .id("history")

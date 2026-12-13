@@ -202,6 +202,17 @@ final class HistoryWindowController {
     private var keyMonitor: Any?
     private var titleWatch: AnyCancellable?
 
+    /// Aus dem Hauptmenü: offenes Fenster nach vorn holen, sonst mit dem ersten Gerät öffnen
+    func showAny() {
+        if let window {
+            NSApp.activate(ignoringOtherApps: true)
+            window.makeKeyAndOrderFront(nil)
+            return
+        }
+        guard let first = HistorySelection.candidates().first else { return }
+        show(first)
+    }
+
     func show(_ d: Device, range: HistoryRange? = nil) {
         if let range { rangeBox.range = range }
         if let window, let selection {
