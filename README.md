@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.8 | Zehn weitere Sprachen: Dänisch, Französisch, Italienisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Schwedisch, Spanisch, Türkisch |
 | 1.8.7 | Akku-Verlauf ragt nicht mehr über den Diagrammrand, wenn der letzte Wert lange zurückliegt; mehrere Apple Watches an einem iPhone; Gerätenamen mit „: “; `morpheusbattery --csv` ohne Leerzeichen |
 | 1.8.6 | Akku-Verlauf: breiteres Fenster, Gerätenamen im Aufklappmenü nicht mehr abgeschnitten; Info-Fenster nennt Logitech-Geräte per Bluetooth |
 | 1.8.5 | Fehlerkorrekturen aus einer vollständigen Code-Prüfung („Übertragen an…“ entfernt, Log-Leser für weitere Bluetooth-Geräte repariert, keine verwaisten Pencil-Mithörer, Akku-Hinweise einmal je Schwelle u. v. m.); libimobiledevice 1.4.0 und OpenSSL 3.5 LTS; Apple Watch in 1–2 s statt bis zu 45 s |
@@ -226,6 +227,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.8 | Ten more languages: Danish, Dutch, French, Italian, Norwegian, Polish, Portuguese, Spanish, Swedish, Turkish |
 | 1.8.7 | Battery history no longer spills over the chart edge when the last value is long ago; several Apple Watches on one iPhone; device names containing ": "; `morpheusbattery --csv` without padding |
 | 1.8.6 | Battery history: wider window, device names in the pop-up menu no longer cut off; About window mentions Logitech devices over Bluetooth |
 | 1.8.5 | Fixes from a full code review ("Transfer to…" removed, log reader for additional Bluetooth devices fixed, no orphaned Pencil listeners, battery alerts once per threshold and more); libimobiledevice 1.4.0 and OpenSSL 3.5 LTS; Apple Watch in 1–2 s instead of up to 45 s |
