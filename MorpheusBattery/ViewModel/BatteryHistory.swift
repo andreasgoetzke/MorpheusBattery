@@ -379,6 +379,15 @@ struct BatteryHistoryView: View {
                         .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if points.allSatisfy({ $0.date < domainStart }) {
+                // Nur ein Wert vor dem Zeitraum (Gerät war aus): Hinweis statt leerem Diagramm
+                VStack(spacing: 6) {
+                    Text("No values in this period").font(.headline)
+                    Text("The device was off or out of range. Choose a longer period to see older values.")
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 chart
             }

@@ -218,3 +218,5 @@
 "Delete the battery history of all devices?" = "Batterijgeschiedenis van alle apparaten verwijderen?";
 "Double-click a device in the Devices window or choose Battery History… in the menu bar menu to see the chart and the estimated time left." = "Dubbelklik op een apparaat in het venster ‘Apparaten’ of kies ‘Batterijgeschiedenis…’ in het menubalkmenu om de grafiek en de geschatte resterende tijd te zien.";
 "Sleep – no measurement" = "Sluimer – geen meting";
+"No values in this period" = "Geen waarden in deze periode";
+"The device was off or out of range. Choose a longer period to see older values." = "Het apparaat was uit of buiten bereik. Kies een langere periode om oudere waarden te zien.";

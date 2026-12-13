@@ -616,8 +616,9 @@ enum AppLanguage {
         // Nur die Einstellung der App selbst zählt, nicht die globale von macOS
         guard let domain = Bundle.main.bundleIdentifier,
               let own = UserDefaults.standard.persistentDomain(forName: domain)?["AppleLanguages"] as? [String],
-              let first = own.first, languages.contains(where: { $0.code == first }) else { return system }
-        return first
+              let first = own.first else { return system }
+        // macOS schreibt bei der Sprachwahl je App auch Codes mit Region („pt-BR“, „zh-Hans-CN“)
+        return languages.first(where: { first == $0.code || first.hasPrefix($0.code + "-") })?.code ?? system
     }
 
     static func set(_ code: String) {

@@ -218,3 +218,5 @@
 "Delete the battery history of all devices?" = "Usunąć historię baterii wszystkich urządzeń?";
 "Double-click a device in the Devices window or choose Battery History… in the menu bar menu to see the chart and the estimated time left." = "Kliknij dwukrotnie urządzenie w oknie „Urządzenia” lub wybierz „Historia baterii…” w menu w pasku menu, aby zobaczyć wykres i szacowany pozostały czas.";
 "Sleep – no measurement" = "Uśpienie – brak pomiaru";
+"No values in this period" = "Brak wartości w tym okresie";
+"The device was off or out of range. Choose a longer period to see older values." = "Urządzenie było wyłączone lub poza zasięgiem. Wybierz dłuższy okres, aby zobaczyć starsze wartości.";

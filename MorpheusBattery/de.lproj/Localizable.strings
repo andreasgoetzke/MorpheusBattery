@@ -228,3 +228,5 @@
 "Delete the battery history of all devices?" = "Akku-Verlauf aller Geräte löschen?";
 "Double-click a device in the Devices window or choose Battery History… in the menu bar menu to see the chart and the estimated time left." = "Doppelklicke im Fenster „Geräte“ auf ein Gerät oder wähle im Menüleisten-Menü „Akku-Verlauf…“, um das Diagramm und die geschätzte Restlaufzeit zu sehen.";
 "Sleep – no measurement" = "Ruhezustand – keine Messung";
+"No values in this period" = "Keine Werte in diesem Zeitraum";
+"The device was off or out of range. Choose a longer period to see older values." = "Das Gerät war aus oder außer Reichweite. Wähle einen längeren Zeitraum, um ältere Werte zu sehen.";
