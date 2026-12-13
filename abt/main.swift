@@ -43,7 +43,18 @@ struct item: Codable, Equatable {
 
 
 struct MorpheusBatteryCommand: ParsableCommand {
-    static var configuration = CommandConfiguration(commandName: "morpheusbattery", version: "0.1.0")
+    static var configuration = CommandConfiguration(commandName: "morpheusbattery", version: appVersion)
+
+    /// Version der App, in der das Werkzeug liegt (…/MorpheusBattery.app/Contents/Resources/abt,
+    /// meist über den Link /usr/local/bin/morpheusbattery aufgerufen)
+    static var appVersion: String {
+        let exe = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
+        let plist = exe.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Info.plist")
+        guard let info = NSDictionary(contentsOf: plist),
+              let version = info["CFBundleShortVersionString"] as? String else { return "unbekannt" }
+        if let build = info["CFBundleVersion"] as? String { return "\(version) (\(build))" }
+        return version
+    }
     
     @Flag(name: .shortAndLong, help: "Including Nearcast devices")
     var nearcast: Bool = false

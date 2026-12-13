@@ -152,7 +152,7 @@ Die Schätzung braucht mindestens eine Stunde Entladung und 3 % Verbrauch seit d
 Fehlen für ein Gerät länger Werte, war es meist ausgeschaltet, außer Reichweite oder der Mac war im Ruhezustand. Das graue Band zeigt, dass die Linie dort nur den Wert davor mit dem danach verbindet, ohne Messungen dazwischen.
 
 **Wie nutze ich den Befehl im Terminal?**
-Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren“ klicken. Danach zeigt `morpheusbattery` alle Geräte an. `morpheusbattery --json` oder `--csv` liefert sie maschinenlesbar.
+Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren“ klicken. Danach zeigt `morpheusbattery` alle Geräte an. `morpheusbattery --json` oder `--csv` liefert sie maschinenlesbar. Das Feld `update` in der JSON-Ausgabe gibt das Alter des Messwerts in Minuten an, als negative Zahl: `-12` heißt „vor 12 Minuten“. `morpheusbattery --nearcast` nimmt die Geräte anderer Macs dazu, `--version` zeigt die Version.
 
 ## Für Entwickler
 
@@ -343,7 +343,7 @@ The estimate needs at least one hour of discharge and 3 % used since the last ch
 If a device sent no values for a longer time, it was usually switched off, out of range, or the Mac was asleep. The grey band shows that the line there simply connects the value before the gap to the one after it, without readings in between.
 
 **How do I use the terminal command?**
-Under Settings › General › Command Line Tool, click "Install". After that, `morpheusbattery` lists all devices, and `morpheusbattery --json` or `--csv` gives you machine-readable output.
+Under Settings › General › Command Line Tool, click "Install". After that, `morpheusbattery` lists all devices, and `morpheusbattery --json` or `--csv` gives you machine-readable output. The `update` field in the JSON output is the age of the reading in minutes, as a negative number: `-12` means "12 minutes ago". `morpheusbattery --nearcast` adds devices from other Macs, and `--version` shows the version.
 
 ## For developers
 
