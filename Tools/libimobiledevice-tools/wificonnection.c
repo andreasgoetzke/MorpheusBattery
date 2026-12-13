@@ -39,6 +39,7 @@
 
 static void print_usage(int argc, char** argv, int is_error)
 {
+	(void)argc;
 	char *name = strrchr(argv[0], '/');
 	fprintf(is_error ? stderr : stdout, "Usage: %s [OPTIONS] [STATUS]\n", (name ? name + 1: argv[0]));
 	fprintf(is_error ? stderr : stdout,
@@ -149,7 +150,7 @@ int main(int argc, char** argv)
 			res = 0;
 		} else {
 			res = -1;
-			fprintf(stderr, "ERROR: Could not get \"EnableWifiConnections\", lockdown error %d\n", lerr);
+			fprintf(stderr, "ERROR: Could not get \"EnableWifiConnections\", lockdown error %d\n", ret);
 		}
 	} else {
 		// setting device "EnableWifiConnections"

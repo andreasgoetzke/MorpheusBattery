@@ -92,9 +92,24 @@ class IDeviceBattery {
         }
     }
     
+    /// iPhones/iPads, bei denen „WLAN-Verbindungen erlauben“ in dieser Sitzung schon geprüft ist
+    private var wifiSyncChecked = Set<String>()
+
+    /// Am iPhone „WLAN-Verbindungen erlauben“ einschalten, damit es später auch über WLAN gefunden wird.
+    /// Nur einmal je Sitzung und nur, wenn es aus ist; früher wurde es bei jeder Abfrage neu geschrieben.
+    private func enableWifiSync(_ id: String) {
+        guard !wifiSyncChecked.contains(id) else { return }
+        guard let status = tool("wificonnection", ["-u", id], timeout: 10) else { return }
+        if status.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix(": true") {
+            wifiSyncChecked.insert(id)
+        } else if let result = tool("wificonnection", ["-u", id, "true"], timeout: 10), result.contains("set to 'true'") {
+            wifiSyncChecked.insert(id)
+        }
+    }
+
     func writeBatteryInfo(_ id: String, _ connectType: String) {
         let lastUpdate = Date().timeIntervalSince1970
-        if connectType == "" { _ = tool("wificonnection", ["-u", id, "true"], timeout: 10) }
+        if connectType == "" { enableWifiSync(id) }
         // Fehlende oder unerwartete Felder überspringen das Gerät, statt die App abstürzen zu lassen
         guard let deviceInfo = tool("ideviceinfo", [connectType, "-u", id], timeout: 15) else { return }
         let i = deviceInfo.components(separatedBy: .newlines)
