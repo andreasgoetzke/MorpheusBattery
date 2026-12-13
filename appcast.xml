@@ -3,6 +3,22 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.10</title>
+            <pubDate>Sun, 13 Dec 2026 12:09:44 +0100</pubDate>
+            <sparkle:version>195</sparkle:version>
+            <sparkle:shortVersionString>1.8.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>„Beim Anmelden öffnen“ nutzt die aktuelle Schnittstelle von macOS</li>
+                <li>Möglicher Absturz im Reiter „Widgets“ unter macOS 15 behoben</li>
+                <li>AirPods-Case: Auf Chinesisch bleibt der Akku-Verlauf nach einem Sprachwechsel erhalten</li>
+                <li>Nearcast: Meldungen anderer Macs nennen wieder deren Namen</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.10/MorpheusBattery-1.8.10.zip" sparkle:edSignature="3wFmROKcY18Ajqc/69WE1FxA9GrAY+9g4SQEAlmi3hEU38Uyc+VtZVRWHSAHxiUuNbN1RBxD3SJUPlWkDAOvCQ==" length="11792787" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.9</title>
             <pubDate>Sun, 13 Dec 2026 11:58:20 +0100</pubDate>
             <sparkle:version>194</sparkle:version>
