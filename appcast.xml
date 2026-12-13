@@ -3,6 +3,23 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.5</title>
+            <pubDate>Sun, 13 Dec 2026 09:34:40 +0100</pubDate>
+            <sparkle:version>190</sparkle:version>
+            <sparkle:shortVersionString>1.8.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Viele Fehlerkorrekturen aus einer vollständigen Code-Prüfung: stabiler, keine verwaisten Hintergrundprozesse mehr, Akku-Hinweise erscheinen einmal je Schwelle</li>
+                <li>„Weitere BT-Geräte erkennen“ funktioniert wieder</li>
+                <li>„Übertragen an…“ entfernt: Es entkoppelte Maus oder Tastatur, ohne sie mit dem anderen Mac zu verbinden</li>
+                <li>Apple Watch erscheint in 1–2 Sekunden statt nach bis zu 45</li>
+                <li>libimobiledevice 1.4.0 und OpenSSL 3.5 LTS (Sicherheitsupdates)</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.5/MorpheusBattery-1.8.5.zip" sparkle:edSignature="+ov0ZjYxw4OhAs4f0xlHOp7+rscTh/t9dZEqBY5nqYJ9oygmpyWMaz3/z4TdmwygxV9Uyc5jzRCQ5Y88JpYSCw==" length="11635951" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.4</title>
             <pubDate>Sun, 13 Dec 2026 08:41:09 +0100</pubDate>
             <sparkle:version>189</sparkle:version>
