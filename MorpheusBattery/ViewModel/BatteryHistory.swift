@@ -241,7 +241,7 @@ final class HistoryWindowController {
         let hosting = NSHostingController(rootView: BatteryHistoryView(selection: selection, rangeBox: rangeBox))
         let window = NSWindow(contentViewController: hosting)
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-        window.setContentSize(NSSize(width: 560, height: 380))
+        window.setContentSize(NSSize(width: 660, height: 400))
         window.isReleasedWhenClosed = false
         window.center()
         titleWatch = selection.$deviceName.sink { [weak window] name in
@@ -348,7 +348,9 @@ struct BatteryHistoryView: View {
                         }
                     }
                     .labelsHidden()
-                    .frame(maxWidth: 220)
+                    // Vorrang vor dem Abstand, damit Namen wie „iPhone 15 Pro Max“ nicht gekürzt werden
+                    .frame(maxWidth: 280)
+                    .layoutPriority(1)
                     ControlGroup {
                         Button { selection.step(-1) } label: { Image(systemName: "chevron.left") }
                             .help("Previous Device (←)")
@@ -382,7 +384,7 @@ struct BatteryHistoryView: View {
             }
         }
         .padding(20)
-        .frame(minWidth: 440, minHeight: 320)
+        .frame(minWidth: 560, minHeight: 320)
         .onAppear(perform: reload)
         .onChange(of: range) { reload() }
         .onChange(of: deviceName) { chartSelection = nil; reload() }

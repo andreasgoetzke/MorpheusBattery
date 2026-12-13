@@ -74,7 +74,7 @@ struct AboutView: View {
 
                 HStack(spacing: 10) {
                     principle("ipad.and.iphone", "All your devices", "iPhone, iPad, Watch, AirPods and more")
-                    principle("keyboard", "Logitech too", "MX keyboards and mice via receiver")
+                    principle("keyboard", "Logitech too", "MX devices via receiver or Bluetooth")
                     principle("bell.badge", "Battery alerts", "Before a battery runs empty")
                 }
                 .fixedSize(horizontal: false, vertical: true)
