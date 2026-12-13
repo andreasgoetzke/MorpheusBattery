@@ -58,6 +58,8 @@ struct GeneralView: View {
             Section {
                 Toggle("Launch at Login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { newValue in LoginItem.set(newValue) }
+                    // In den Systemeinstellungen entfernt oder hinzugefügt: Schalter nachziehen
+                    .onAppear { launchAtLogin = LoginItem.isEnabled }
                 Picker("Show MorpheusBattery", selection: $showOn) {
                     Text("Menu Bar").tag("sbar")
                     Text("Dock").tag("dock")

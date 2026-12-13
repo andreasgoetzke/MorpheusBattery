@@ -146,6 +146,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         nc.addObserver(self, selector: #selector(onDisplayWake), name: NSWorkspace.screensDidWakeNotification, object: nil)
         IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceIsConnected(notification:fromDevice:)))
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURLEvent(_:replyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
+        LoginItem.migrateHelper()
         launchAtLogin = LoginItem.isEnabled
         migrateCaseNames()
         print("⚙️ Launch MorpheusBattery at login = \(launchAtLogin)")
@@ -469,22 +470,34 @@ func refeshPinnedBar(unpin: String? = nil) {
     pinnedItems.removeAll{ expNames.contains($0.button?.toolTip ?? "") }
 }
 
-/// „Beim Anmelden öffnen“ über SMAppService (ersetzt das seit macOS 13 veraltete SMLoginItemSetEnabled).
-/// Der Helfer in Contents/Library/LoginItems bleibt derselbe; ein früher eingeschaltetes Anmeldeobjekt
-/// meldet SMAppService ebenfalls als eingeschaltet.
+/// „Beim Anmelden öffnen“: MorpheusBattery trägt sich selbst als Anmeldeobjekt ein (SMAppService.mainApp).
+/// So erscheint die App in den Systemeinstellungen unter „Allgemein > Anmeldeobjekte > Beim Anmelden öffnen“
+/// und lässt sich dort auch entfernen. Bis 1.8.10 startete ein eigener Helfer die App; den listet macOS nur
+/// unter „Im Hintergrund erlauben“. Er wird beim ersten Start einmalig durch den Eintrag der App ersetzt.
 enum LoginItem {
-    static let service = SMAppService.loginItem(identifier: "de.morpheusbattery.helper")
+    static let app = SMAppService.mainApp
+    static let helper = SMAppService.loginItem(identifier: "de.morpheusbattery.helper")
 
-    static var isEnabled: Bool {
-        service.status == .enabled || NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == "de.morpheusbattery.helper" }
-    }
+    /// Eingeschaltet, auch wenn macOS noch auf die Bestätigung in den Systemeinstellungen wartet
+    static var isEnabled: Bool { app.status == .enabled || app.status == .requiresApproval }
 
     static func set(_ enabled: Bool) {
+        guard enabled != isEnabled else { return }
         do {
-            if enabled { try service.register() } else { try service.unregister() }
+            if enabled { try app.register() } else { try app.unregister() }
         } catch {
             print("⚠️ Anmeldeobjekt: \(error.localizedDescription)")
         }
+    }
+
+    /// Alten Helfer abmelden; war er eingeschaltet, stattdessen die App selbst eintragen
+    static func migrateHelper() {
+        guard !ud.bool(forKey: "loginItemMigrated") else { return }
+        let helperWasOn = helper.status == .enabled
+            || NSWorkspace.shared.runningApplications.contains { $0.bundleIdentifier == "de.morpheusbattery.helper" }
+        if helper.status != .notRegistered { try? helper.unregister() }
+        if helperWasOn { set(true) }
+        ud.set(true, forKey: "loginItemMigrated")
     }
 }
 
