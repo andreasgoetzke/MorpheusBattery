@@ -3,6 +3,25 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.9.0</title>
+            <pubDate>Sun, 13 Dec 2026 14:03:44 +0100</pubDate>
+            <sparkle:version>199</sparkle:version>
+            <sparkle:shortVersionString>1.9.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Kurzbefehle und Siri: Akkustand eines Geräts, alle Akkustände oder den niedrigsten Akku abfragen</li>
+                <li>Ladeerinnerung „Bald laden“, wenn Maus, Tastatur oder anderes Zubehör laut Prognose nur noch 1–3 Tage reicht</li>
+                <li>Hinweis „Lange nicht gesehen“, wenn sich Zubehör tagelang nicht meldet</li>
+                <li>Akkuzustand mit Kapazität und Ladezyklen für Mac, iPhone und iPad im Akku-Verlauf</li>
+                <li>Akku-Verlauf als CSV exportieren</li>
+                <li>AirPods im Verlauf links und rechts getrennt</li>
+                <li>Menüleiste zeigt wahlweise das Gerät mit dem niedrigsten Akkustand</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.9.0/MorpheusBattery-1.9.0.zip" sparkle:edSignature="NwySnu9YOnzQvaT86T8lIgxkHY5Fy2Q7SFzRIHf8O7xXbMgbF4Zex+ujjtFEJmEBwmpN2pA72tsOMMYVyiUFBw==" length="11971656" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.13</title>
             <pubDate>Sun, 13 Dec 2026 13:10:53 +0100</pubDate>
             <sparkle:version>198</sparkle:version>
