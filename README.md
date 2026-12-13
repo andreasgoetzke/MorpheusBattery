@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.5 | Fehlerkorrekturen aus einer vollständigen Code-Prüfung („Übertragen an…“ entfernt, Log-Leser für weitere BT-Geräte repariert, keine verwaisten Pencil-Mithörer, Akku-Hinweise einmal je Schwelle u. v. m.); libimobiledevice 1.4.0 und OpenSSL 3.5 LTS; Apple Watch in 1–2 s statt bis zu 45 s |
 | 1.8.4 | Akku-Verlauf: Linie läuft durch, Ruhezustand als graues Band statt gestrichelter Brücke; markiert erst ab 2 h (24 Stunden), 8 h (7 Tage) bzw. 24 h (30 Tage) |
 | 1.8.3 | „Akku-Verlauf…“ und „Nach Updates suchen…“ direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü; im Akku-Verlauf Gerät per Aufklappmenü wählen, größere ‹ ›-Knöpfe; Ruhezustand-Lücken gestrichelt überbrückt |
 | 1.8.2 | Im Akku-Verlauf mit ← und → durch die Geräte blättern |
@@ -185,8 +186,8 @@ MorpheusBattery basiert auf [AirBattery](https://github.com/lihaoyun6/AirBattery
 
 Weitere verwendete Projekte:
 
-- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): Programme und Bibliotheken für die Verbindung zu iPhone und iPad (Stand `73b6fd1`).
-- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) von nikias: liest den Akkustand der Apple Watch über das iPhone.
+- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): Programme und Bibliotheken für die Verbindung zu iPhone und iPad (1.4.0, mit libplist 2.8.1, libimobiledevice-glue 1.3.3, libusbmuxd 2.1.1 und [OpenSSL](https://www.openssl.org) 3.5.10 LTS). Universal gebaut mit `Tools/build-libimobiledevice.sh`; die Lizenztexte liegen in `MorpheusBattery/libimobiledevice/licenses`.
+- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) von nikias: Vorbild für das eigene `Tools/libimobiledevice-tools/comptest.c`, das den Akkustand der Apple Watch über das iPhone liest (ohne Warten auf das Gerät und ohne den Absturz des Originals, wenn das iPhone nicht erreichbar ist).
 - [MultipeerKit](https://github.com/insidegui/MultipeerKit) von insidegui: Nearcast im lokalen Netzwerk.
 - [Sparkle](https://sparkle-project.org): Updates.
 
@@ -220,6 +221,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.5 | Fixes from a full code review ("Transfer to…" removed, log reader for more BT devices repaired, no orphaned Pencil listeners, battery alerts once per threshold and more); libimobiledevice 1.4.0 and OpenSSL 3.5 LTS; Apple Watch in 1–2 s instead of up to 45 s |
 | 1.8.4 | Battery history: continuous line, sleep shown as a grey band instead of a dashed bridge; marked only from 2 h (24 Hours), 8 h (7 Days) or 24 h (30 Days) |
 | 1.8.3 | "Battery History…" and "Check for Updates…" right in the menu bar menu instead of in every device submenu; pick the device in the battery history from a pop-up menu, larger ‹ › buttons; sleep gaps bridged with a dashed line |
 | 1.8.2 | Flip through devices in the battery history with ← and → |
@@ -361,8 +363,8 @@ MorpheusBattery is based on [AirBattery](https://github.com/lihaoyun6/AirBattery
 
 Other projects used:
 
-- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): tools and libraries for connecting to iPhone and iPad (version `73b6fd1`).
-- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) by nikias: reads the Apple Watch battery level through the iPhone.
+- [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): tools and libraries for connecting to iPhone and iPad (1.4.0, with libplist 2.8.1, libimobiledevice-glue 1.3.3, libusbmuxd 2.1.1 and [OpenSSL](https://www.openssl.org) 3.5.10 LTS). Built as universal binaries with `Tools/build-libimobiledevice.sh`; the license texts are in `MorpheusBattery/libimobiledevice/licenses`.
+- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) by nikias: model for our own `Tools/libimobiledevice-tools/comptest.c`, which reads the Apple Watch battery level through the iPhone (without waiting for the device and without the original's crash when the iPhone is unreachable).
 - [MultipeerKit](https://github.com/insidegui/MultipeerKit) by insidegui: Nearcast on the local network.
 - [Sparkle](https://sparkle-project.org): updates.
 

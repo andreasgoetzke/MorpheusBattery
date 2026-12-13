@@ -201,7 +201,10 @@ final class PencilListener {
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
         // Ohne „-m Pencil“: Jede SpringBoard-Zeile ist ein Lebenszeichen; Stift-Meldungen filtert consume()
         task.arguments = ["-c", Self.watchdog, "\(Bundle.main.resourcePath!)/libimobiledevice/bin/idevicesyslog"]
-            + (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard"]
+            + (network ? ["-n"] : []) + ["-u", iPad.deviceID, "--process", "SpringBoard",
+               // Ab libimobiledevice 1.4 liest idevicesyslog sonst über „ostrace“; der bisherige Weg liefert
+               // genau die Meldungen, auf die consume() abgestimmt ist
+               "--syslog-relay"]
         let pipe = Pipe()
         task.standardOutput = pipe
         task.standardError = FileHandle.nullDevice
