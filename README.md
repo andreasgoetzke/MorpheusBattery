@@ -191,6 +191,8 @@ Weitere verwendete Projekte:
 - [MultipeerKit](https://github.com/insidegui/MultipeerKit) von insidegui: Nearcast im lokalen Netzwerk.
 - [Sparkle](https://sparkle-project.org): Updates.
 
+Wenn dir MorpheusBattery nützt, freue ich mich über einen ⭐ auf GitHub. Das hilft anderen, die App zu finden. Fehler und Wünsche gern als [Issue](https://github.com/andreasgoetzke/MorpheusBattery/issues). Ein Dank geht auch an [AirBattery](https://github.com/lihaoyun6/AirBattery), auf dem MorpheusBattery aufbaut.
+
 ## Lizenz
 
 © 2026 Andreas Goetzke. Basiert auf AirBattery © 2024–2025 lihaoyun6.
@@ -367,6 +369,8 @@ Other projects used:
 - [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) by nikias: model for our own `Tools/libimobiledevice-tools/comptest.c`, which reads the Apple Watch battery level through the iPhone (without waiting for the device and without the original's crash when the iPhone is unreachable).
 - [MultipeerKit](https://github.com/insidegui/MultipeerKit) by insidegui: Nearcast on the local network.
 - [Sparkle](https://sparkle-project.org): updates.
+
+If MorpheusBattery is useful to you, a ⭐ on GitHub is much appreciated. It helps others find the app. Bugs and ideas are welcome as an [issue](https://github.com/andreasgoetzke/MorpheusBattery/issues). Thanks also to [AirBattery](https://github.com/lihaoyun6/AirBattery), which MorpheusBattery is based on.
 
 ## License
 
