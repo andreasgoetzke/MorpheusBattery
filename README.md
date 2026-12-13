@@ -36,7 +36,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Seit 1.8.0:** Die Aufzeichnung beginnt mit Version 1.8.0. Nach dem Update füllt sich das Diagramm also erst in den folgenden Stunden und Tagen.
 
-**Zuletzt neu in 1.8.13:** `morpheusbattery --version` zeigt die Version der App; „WLAN-Verbindungen erlauben“ am iPhone wird nur noch bei Bedarf eingeschaltet statt bei jeder Abfrage. Alle Versionen stehen im [Änderungsprotokoll](CHANGELOG.md#deutsch).
+**Zuletzt neu in 1.9.0:** Kurzbefehle und Siri; Ladeerinnerung „Bald laden“ aus der Prognose; Hinweis „Lange nicht gesehen“; Akkuzustand (Kapazität, Ladezyklen) für Mac, iPhone und iPad; Verlauf als CSV exportieren; AirPods im Verlauf links und rechts getrennt; Menüleiste zeigt wahlweise das Gerät mit dem niedrigsten Akkustand. Alle Versionen stehen im [Änderungsprotokoll](CHANGELOG.md#deutsch).
 
 ## Was MorpheusBattery kann
 
@@ -220,7 +220,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **Since 1.8.0:** recording started with version 1.8.0, so after updating, the chart fills up over the following hours and days.
 
-**Latest in 1.8.13:** `morpheusbattery --version` shows the app version; "Allow Wi-Fi connections" on the iPhone is only switched on when needed instead of on every query. All versions are listed in the [changelog](CHANGELOG.md#english).
+**Latest in 1.9.0:** Shortcuts and Siri; "Charge Soon" reminder from the estimate; "Not seen for a while" reminder; battery health (capacity, charge cycles) for Mac, iPhone and iPad; export the history as CSV; AirPods left and right separate in the history; the menu bar can show the device with the lowest battery. All versions are listed in the [changelog](CHANGELOG.md#english).
 
 ## What MorpheusBattery does
 
