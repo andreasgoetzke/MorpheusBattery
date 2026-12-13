@@ -420,13 +420,7 @@ struct DisplayView: View {
 
 struct WidgetView: View {
     @AppStorage("revListOnWidget") var revListOnWidget = false
-    @AppStorage("deviceOnWidget") var deviceOnWidget = ""
     @AppStorage("widgetInterval") var widgetInterval = 0
-    @AppStorage("deviceName") var deviceName = "Mac"
-
-    // Gerätetyp ermittelt die App beim Start; nicht bei jedem Neuzeichnen system_profiler aufrufen
-    @State var ib = (ud.string(forKey: "machineType") ?? "").lowercased().contains("book")
-    @State var devices = [String]()
 
     var body: some View {
         Form {
@@ -435,16 +429,6 @@ struct WidgetView: View {
                 Picker("Refresh Interval", selection: $widgetInterval) {
                     Text("System Default").tag(-1)
                     Text("Same as Refresh Interval").tag(0)
-                }
-                if #unavailable(macOS 14) {
-                    Picker("Single Device Widget", selection: $deviceOnWidget) {
-                        Text("Not Set").tag("")
-                        if ib { Text(deviceName).tag(deviceName) }
-                        ForEach(devices, id: \.self) { device in
-                            Text(device).tag(device)
-                        }
-                    }
-                    .onChange(of: deviceOnWidget) { _ in _ = MorpheusBatteryModel.singleDeviceName() }
                 }
                 LabeledContent("Reload All Widgets") {
                     Button("Reload") {
@@ -461,7 +445,6 @@ struct WidgetView: View {
         }
         .formStyle(.grouped)
         .frame(height: 320)
-        .onAppear { devices = MorpheusBatteryModel.getAll(noFilter: true).filter({ $0.hasBattery }).map({ $0.deviceName }) }
     }
 }
 

@@ -129,7 +129,7 @@ class MultipeerService: ObservableObject {
     
     func createInfo(type: Int = 0, title: String, info: String, atta: String = "") -> NCMessage? {
         do {
-            let error = NCNotification(type: 0, title: title, info: info, atta: atta)
+            let error = NCNotification(type: type, title: title, info: info, atta: atta)
             let jsonData = try JSONEncoder().encode(error)
             guard let jsonString = String(data: jsonData, encoding: .utf8) else { return nil }
             guard let data = encryptString(jsonString, password: self.ncGroupID) else { return nil }
