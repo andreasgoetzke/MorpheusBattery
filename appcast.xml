@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.11</title>
+            <pubDate>Sun, 13 Dec 2026 12:36:40 +0100</pubDate>
+            <sparkle:version>196</sparkle:version>
+            <sparkle:shortVersionString>1.8.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>„Beim Anmelden öffnen“: MorpheusBattery erscheint jetzt in den Systemeinstellungen unter „Allgemein > Anmeldeobjekte > Beim Anmelden öffnen“ und lässt sich dort auch entfernen</li>
+                <li>Die bisherige Einstellung wird beim ersten Start übernommen</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.11/MorpheusBattery-1.8.11.zip" sparkle:edSignature="uOaD3Yi+ATTllFSr44rKudhoroLb1B5OmNHhSwoBOwTRva/hyGRHbiJUC+hnVPbdvgd/JNFqnxxm2XjI1HzuDA==" length="11795431" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.10</title>
             <pubDate>Sun, 13 Dec 2026 12:09:44 +0100</pubDate>
             <sparkle:version>195</sparkle:version>
