@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.8.13</title>
+            <pubDate>Sun, 13 Dec 2026 13:10:53 +0100</pubDate>
+            <sparkle:version>198</sparkle:version>
+            <sparkle:shortVersionString>1.8.13</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>morpheusbattery --version zeigt die Version der App statt „0.1.0“</li>
+                <li>„WLAN-Verbindungen erlauben“ am iPhone wird nur noch eingeschaltet, wenn es aus ist, statt bei jeder Abfrage über USB</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.8.13/MorpheusBattery-1.8.13.zip" sparkle:edSignature="lx/CH2aA2KzzaV13f45AENMyQqvYg93/SZMJsf6M/eYhvUKRafoqQ82WjWZBDrZ/0BcXXV4nDJlnCt0//X0WDw==" length="11798717" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.8.12</title>
             <pubDate>Sun, 13 Dec 2026 12:48:55 +0100</pubDate>
             <sparkle:version>197</sparkle:version>
