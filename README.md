@@ -27,7 +27,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 - **Öffnen:** Doppelklick auf ein Gerät im Fenster „Geräte“ oder Klick auf das Diagramm-Symbol, das beim Überfahren am Zeilenende erscheint. Außerdem über „Akku-Verlauf…“ im Menü der Menüleiste; im Fenster blätterst du mit ← / → durch die Geräte.
 - **Gerät wechseln:** Über das Aufklappmenü links über dem Diagramm wählst du ein Gerät direkt; die Knöpfe ‹ › daneben oder die Tasten ← und → wechseln zum vorigen oder nächsten Gerät. Der gewählte Zeitraum bleibt.
-- **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Solche Zeiträume (länger als 2 Stunden) überbrückt das Diagramm gestrichelt vom letzten Wert davor zum ersten danach; beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
+- **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Die Linie läuft trotzdem durch, solche Zeiträume liegen als graues Band dahinter – ab 2 Stunden Pause in „24 Stunden“, ab 8 Stunden in „7 Tage“, ab 24 Stunden in „30 Tage“, damit längere Zeiträume nicht von jeder Nacht zerstückelt werden. Beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Ab dem Update:** Die Aufzeichnung beginnt mit Version 1.8.0. Das Diagramm füllt sich also erst in den nächsten Stunden und Tagen.
 
@@ -140,7 +140,7 @@ Viele Geräte senden ihren Akkustand nur per Bluetooth. MorpheusBattery liest di
 Die Schätzung braucht mindestens eine Stunde Entladung und 3 % Verbrauch seit dem letzten Laden. Bei Mäusen und Tastaturen, die nur etwa 1 % am Tag verbrauchen, dauert das ein paar Tage. Während ein Gerät lädt, gibt es keine Schätzung.
 
 **Im Akku-Verlauf ist die Linie unterbrochen.**
-Fehlen für ein Gerät länger als zwei Stunden Werte, war es meist ausgeschaltet, außer Reichweite oder der Mac war im Ruhezustand. Die Lücke bleibt dann frei, statt eine erfundene Linie zu zeigen.
+Fehlen für ein Gerät länger Werte, war es meist ausgeschaltet, außer Reichweite oder der Mac war im Ruhezustand. Das graue Band zeigt, dass die Linie dort nur den Wert davor mit dem danach verbindet, ohne Messungen dazwischen.
 
 **Wie nutze ich den Befehl im Terminal?**
 Unter Einstellungen › Allgemein › Befehlszeilenwerkzeug auf „Installieren“ klicken. Danach zeigt `morpheusbattery` alle Geräte an. `morpheusbattery --json` oder `--csv` liefert sie maschinenlesbar.
@@ -211,7 +211,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 - **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in the menu bar menu; in the window, ← / → step through the devices.
 - **Switch devices:** pick a device directly in the pop-up menu above the chart; the ‹ › buttons next to it or the ← and → keys switch to the previous or next device. The chosen period stays.
-- **Gaps:** while the Mac is asleep, MorpheusBattery takes no readings. The chart bridges such periods (longer than 2 hours) with a dashed line from the last value before to the first one after; hover over it to see "Sleep – no measurement" with the time span and the level before and after.
+- **Gaps:** while the Mac is asleep, MorpheusBattery takes no readings. The line still runs through; such periods appear as a grey band behind it – from a 2-hour pause in "24 Hours", 8 hours in "7 Days" and 24 hours in "30 Days", so longer ranges are not chopped up by every night. Hover over it to see "Sleep – no measurement" with the time span and the level before and after.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **From the update on:** recording starts with version 1.8.0, so the chart fills up over the next hours and days.
 
@@ -319,7 +319,7 @@ Many devices only send their battery level via Bluetooth. MorpheusBattery reads 
 The estimate needs at least one hour of discharge and 3 % used since the last charge. For mice and keyboards that use about 1 % a day, that takes a few days. While a device is charging, there is no estimate.
 
 **The line in the battery history has gaps.**
-If a device sent no values for more than two hours, it was usually switched off, out of range, or the Mac was asleep. The gap stays empty instead of showing a made-up line.
+If a device sent no values for a longer time, it was usually switched off, out of range, or the Mac was asleep. The grey band shows that the line there only connects the value before with the one after, without readings in between.
 
 **How do I use the terminal command?**
 Under Settings › General › Command Line Tool, click "Install". After that, `morpheusbattery` lists all devices, and `morpheusbattery --json` or `--csv` gives you machine-readable output.

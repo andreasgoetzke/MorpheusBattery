@@ -35,8 +35,6 @@ final class BatteryHistory {
     static let keepDays = 30.0
     /// Ein unveränderter Wert wird höchstens so oft erneut gespeichert
     private static let repeatInterval = 15.0 * 60
-    /// Größere Lücken unterbrechen die Linie im Diagramm
-    static let gapInterval = 2.0 * 3600
     private static let saveInterval = 10.0 * 60
 
     private var samples: [String: [BatterySample]] = [:]
@@ -272,6 +270,15 @@ enum HistoryRange: CaseIterable, Identifiable {
         case .month: return BatteryHistory.keepDays * 86400
         }
     }
+    /// Ab dieser Messpause gilt ein Abschnitt als Ruhezustand (graues Band).
+    /// Wächst mit dem Zeitraum, damit Woche/Monat nicht von Nächten zerstückelt werden.
+    var gapThreshold: Double {
+        switch self {
+        case .day: return 2 * 3600
+        case .week: return 8 * 3600
+        case .month: return 24 * 3600
+        }
+    }
     var title: LocalizedStringKey {
         switch self {
         case .day: return "24 Hours"
@@ -285,12 +292,9 @@ private struct ChartPoint: Identifiable {
     let id: Int
     let date: Date
     let level: Int
-    let segment: Int
-    /// Einziger Wert seines Abschnitts: als Punkt zeichnen, eine Linie braucht zwei
-    var isolated = false
 }
 
-/// Zeitraum ohne Messwerte (Mac im Ruhezustand): gestrichelt vom letzten Wert davor zum ersten danach
+/// Zeitraum ohne Messwerte (Mac im Ruhezustand): graues Band hinter der durchgehenden Linie
 private struct GapSpan: Identifiable {
     let id: Int
     let start: Date
@@ -407,25 +411,22 @@ struct BatteryHistoryView: View {
 
     private var chart: some View {
         Chart {
+            ForEach(gaps) { gap in
+                RectangleMark(xStart: .value("Start", gap.start), xEnd: .value("End", gap.end))
+                    .foregroundStyle(Color.secondary.opacity(0.12))
+            }
             ForEach(spans) { span in
                 RectangleMark(xStart: .value("Start", span.start), xEnd: .value("End", span.end))
                     .foregroundStyle(Color.green.opacity(0.15))
             }
             ForEach(points) { p in
-                LineMark(x: .value("Time", p.date), y: .value("Level", p.level), series: .value("Segment", "s\(p.segment)"))
+                LineMark(x: .value("Time", p.date), y: .value("Level", p.level))
                     .foregroundStyle(Color.accentColor)
                     .lineStyle(StrokeStyle(lineWidth: 2, lineJoin: .round))
-                if p.isolated {
+                if points.count == 1 {
                     PointMark(x: .value("Time", p.date), y: .value("Level", p.level))
                         .foregroundStyle(Color.accentColor)
                         .symbolSize(20)
-                }
-            }
-            ForEach(gaps) { gap in
-                ForEach([(gap.start, gap.startLevel), (gap.end, gap.endLevel)], id: \.0) { point in
-                    LineMark(x: .value("Time", point.0), y: .value("Level", point.1), series: .value("Segment", "g\(gap.id)"))
-                        .foregroundStyle(Color.accentColor.opacity(0.6))
-                        .lineStyle(StrokeStyle(lineWidth: 1.5, lineCap: .round, dash: [4, 4]))
                 }
             }
             if let gap = selectedGap, let chartSelection {
@@ -498,11 +499,9 @@ struct BatteryHistoryView: View {
         var newPoints = [ChartPoint]()
         var newSpans = [ChargeSpan]()
         var newGaps = [GapSpan]()
-        var segment = 0
         var spanStart: Double?
         for (i, s) in list.enumerated() {
-            if i > 0 && s.t - list[i - 1].t > BatteryHistory.gapInterval {
-                segment += 1
+            if i > 0 && s.t - list[i - 1].t > range.gapThreshold {
                 let prev = list[i - 1]
                 newGaps.append(GapSpan(id: newGaps.count, start: Date(timeIntervalSince1970: prev.t), end: Date(timeIntervalSince1970: s.t), startLevel: prev.l, endLevel: s.l))
                 if let start = spanStart {
@@ -510,7 +509,7 @@ struct BatteryHistoryView: View {
                     spanStart = nil
                 }
             }
-            newPoints.append(ChartPoint(id: i, date: Date(timeIntervalSince1970: s.t), level: s.l, segment: segment))
+            newPoints.append(ChartPoint(id: i, date: Date(timeIntervalSince1970: s.t), level: s.l))
             if s.c && spanStart == nil { spanStart = s.t }
             if !s.c, let start = spanStart {
                 newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: s.t)))
@@ -519,11 +518,6 @@ struct BatteryHistoryView: View {
         }
         if let start = spanStart, let last = list.last {
             newSpans.append(ChargeSpan(id: newSpans.count, start: Date(timeIntervalSince1970: start), end: Date(timeIntervalSince1970: last.t)))
-        }
-        for i in newPoints.indices {
-            let seg = newPoints[i].segment
-            let alone = (i == 0 || newPoints[i - 1].segment != seg) && (i == newPoints.count - 1 || newPoints[i + 1].segment != seg)
-            newPoints[i].isolated = alone
         }
         points = newPoints
         spans = newSpans
