@@ -1,0 +1,4 @@
+"Battery levels in ${applicationName}" = "Niveles de batería en ${applicationName}";
+"Show my batteries in ${applicationName}" = "Muestra mis baterías en ${applicationName}";
+"Lowest battery in ${applicationName}" = "Batería más baja en ${applicationName}";
+"Which device needs charging in ${applicationName}" = "Qué dispositivo hay que cargar en ${applicationName}";

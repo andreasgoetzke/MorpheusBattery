@@ -175,6 +175,7 @@ struct DevicesView: View {
     @AppStorage("whitelistMode") var whitelistMode = false
     @AppStorage("recordHistory") var recordHistory = true
     @AppStorage("forecastReminderHours") var forecastReminderHours = 48
+    @AppStorage("unseenReminderDays") var unseenReminderDays = 7
     @State private var confirmClearHistory = false
 
     @State private var hiddenNames = (ud.object(forKey: "blackList") as? [String]) ?? []
@@ -275,6 +276,15 @@ struct DevicesView: View {
                     Text("For mice, keyboards and other accessories, based on the estimated time left.")
                 }
                 .disabled(!recordHistory)
+                Picker(selection: $unseenReminderDays) {
+                    Text("Off").tag(0)
+                    Text("After 3 days").tag(3)
+                    Text("After 7 days").tag(7)
+                } label: {
+                    Text("Not-Seen Reminder")
+                    Text("For accessories that stop reporting, for example a mouse left in a drawer.")
+                }
+                .disabled(!recordHistory)
                 LabeledContent("Delete the recorded history of all devices") {
                     Button("Delete History…") { confirmClearHistory = true }
                 }
@@ -361,6 +371,7 @@ struct DisplayView: View {
     @AppStorage("colorfulBattery") var colorfulBattery = false
     @AppStorage("iosBatteryStyle") var iosBatteryStyle = false
     @AppStorage("intBattOnStatusBar") var intBattOnStatusBar = true
+    @AppStorage("statusBarSource") var statusBarSource = "mac"
     @AppStorage("batteryPercent") var batteryPercent = "outside"
     @AppStorage("hideLevel") var hideLevel = 90
     private let levelList = [95, 90, 80, 70, 60, 50, 40, 30, 20, 10]
@@ -369,7 +380,12 @@ struct DisplayView: View {
     var body: some View {
         Form {
             Section {
+                Picker("Menu Bar Shows", selection: $statusBarSource) {
+                    Text("This Mac's Battery").tag("mac")
+                    Text("Device with Lowest Battery").tag("lowest")
+                }
                 Toggle("Dynamic Battery Icon", isOn: $intBattOnStatusBar)
+                    .disabled(statusBarSource == "lowest")
                 Group {
                     Toggle("Colorful Battery Icon", isOn: $colorfulBattery)
                     Picker("Battery Icon Style", selection: $iosBatteryStyle) {
@@ -392,11 +408,14 @@ struct DisplayView: View {
                     }
                     .disabled(batteryPercent == "hide")
                 }
-                .disabled(!intBattOnStatusBar)
+                .disabled(!intBattOnStatusBar || statusBarSource == "lowest")
             } header: {
                 Text("Menu Bar")
             } footer: {
-                if !hasBattery {
+                if statusBarSource == "lowest" {
+                    Text("Shows the device with the lowest battery level, not counting this Mac. Devices that are charging only count when all of them are charging.")
+                        .foregroundStyle(.secondary)
+                } else if !hasBattery {
                     Text("These settings apply to Macs with a built-in battery.")
                         .foregroundStyle(.secondary)
                 }

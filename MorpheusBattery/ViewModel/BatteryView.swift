@@ -48,6 +48,8 @@ struct mainBatteryView: View {
     @State var item: iBattery = InternalBattery.status
     @Environment(\.colorScheme) var colorScheme
     @AppStorage("intBattOnStatusBar") var intBattOnStatusBar = true
+    @AppStorage("statusBarSource") var statusBarSource = "mac"
+    @State var lowest: Device?
     @AppStorage("colorfulBattery") var colorfulBattery = false
     @AppStorage("iosBatteryStyle") var iosBatteryStyle = false
     @AppStorage("batteryPercent") var batteryPercent = "outside"
@@ -64,7 +66,9 @@ struct mainBatteryView: View {
     
     var body: some View {
         HStack(alignment: .center, spacing:4){
-            if item.hasBattery && intBattOnStatusBar {
+            if statusBarSource == "lowest", let d = lowest {
+                LowestDeviceBarView(device: d)
+            } else if item.hasBattery && intBattOnStatusBar {
                 if batteryPercent == "outside" && !(item.batteryLevel > hideLevel) {
                     Text("\(item.batteryLevel)%").font(.system(size: 11))
                 }
@@ -149,6 +153,22 @@ struct mainBatteryView: View {
         }
         .onReceive(dockTimer) { t in refeshPinnedBar() }
         .onReceive(mainTimer) { t in
+            // Menüleiste zeigt das Gerät mit dem niedrigsten Akkustand (alle 10 Sekunden neu bestimmt)
+            if statusBarSource == "lowest" {
+                if lowest == nil || Int(t.timeIntervalSince1970) % 10 == 0 {
+                    lowest = lowestBatteryDevice()
+                    statusBarItem.button?.toolTip = lowest?.deviceName.displayName ?? ""
+                }
+                let w: CGFloat = lowest == nil ? 36 : 60
+                if statusBarItem.button?.frame.size.width != w { setStatusBar(width: w) }
+                return
+            }
+            if statusBarItem.button?.toolTip != nil {
+                // Zurück zum Mac-Akku: Breite wieder wie beim Start
+                statusBarItem.button?.toolTip = nil
+                lowest = nil
+                setStatusBar(width: item.hasBattery && intBattOnStatusBar ? 42 : 36)
+            }
             if item.hasBattery {
                 let width = statusBarItem.button?.frame.size.width
                 if intBattOnStatusBar {
@@ -180,6 +200,30 @@ struct mainBatteryView: View {
                 }
             }
         }
+    }
+}
+
+/// Menüleiste: Symbol und Akkustand des Geräts mit dem niedrigsten Akkustand
+struct LowestDeviceBarView: View {
+    var device: Device
+
+    var body: some View {
+        HStack(spacing: 3) {
+            Image(getDeviceIcon(device))
+                .resizable()
+                .renderingMode(.template)
+                .scaledToFit()
+                .frame(width: 16, height: 16)
+            Text("\(device.batteryLevel)%")
+                .font(.system(size: 11, weight: .medium))
+                .monospacedDigit()
+                .foregroundColor(device.batteryLevel <= 10 ? .red : .primary)
+            if device.isCharging != 0 {
+                Image(systemName: "bolt.fill").font(.system(size: 8))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(String(format: "\"%@\": %lld %%".local, device.deviceName.displayName, device.batteryLevel)))
     }
 }
 

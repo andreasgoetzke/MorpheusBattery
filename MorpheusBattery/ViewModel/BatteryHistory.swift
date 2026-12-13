@@ -95,7 +95,17 @@ final class BatteryHistory {
         list.append(sample)
         samples[d.deviceName] = list
         dirty = true
+        if forecastEligible(d) && !accessories.contains(d.deviceName) {
+            accessories.insert(d.deviceName)
+            ud.set(Array(accessories), forKey: "historyAccessories")
+        }
     }
+
+    /// Zubehör (Maus, Tastatur …), das je aufgezeichnet wurde: für den Hinweis „Lange nicht gesehen“
+    private(set) var accessories = Set(ud.stringArray(forKey: "historyAccessories") ?? [])
+
+    /// Letzter aufgezeichneter Wert eines Geräts
+    func lastSample(_ name: String) -> BatterySample? { samples[name]?.last }
 
     func save() {
         guard !readOnly else { return }
@@ -408,6 +418,9 @@ struct BatteryHistoryView: View {
                     .fixedSize()
                     Spacer(minLength: 12)
                 }
+                Button { exportCSV() } label: { Image(systemName: "square.and.arrow.up") }
+                    .help("Export as CSV…")
+                    .accessibilityLabel(Text("Export as CSV…"))
                 Picker("Period", selection: $rangeBox.range) {
                     ForEach(HistoryRange.allCases) { Text($0.title).tag($0) }
                 }
@@ -446,6 +459,21 @@ struct BatteryHistoryView: View {
         .onReceive(dockTimer) { _ in reload() }
     }
 
+    /// Alle gespeicherten Werte des Geräts (bis 30 Tage) als CSV sichern
+    private func exportCSV() {
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = [.commaSeparatedText]
+        panel.nameFieldStringValue = deviceName.displayName.replacingOccurrences(of: "/", with: "-") + ".csv"
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        let formatter = ISO8601DateFormatter()
+        formatter.timeZone = .current
+        var lines = ["time,level,charging"]
+        for s in BatteryHistory.shared.samples(for: deviceName) {
+            lines.append("\(formatter.string(from: Date(timeIntervalSince1970: s.t))),\(s.l),\(s.c ? 1 : 0)")
+        }
+        try? (lines.joined(separator: "\n") + "\n").write(to: url, atomically: true, encoding: .utf8)
+    }
+
     private var header: some View {
         HStack(spacing: 12) {
             Image(getDeviceIcon(current))
@@ -456,6 +484,10 @@ struct BatteryHistoryView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(deviceName.displayName).font(.headline)
                 Text(statusLine).font(.callout).foregroundStyle(.secondary)
+                if let h = BatteryHealthStore.health(for: current) {
+                    Text(String(format: "Battery health %lld %%, %lld charge cycles".local, h.capacity, h.cycles))
+                        .font(.callout).foregroundStyle(.secondary)
+                }
             }
             Spacer()
             let tint = batteryTint(current).map { Color(nsColor: $0) }

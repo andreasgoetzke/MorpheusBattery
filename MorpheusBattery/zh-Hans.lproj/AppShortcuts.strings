@@ -1,0 +1,4 @@
+"Battery levels in ${applicationName}" = "${applicationName} 中的电池电量";
+"Show my batteries in ${applicationName}" = "在 ${applicationName} 中显示我的电池";
+"Lowest battery in ${applicationName}" = "${applicationName} 中电量最低的设备";
+"Which device needs charging in ${applicationName}" = "${applicationName} 中哪个设备需要充电";

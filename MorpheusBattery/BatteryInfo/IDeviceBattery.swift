@@ -7,6 +7,7 @@
 import SwiftUI
 import Foundation
 import os
+import IOKit
 
 class IDeviceBattery {
     static var shared: IDeviceBattery = IDeviceBattery()
@@ -113,6 +114,11 @@ class IDeviceBattery {
         // Fehlende oder unerwartete Felder überspringen das Gerät, statt die App abstürzen zu lassen
         guard let deviceInfo = tool("ideviceinfo", [connectType, "-u", id], timeout: 15) else { return }
         let i = deviceInfo.components(separatedBy: .newlines)
+        if let name = Self.value("DeviceName", in: i), BatteryHealthStore.isStale(name),
+           let diag = tool("idevicediagnostics", [connectType, "-u", id, "ioregentry", "AppleSmartBattery"], timeout: 15),
+           let health = BatteryHealthStore.parseDiagnostics(diag) {
+            BatteryHealthStore.set(name, health)
+        }
         guard let deviceName = Self.value("DeviceName", in: i),
               let model = Self.value("ProductType", in: i),
               let type = Self.value("DeviceClass", in: i),
@@ -338,5 +344,89 @@ final class PencilListener {
         return Reading(name: values["Name"] ?? "", level: level, charging: values["Is Charging"] == "1",
                        connected: values["Is Present"] != "0", productID: values["Product ID"] ?? "",
                        apple: (values["Vendor ID"] ?? "76") == "76")
+    }
+}
+
+// MARK: - Akkuzustand (Kapazität und Ladezyklen)
+
+struct BatteryHealth: Codable {
+    var capacity: Int   // aktuelle volle Ladung in Prozent der Nennkapazität
+    var cycles: Int
+    var updated: Double
+}
+
+/// Akkuzustand je Gerätename. iPhone und iPad liefern ihn über die Diagnose-Schnittstelle (höchstens alle
+/// 6 Stunden abgefragt, gespeichert), den Mac liest MorpheusBattery direkt aus der IORegistry.
+enum BatteryHealthStore {
+    private static let lock = NSLock()
+    private static var values: [String: BatteryHealth] = {
+        guard let data = ud.data(forKey: "batteryHealth"),
+              let v = try? JSONDecoder().decode([String: BatteryHealth].self, from: data) else { return [:] }
+        return v
+    }()
+
+    static func get(_ name: String) -> BatteryHealth? {
+        lock.lock(); defer { lock.unlock() }
+        return values[name]
+    }
+
+    static func set(_ name: String, _ health: BatteryHealth) {
+        lock.lock()
+        values[name] = health
+        let data = try? JSONEncoder().encode(values)
+        lock.unlock()
+        if let data { ud.set(data, forKey: "batteryHealth") }
+    }
+
+    static func isStale(_ name: String) -> Bool {
+        guard let h = get(name) else { return true }
+        return Date().timeIntervalSince1970 - h.updated > 6 * 3600
+    }
+
+    static func health(for d: Device) -> BatteryHealth? {
+        d.deviceID == "@MacInternalBattery" ? macHealth() : get(d.deviceName)
+    }
+
+    /// Aus den Akkudaten (IORegistry von Mac oder iPhone): volle Ladung / Nennkapazität, Ladezyklen
+    static func parse(_ dict: [String: Any]) -> BatteryHealth? {
+        func int(_ key: String) -> Int? { (dict[key] as? NSNumber)?.intValue }
+        guard let design = int("DesignCapacity"), design > 0,
+              let full = int("NominalChargeCapacity") ?? int("AppleRawMaxCapacity") ?? int("MaxCapacity").flatMap({ $0 > 100 ? $0 : nil }),
+              let cycles = int("CycleCount") else { return nil }
+        let capacity = Int((Double(full) / Double(design) * 100).rounded())
+        guard (1...150).contains(capacity) else { return nil }
+        return BatteryHealth(capacity: min(100, capacity), cycles: cycles, updated: Date().timeIntervalSince1970)
+    }
+
+    static func macHealth() -> BatteryHealth? {
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("AppleSmartBattery"))
+        guard service != 0 else { return nil }
+        defer { IOObjectRelease(service) }
+        var props: Unmanaged<CFMutableDictionary>?
+        guard IORegistryEntryCreateCFProperties(service, &props, kCFAllocatorDefault, 0) == KERN_SUCCESS,
+              let dict = props?.takeRetainedValue() as? [String: Any] else { return nil }
+        return parse(dict)
+    }
+
+    /// Ausgabe von „idevicediagnostics ioregentry AppleSmartBattery“ (Property-List) auswerten
+    static func parseDiagnostics(_ output: String) -> BatteryHealth? {
+        guard let start = output.range(of: "<?xml") ?? output.range(of: "<plist"),
+              let data = String(output[start.lowerBound...]).data(using: .utf8),
+              let plist = try? PropertyListSerialization.propertyList(from: data, format: nil) else { return nil }
+        // iOS legt die Ladezyklen oben ab, die Kapazitäten im Unterabschnitt „BatteryData“: Werte aller Ebenen
+        // zusammenführen, die äußere Ebene hat Vorrang
+        var merged = [String: Any]()
+        var queue: [Any] = [plist]
+        while !queue.isEmpty {
+            let any = queue.removeFirst()
+            if let d = any as? [String: Any] {
+                for (k, v) in d {
+                    if v is [String: Any] || v is [Any] { queue.append(v) } else if merged[k] == nil { merged[k] = v }
+                }
+            } else if let a = any as? [Any] {
+                queue.append(contentsOf: a)
+            }
+        }
+        return parse(merged)
     }
 }

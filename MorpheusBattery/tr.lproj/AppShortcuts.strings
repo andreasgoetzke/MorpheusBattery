@@ -1,0 +1,4 @@
+"Battery levels in ${applicationName}" = "${applicationName} pil düzeyleri";
+"Show my batteries in ${applicationName}" = "${applicationName} pillerimi göster";
+"Lowest battery in ${applicationName}" = "${applicationName} en düşük pil";
+"Which device needs charging in ${applicationName}" = "${applicationName} hangi aygıt şarj edilmeli";

@@ -31,7 +31,7 @@ PACKAGES=(
   "libimobiledevice 1.4.0 https://github.com/libimobiledevice/libimobiledevice/releases/download/1.4.0/libimobiledevice-1.4.0.tar.bz2 23cc0077e221c7d991bd0eb02150a0d49199bcca1ddf059edccee9ffd914939d"
 )
 # Programme, die MorpheusBattery aufruft
-PROGRAMS=(idevice_id ideviceinfo idevicesyslog)
+PROGRAMS=(idevice_id ideviceinfo idevicesyslog idevicediagnostics)
 
 step() { print -P "\n%B▸ $1%b" }
 

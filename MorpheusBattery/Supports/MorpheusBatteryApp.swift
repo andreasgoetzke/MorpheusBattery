@@ -82,6 +82,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             lowPowerNoteDelay[deviceName] = Date().timeIntervalSince1970 + 1800
             // Nach Ablauf der 30 Minuten soll der Hinweis erneut erscheinen
             batteryAlertsSent = batteryAlertsSent.filter { !$0.hasSuffix(":" + deviceName) }
+            if var unseen = ud.dictionary(forKey: "unseenNotified") {
+                unseen[deviceName] = nil
+                ud.set(unseen, forKey: "unseenNotified")
+            }
         }
         completionHandler()
     }
@@ -101,10 +105,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 "deviceName": "Mac",
                 "launchAtLogin": false,
                 "intBattOnStatusBar": true,
+                "statusBarSource": "mac",
                 "deviceOnWidget": "",
                 "updateInterval": 1,
                 "widgetInterval": 0,
                 "forecastReminderHours": 48,
+                "unseenReminderDays": 7,
                 "hideLevel": 90,
                 "nearCast": false,
                 "readBTHID": true,

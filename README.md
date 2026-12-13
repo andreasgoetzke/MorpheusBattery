@@ -30,6 +30,9 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Lücken:** Solange der Mac im Ruhezustand ist, misst MorpheusBattery nichts. Die Linie läuft trotzdem durch; solche Zeiträume liegen als graues Band dahinter – ab 2 Stunden Pause in „24 Stunden“, ab 8 Stunden in „7 Tage“, ab 24 Stunden in „30 Tage“, damit längere Zeiträume nicht von jeder Nacht zerstückelt werden. Beim Überfahren steht dort „Ruhezustand – keine Messung“ mit Zeitraum und Ladestand vorher und nachher.
 - **AirPods:** Linker und rechter Ohrhörer haben je eine eigene Kurve, auch wenn das Menü sie zusammengefasst zeigt.
 - **Ladeerinnerung:** Reicht der Akku von Maus, Tastatur oder anderem Zubehör laut Schätzung nur noch 2 Tage, meldet sich MorpheusBattery mit „Bald laden“. Den Vorlauf (1, 2 oder 3 Tage) oder „Aus“ wählst du unter Einstellungen › Geräte › Akku-Verlauf. iPhone, Watch und AirPods sind ausgenommen, die lädt man ohnehin regelmäßig.
+- **Lange nicht gesehen:** Meldet sich Zubehör seit 7 Tagen nicht mehr, etwa eine Maus in der Schublade, erinnert MorpheusBattery daran, mit dem letzten Akkustand. Einstellbar auf 3 oder 7 Tage oder „Aus“.
+- **Akkuzustand:** Für den Mac sowie für iPhone und iPad steht im Verlauf die verbliebene Kapazität und die Zahl der Ladezyklen, etwa „Akkuzustand 98 %, 111 Ladezyklen“. iPhone und iPad werden dafür höchstens alle 6 Stunden abgefragt.
+- **CSV-Export:** Der Knopf mit dem Teilen-Symbol sichert alle Werte des Geräts (bis 30 Tage) als CSV-Datei mit Zeitpunkt, Akkustand und Ladezustand.
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Seit 1.8.0:** Die Aufzeichnung beginnt mit Version 1.8.0. Nach dem Update füllt sich das Diagramm also erst in den folgenden Stunden und Tagen.
 
@@ -43,6 +46,8 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Menü wie bei macOS:** Geräte nach Gruppen, Prozentzahl und Akku-Symbol, Aktionen im Untermenü: „Akku-Hinweis…“, „In der Menüleiste anzeigen“, „Gerätenamen kopieren“, „Ausblenden“. „Akku-Verlauf…“ steht im Hauptmenü. Ein Rechtsklick auf ein angeheftetes Gerät in der Menüleiste entfernt es wieder.
 - **Fenster „Geräte“:** Ein Klick aufs Dock-Symbol öffnet die Liste aller Geräte. Die Aktionen stehen per Rechtsklick bereit, das Diagramm-Symbol am Zeilenende öffnet den Akku-Verlauf.
 - **Widgets** für den Schreibtisch und die Mitteilungszentrale.
+- **Menüleiste:** Statt des Mac-Akkus zeigt das Symbol auf Wunsch das Gerät mit dem niedrigsten Akkustand, mit Gerätesymbol und Prozentzahl (Einstellungen › Darstellung › „Menüleiste zeigt“).
+- **Kurzbefehle und Siri:** Die Aktionen „Akkustand abfragen“, „Alle Akkustände abfragen“ und „Niedrigsten Akku abfragen“ stehen in der App Kurzbefehle bereit, auch für Automationen. Per Siri: „Akkustände in MorpheusBattery“ oder „Niedrigster Akku in MorpheusBattery“.
 - **Akku-Hinweise:** Benachrichtigung, wenn ein Akku unter einen Wert fällt oder über einen Wert steigt – einmal pro Unter- bzw. Überschreiten; „In 30 Minuten erinnern“ erinnert danach erneut.
 - **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („Reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü der Menüleiste. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
@@ -209,6 +214,9 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **Gaps:** while the Mac is asleep, MorpheusBattery takes no readings. The line still runs through; such periods appear as a grey band behind it: pauses of at least 2 hours in "24 Hours", 8 hours in "7 Days" and 24 hours in "30 Days", so longer ranges aren't broken up by every night. Hover over it to see "Sleep – no measurement" with the time span and the level before and after.
 - **AirPods:** the left and right earbuds each get their own line, even when the menu shows them combined.
 - **Charge reminder:** when the estimate says a mouse, keyboard or other accessory will only last 2 more days, MorpheusBattery notifies you with "Charge Soon". Choose 1, 2 or 3 days ahead, or "Off", under Settings › Devices › Battery History. iPhone, Watch and AirPods are left out, since you charge them regularly anyway.
+- **Not seen for a while:** when an accessory hasn't reported for 7 days, say a mouse left in a drawer, MorpheusBattery reminds you, with its last battery level. Set it to 3 or 7 days, or "Off".
+- **Battery health:** for the Mac and for iPhone and iPad, the history shows the remaining capacity and the number of charge cycles, e.g. "Battery health 98 %, 111 charge cycles". iPhone and iPad are asked at most every 6 hours.
+- **CSV export:** the share button saves all of a device's values (up to 30 days) as a CSV file with time, battery level and charging state.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **Since 1.8.0:** recording started with version 1.8.0, so after updating, the chart fills up over the following hours and days.
 
@@ -222,6 +230,8 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: "Battery Alert…", "Pin to Menu Bar", "Copy Device Name", "Hide From List". "Battery History…" is in the main menu. Right-click a pinned device in the menu bar to remove it again.
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions; the chart symbol at the end of a row opens its battery history.
 - **Widgets** for the desktop and Notification Center.
+- **Menu bar:** instead of the Mac's battery, the icon can show the device with the lowest battery level, with its device symbol and percentage (Settings › Appearance › "Menu Bar Shows").
+- **Shortcuts and Siri:** the actions "Get Battery Level", "Get All Battery Levels" and "Get Lowest Battery" are available in the Shortcuts app, also for automations. With Siri: "Battery levels in MorpheusBattery" or "Lowest battery in MorpheusBattery".
 - **Battery alerts:** a notification when a battery drops below or rises above a level – once each time the level is crossed; "Snooze for 30 minutes" reminds you again afterwards.
 - **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in the menu bar menu. The data stays on this Mac.
 - **Other Macs:** with Nearcast you also see the devices of other Macs on your local network.

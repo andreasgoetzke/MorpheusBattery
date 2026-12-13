@@ -160,7 +160,7 @@ final class AlertWindowController {
 /// Ladeerinnerung aus der Prognose des Akku-Verlaufs: „reicht noch etwa 2 Tage“. Nur für Zubehör wie Maus und
 /// Tastatur, das man selten lädt; iPhone, Watch, AirPods und den Mac lädt man ohnehin regelmäßig.
 /// Einmal je Entladephase; wieder scharf, sobald das Gerät lädt oder die Prognose deutlich darüber liegt.
-func forecastReminder(_ devices: [Device], notify: (String, String, String, Bool, Device) -> Void) {
+func forecastReminder(_ devices: [Device], notify: (String, String, String, Bool, Device) -> Bool) {
     let hours = Double(ud.integer(forKey: "forecastReminderHours"))
     guard hours > 0, BatteryHistory.isEnabled else { return }
     for device in devices where forecastEligible(device) {
@@ -170,13 +170,43 @@ func forecastReminder(_ devices: [Device], notify: (String, String, String, Bool
             batteryAlertsSent.remove(key); continue
         }
         if e.remainingHours < hours {
-            notify(key, "Charge Soon".local,
+            _ = notify(key, "Charge Soon".local,
                    String(format: "\"%@\" at %lld %%: %@".local, device.deviceName.displayName, device.batteryLevel, remainingText(e)),
                    true, device)
         } else if e.remainingHours > hours * 1.5 {
             batteryAlertsSent.remove(key)
         }
     }
+}
+
+/// Hinweis, wenn sich Zubehör tagelang nicht gemeldet hat (etwa eine Maus in der Schublade, die sich langsam
+/// entleert). Je Abwesenheit einmal, auch über Neustarts hinweg; gilt, solange der Verlauf das Gerät kennt (30 Tage).
+func unseenReminder(notify: (String, String, String, Bool, Device) -> Bool) {
+    let days = Double(ud.integer(forKey: "unseenReminderDays"))
+    guard days > 0, BatteryHistory.isEnabled else { return }
+    let history = BatteryHistory.shared
+    let present = Set(MorpheusBatteryModel.getAll(noFilter: true).map(\.deviceName))
+    var notified = ud.dictionary(forKey: "unseenNotified") as? [String: Double] ?? [:]
+    let now = Date().timeIntervalSince1970
+    let formatter = DateFormatter()
+    formatter.dateStyle = .medium
+    formatter.timeStyle = .short
+    for name in history.accessories {
+        guard let last = history.lastSample(name) else { notified[name] = nil; continue }
+        if present.contains(name) || now - last.t < days * 86400 {
+            notified[name] = nil
+            batteryAlertsSent.remove("unseen:" + name)
+            continue
+        }
+        guard notified[name] != last.t else { continue }
+        let device = Device(deviceID: name, deviceType: "general_bt", deviceName: name, batteryLevel: last.l, isCharging: 0, lastUpdate: last.t)
+        let sent = notify("unseen:" + name, "Not Seen for a While".local,
+               String(format: "\"%@\" hasn't reported since %@ (last %lld %%).".local, name.displayName,
+                      formatter.string(from: Date(timeIntervalSince1970: last.t)), last.l),
+               true, device)
+        if sent { notified[name] = last.t }
+    }
+    ud.set(notified, forKey: "unseenNotified")
 }
 
 func forecastEligible(_ d: Device) -> Bool {
@@ -200,15 +230,18 @@ func batteryAlert() {
     let ncFiles = getFiles(withExtension: "json", in: ncFolder)
     for ncFile in ncFiles { allDevices += MorpheusBatteryModel.ncGetAll(url: ncFile) }
 
-    func notify(_ key: String, _ title: String, _ body: String, _ sound: Bool, _ device: Device) {
+    @discardableResult
+    func notify(_ key: String, _ title: String, _ body: String, _ sound: Bool, _ device: Device) -> Bool {
         // Zurückgestellt: dieses Gerät überspringen (nicht die Prüfung aller weiteren abbrechen)
-        if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { return }
-        guard batteryAlertsSent.insert(key).inserted else { return }
+        if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { return false }
+        guard batteryAlertsSent.insert(key).inserted else { return false }
         createNotification(title: title, message: body, alertSound: sound, delay: true, info: device.deviceName)
         if nearCast, let info = netcastService.createInfo(title: title, info: body) { netcastService.sendMessage(info) }
+        return true
     }
 
     forecastReminder(MorpheusBatteryModel.getAll(), notify: notify)
+    unseenReminder(notify: notify)
 
     for device in allDevices {
         guard let alert = alertList.first(where: { $0.name == device.deviceName }) else { continue }
