@@ -214,17 +214,17 @@ The screenshots above show the German interface. MorpheusBattery is also availab
 
 MorpheusBattery now records the battery level of all your devices and shows it as a chart for 24 hours, 7 or 30 days. Charging periods are highlighted in green, and you can hover over the line to read each value with its time. From the current discharge, the app estimates how long the battery will last: hours for an iPhone, often weeks for a mouse or keyboard (see the screenshots in the German section above).
 
-- **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in the menu bar menu; in the window, ← / → step through the devices.
+- **Open it:** double-click a device in the "Devices" window, or click the chart symbol that appears at the end of a row when you hover over it. You can also choose "Battery History…" in the menu bar menu.
 - **Switch devices:** pick a device directly in the pop-up menu above the chart; the ‹ › buttons next to it or the ← and → keys switch to the previous or next device. The chosen period stays.
-- **Gaps:** while the Mac is asleep, MorpheusBattery takes no readings. The line still runs through; such periods appear as a grey band behind it – from a 2-hour pause in "24 Hours", 8 hours in "7 Days" and 24 hours in "30 Days", so longer ranges are not chopped up by every night. Hover over it to see "Sleep – no measurement" with the time span and the level before and after.
+- **Gaps:** while the Mac is asleep, MorpheusBattery takes no readings. The line still runs through; such periods appear as a grey band behind it: pauses of at least 2 hours in "24 Hours", 8 hours in "7 Days" and 24 hours in "30 Days", so longer ranges aren't broken up by every night. Hover over it to see "Sleep – no measurement" with the time span and the level before and after.
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
-- **From the update on:** recording starts with version 1.8.0, so the chart fills up over the next hours and days.
+- **Since 1.8.0:** recording started with version 1.8.0, so after updating, the chart fills up over the following hours and days.
 
 ### Recently added
 
 | Version | What's new |
 |---|---|
-| 1.8.5 | Fixes from a full code review ("Transfer to…" removed, log reader for more BT devices repaired, no orphaned Pencil listeners, battery alerts once per threshold and more); libimobiledevice 1.4.0 and OpenSSL 3.5 LTS; Apple Watch in 1–2 s instead of up to 45 s |
+| 1.8.5 | Fixes from a full code review ("Transfer to…" removed, log reader for additional Bluetooth devices fixed, no orphaned Pencil listeners, battery alerts once per threshold and more); libimobiledevice 1.4.0 and OpenSSL 3.5 LTS; Apple Watch in 1–2 s instead of up to 45 s |
 | 1.8.4 | Battery history: continuous line, sleep shown as a grey band instead of a dashed bridge; marked only from 2 h (24 Hours), 8 h (7 Days) or 24 h (30 Days) |
 | 1.8.3 | "Battery History…" and "Check for Updates…" right in the menu bar menu instead of in every device submenu; pick the device in the battery history from a pop-up menu, larger ‹ › buttons; sleep gaps bridged with a dashed line |
 | 1.8.2 | Flip through devices in the battery history with ← and → |
@@ -236,10 +236,10 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 ## What MorpheusBattery does
 
-- **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Trackpad, plus Bluetooth accessories from other makers.
+- **All devices in one place:** iPhone, iPad, Apple Watch, AirPods, Magic Keyboard, Magic Mouse and Magic Trackpad, plus Bluetooth accessories from other makers.
 - **Apple Pencil:** MorpheusBattery reads the pencil's battery level through the iPad it is paired with, showing its name (such as "Apple Pencil Pro") and whether it is charging.
 - **Logitech too:** keyboards and mice such as MX Keys S and MX Master 4 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth such as the MX Keys Mini. MorpheusBattery reads their battery level directly via Logitech's HID++ protocol, without Logi Options+.
-- **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: battery alert, battery history, show in menu bar, copy name, hide. Right-click a pinned device in the menu bar to remove it again.
+- **A menu like macOS:** devices in groups, percentage and battery symbol, actions in a submenu: "Battery Alert…", "Battery History…", "Pin to Menu Bar", "Copy Device Name", "Hide From List". Right-click a pinned device in the menu bar to remove it again.
 - **"Devices" window:** clicking the Dock icon opens a list of all devices. Right-click a device for its actions; the chart symbol at the end of a row opens its battery history.
 - **Widgets** for the desktop and Notification Center.
 - **Battery alerts:** a notification when a battery drops below or rises above a level – once each time the level is crossed; "Snooze for 30 minutes" reminds you again afterwards.
@@ -255,7 +255,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 ## Installation
 
-Download the latest version from [Releases](https://github.com/andreasgoetzke/MorpheusBattery/releases/latest). Unzip it, drag MorpheusBattery to Applications and launch it. The app is notarized by Apple and updates itself from then on.
+Download the latest version from [Releases](https://github.com/andreasgoetzke/MorpheusBattery/releases/latest). Unzip it, drag MorpheusBattery to Applications and launch it. The app is notarized by Apple and keeps itself up to date from then on.
 
 ### Building it yourself
 
@@ -299,19 +299,19 @@ macOS requires Input Monitoring for any app that opens a keyboard. MorpheusBatte
 ## Questions and answers
 
 **My iPhone or iPad is missing.**
-Check that the device trusts this Mac and is on the same network (see above). iPhone and iPad with cellular can also be found via Bluetooth. Turn this on under Settings › Devices.
+Check that the device trusts this Mac and is on the same network (see above). iPhone and iPad with cellular can also be found via Bluetooth: turn on "Discover iOS devices via Bluetooth" under Settings › Devices.
 
 **A device shows "Updated 12 min ago".**
-The last value is more than ten minutes old. The device is usually switched off, asleep or out of range.
+The last value is at least ten minutes old. The device is usually switched off, asleep or out of range.
 
 **My Apple Pencil is missing or shows an old level.**
 Check that "Apple Pencil from your iPad" is on and that the iPad itself is listed. Attach the pencil to the iPad once or open the Batteries widget there, so iPadOS reports its level. This feature is in beta and may drain the iPad's battery a little faster.
 
 **My Logitech mouse or keyboard is missing.**
-Under Settings › Devices, "Discover Logitech devices" must be on. Devices with HID++ 2.0 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth are supported. After the Mac wakes up, it takes about ten seconds until the values are back.
+Under Settings › Devices, "Discover Logitech devices" must be on. Devices with HID++ 2.0 on a Logi Bolt or Unifying receiver and, since version 1.7.10, devices connected directly over Bluetooth are supported. After the Mac wakes up, it takes about ten seconds for the values to come back.
 
 **My Logitech keyboard over Bluetooth is missing.**
-MorpheusBattery needs the "Input Monitoring" permission for it (see "Permissions"). The app asks once as soon as it finds such a keyboard. If you declined, Settings › Devices shows a hint with "Open Settings". Turn on MorpheusBattery there; if macOS offers to reopen the app, confirm. If the keyboard is still missing, please file a bug report with the output of `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (adjust the device name).
+MorpheusBattery needs the "Input Monitoring" permission for it (see "Permissions"). The app asks once as soon as it finds such a keyboard. If you declined, Settings › Devices shows a hint with "Open Settings". Turn on MorpheusBattery there; if macOS offers to quit and reopen the app, accept. If the keyboard is still missing, please file a bug report with the output of `ioreg -r -c IOHIDDevice -l | grep -A40 "MX Keys"` (adjust the device name).
 
 **How do I remove a device from the menu bar again?**
 Right-click the device in the menu bar and choose "Unpin This Device". Or, in the device's submenu in the MorpheusBattery menu, uncheck "Pin to Menu Bar".
@@ -326,7 +326,7 @@ Many devices only send their battery level via Bluetooth. MorpheusBattery reads 
 The estimate needs at least one hour of discharge and 3 % used since the last charge. For mice and keyboards that use about 1 % a day, that takes a few days. While a device is charging, there is no estimate.
 
 **The line in the battery history has gaps.**
-If a device sent no values for a longer time, it was usually switched off, out of range, or the Mac was asleep. The grey band shows that the line there only connects the value before with the one after, without readings in between.
+If a device sent no values for a longer time, it was usually switched off, out of range, or the Mac was asleep. The grey band shows that the line there simply connects the value before the gap to the one after it, without readings in between.
 
 **How do I use the terminal command?**
 Under Settings › General › Command Line Tool, click "Install". After that, `morpheusbattery` lists all devices, and `morpheusbattery --json` or `--csv` gives you machine-readable output.
@@ -337,7 +337,7 @@ Under Settings › General › Command Line Tool, click "Install". After that, `
 
 - Feed: `https://raw.githubusercontent.com/andreasgoetzke/MorpheusBattery/main/appcast.xml`, set in `MorpheusBattery/Info.plist` together with the public EdDSA key.
 - The private key is in the login keychain, account "MorpheusBattery". Sign with `sign_update --account MorpheusBattery <file>` or `generate_appcast --account MorpheusBattery <folder>`. Back it up with `generate_keys --account MorpheusBattery -x <file>`. Without this key, no further updates can be shipped.
-- Increase the build number (`CURRENT_PROJECT_VERSION`) before every release, Sparkle compares it.
+- Increase the build number (`CURRENT_PROJECT_VERSION`) before every release; Sparkle compares it.
 - `Tools/release.sh` builds, signs (including libimobiledevice and Sparkle), notarizes, staples and zips the app. Then, in this order:
   1. Add the entry to `appcast.xml` (signature and length are in `build/dist/MorpheusBattery-<version>.sparkle.txt`), commit it as "Appcast: X.Y.Z" and put the tag `vX.Y.Z` on that commit.
   2. Push only the tag and create the GitHub release with the ZIP: `gh release create vX.Y.Z build/dist/MorpheusBattery-X.Y.Z.zip --verify-tag`.
@@ -354,7 +354,7 @@ Under Settings › General › Command Line Tool, click "Install". After that, `
 
 ## Contributing
 
-Bug reports and pull requests are welcome, please here against [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery), not against AirBattery. Helpful are your macOS version, the affected device and, for Bluetooth devices, the relevant part of `system_profiler SPBluetoothDataType -json`, and for Logitech devices also the `ioreg` output mentioned above.
+Bug reports and pull requests are welcome – please open them here in [andreasgoetzke/MorpheusBattery](https://github.com/andreasgoetzke/MorpheusBattery) rather than in AirBattery. Please include your macOS version, the affected device and, for Bluetooth devices, the relevant part of `system_profiler SPBluetoothDataType -json`, and for Logitech devices also the `ioreg` output mentioned above.
 
 Thanks to everyone who contributed:
 
@@ -367,7 +367,7 @@ MorpheusBattery is based on [AirBattery](https://github.com/lihaoyun6/AirBattery
 Other projects used:
 
 - [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice): tools and libraries for connecting to iPhone and iPad (1.4.0, with libplist 2.8.1, libimobiledevice-glue 1.3.3, libusbmuxd 2.1.1 and [OpenSSL](https://www.openssl.org) 3.5.10 LTS). Built as universal binaries with `Tools/build-libimobiledevice.sh`; the license texts are in `MorpheusBattery/libimobiledevice/licenses`.
-- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) by nikias: model for our own `Tools/libimobiledevice-tools/comptest.c`, which reads the Apple Watch battery level through the iPhone (without waiting for the device and without the original's crash when the iPhone is unreachable).
+- [comptest](https://gist.github.com/nikias/ebc6e975dc908f3741af0f789c5b1088) by nikias: model for MorpheusBattery's own `Tools/libimobiledevice-tools/comptest.c`, which reads the Apple Watch battery level through the iPhone (without waiting for the device and without the original's crash when the iPhone is unreachable).
 - [MultipeerKit](https://github.com/insidegui/MultipeerKit) 0.4.0 by insidegui: Nearcast on the local network.
 - [Sparkle](https://sparkle-project.org) 2.10.1: updates, signed with EdDSA.
 - [Swift Argument Parser](https://github.com/apple/swift-argument-parser) 1.5.0 by Apple: options of the `morpheusbattery` terminal command.
