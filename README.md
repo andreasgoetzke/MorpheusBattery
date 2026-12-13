@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.11 | „Beim Anmelden öffnen“: MorpheusBattery erscheint in den Systemeinstellungen unter „Anmeldeobjekte > Beim Anmelden öffnen“ |
 | 1.8.10 | „Beim Anmelden öffnen“ über die aktuelle macOS-Schnittstelle; AirPods-Case behält auf Chinesisch den Verlauf nach einem Sprachwechsel; möglicher Absturz im Reiter „Widgets“ unter macOS 15 behoben; Nearcast-Meldung korrigiert |
 | 1.8.9 | Chinesisch vollständig; Sprachwahl erkennt Sprachen mit Region (z. B. pt-BR); Akku-Verlauf zeigt einen Hinweis, wenn im Zeitraum kein Wert liegt |
 | 1.8.8 | Zehn weitere Sprachen: Dänisch, Französisch, Italienisch, Niederländisch, Norwegisch, Polnisch, Portugiesisch, Schwedisch, Spanisch, Türkisch |
@@ -229,6 +230,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.11 | "Launch at Login": MorpheusBattery appears in System Settings under "Login Items > Open at Login" |
 | 1.8.10 | "Launch at Login" uses the current macOS API; AirPods case keeps its history in Chinese after a language switch; possible crash in the Widgets tab on macOS 15 fixed; Nearcast message corrected |
 | 1.8.9 | Chinese complete; language setting recognizes languages with a region (e.g. pt-BR); battery history shows a note when the period has no values |
 | 1.8.8 | Ten more languages: Danish, Dutch, French, Italian, Norwegian, Polish, Portuguese, Spanish, Swedish, Turkish |
