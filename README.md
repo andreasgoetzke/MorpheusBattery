@@ -21,7 +21,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als Diagramm, wahlweise für 24 Stunden, 7 oder 30 Tage. Ladephasen sind grün hinterlegt, und mit der Maus liest du jeden Wert mit Uhrzeit ab. Aus der aktuellen Entladephase schätzt die App, wie lange der Akku noch reicht: beim iPhone in Stunden, bei Maus und Tastatur oft in Wochen.
 
 <p align="center">
-<img src="./img/history-week.png" width="440" alt="Akku-Verlauf des iPhone über 7 Tage: tägliche Ladephasen grün hinterlegt, eine Nacht im Ruhezustand als graues Band, Restlaufzeit etwa 25 Stunden" />
+<img src="./img/history-week.png" width="440" alt="Akku-Verlauf des iPhone über 7 Tage: tägliche Ladephasen grün hinterlegt, eine Nacht im Ruhezustand als graues Band, lädt gerade" />
 <img src="./img/history-month.png" width="440" alt="Akku-Verlauf der MX Keys S über 30 Tage: einmal geladen, zwei längere Pausen als graues Band, Restlaufzeit etwa 81 Tage" />
 </p>
 
@@ -35,6 +35,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 
 | Version | Neu |
 |---|---|
+| 1.8.6 | Akku-Verlauf: breiteres Fenster, Gerätenamen im Aufklappmenü nicht mehr abgeschnitten; Info-Fenster nennt Logitech-Geräte per Bluetooth |
 | 1.8.5 | Fehlerkorrekturen aus einer vollständigen Code-Prüfung („Übertragen an…“ entfernt, Log-Leser für weitere Bluetooth-Geräte repariert, keine verwaisten Pencil-Mithörer, Akku-Hinweise einmal je Schwelle u. v. m.); libimobiledevice 1.4.0 und OpenSSL 3.5 LTS; Apple Watch in 1–2 s statt bis zu 45 s |
 | 1.8.4 | Akku-Verlauf: Linie läuft durch, Ruhezustand als graues Band statt gestrichelter Brücke; markiert erst ab 2 h (24 Stunden), 8 h (7 Tage) bzw. 24 h (30 Tage) |
 | 1.8.3 | „Akku-Verlauf…“ und „Nach Updates suchen…“ direkt im Menü der Menüleiste statt in jedem Geräte-Untermenü; im Akku-Verlauf Gerät per Aufklappmenü wählen, größere ‹ ›-Knöpfe; Ruhezustand-Lücken gestrichelt überbrückt |
@@ -224,6 +225,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 
 | Version | What's new |
 |---|---|
+| 1.8.6 | Battery history: wider window, device names in the pop-up menu no longer cut off; About window mentions Logitech devices over Bluetooth |
 | 1.8.5 | Fixes from a full code review ("Transfer to…" removed, log reader for additional Bluetooth devices fixed, no orphaned Pencil listeners, battery alerts once per threshold and more); libimobiledevice 1.4.0 and OpenSSL 3.5 LTS; Apple Watch in 1–2 s instead of up to 45 s |
 | 1.8.4 | Battery history: continuous line, sleep shown as a grey band instead of a dashed bridge; marked only from 2 h (24 Hours), 8 h (7 Days) or 24 h (30 Days) |
 | 1.8.3 | "Battery History…" and "Check for Updates…" right in the menu bar menu instead of in every device submenu; pick the device in the battery history from a pop-up menu, larger ‹ › buttons; sleep gaps bridged with a dashed line |
