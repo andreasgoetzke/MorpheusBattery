@@ -10,6 +10,7 @@ Ausführliche Hinweise zu jeder Version stehen bei den [Releases auf GitHub](htt
 
 | Version | Neu |
 |---|---|
+| 1.9.1 | Angeheftete Geräte zeigen nach dem Aufwachen des Macs wieder ihr eigenes Symbol statt des Bluetooth-Symbols; mögliche Abstürze nach dem Aufwachen behoben |
 | 1.9.0 | Kurzbefehle und Siri; Ladeerinnerung „Bald laden“ aus der Prognose; Hinweis „Lange nicht gesehen“; Akkuzustand (Kapazität, Ladezyklen) für Mac, iPhone und iPad; Verlauf als CSV exportieren; AirPods im Verlauf links und rechts getrennt; Menüleiste zeigt wahlweise das Gerät mit dem niedrigsten Akkustand |
 | 1.8.13 | `morpheusbattery --version` zeigt die Version der App; „WLAN-Verbindungen erlauben“ am iPhone wird nur noch bei Bedarf eingeschaltet statt bei jeder Abfrage |
 | 1.8.12 | Sparsamere Gerätesuche: Bluetooth LE funkt alle 29 Sekunden nur noch 5 statt 15 Sekunden, Bluetooth-Mäuse und -Tastaturen lesen jede Minute nur die letzten Minuten des Systemprotokolls |
@@ -37,6 +38,7 @@ Detailed notes for every version are in the [GitHub releases](https://github.com
 
 | Version | What's new |
 |---|---|
+| 1.9.1 | Pinned devices show their own icon again after the Mac wakes up instead of the Bluetooth icon; fixed possible crashes after waking up |
 | 1.9.0 | Shortcuts and Siri; "Charge Soon" reminder from the estimate; "Not seen for a while" reminder; battery health (capacity, charge cycles) for Mac, iPhone and iPad; export the history as CSV; AirPods left and right separate in the history; the menu bar can show the device with the lowest battery |
 | 1.8.13 | `morpheusbattery --version` shows the app version; "Allow Wi-Fi connections" on the iPhone is only switched on when needed instead of on every query |
 | 1.8.12 | More efficient device search: Bluetooth LE scans 5 instead of 15 seconds every 29 seconds; Bluetooth mice and keyboards read only the last few minutes of the system log each minute |
