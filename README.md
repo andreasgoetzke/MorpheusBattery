@@ -36,7 +36,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Seit 1.8.0:** Die Aufzeichnung beginnt mit Version 1.8.0. Nach dem Update füllt sich das Diagramm also erst in den folgenden Stunden und Tagen.
 
-**Zuletzt neu in 1.9.1:** Angeheftete Geräte zeigen nach dem Aufwachen des Macs wieder ihr eigenes Symbol statt des Bluetooth-Symbols; mögliche Abstürze nach dem Aufwachen behoben. Alle Versionen stehen im [Änderungsprotokoll](CHANGELOG.md#deutsch).
+**Zuletzt neu in 1.9.2:** Weitere Absicherung gegen Abstürze, wenn sich nach dem Aufwachen mehrere Bluetooth-Geräte gleichzeitig verbinden. Alle Versionen stehen im [Änderungsprotokoll](CHANGELOG.md#deutsch).
 
 ## Was MorpheusBattery kann
 
@@ -220,7 +220,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **Since 1.8.0:** recording started with version 1.8.0, so after updating, the chart fills up over the following hours and days.
 
-**Latest in 1.9.1:** Pinned devices show their own icon again after the Mac wakes up instead of the Bluetooth icon; fixed possible crashes after waking up. All versions are listed in the [changelog](CHANGELOG.md#english).
+**Latest in 1.9.2:** Further protection against crashes when several Bluetooth devices reconnect at the same time after waking up. All versions are listed in the [changelog](CHANGELOG.md#english).
 
 ## What MorpheusBattery does
 
