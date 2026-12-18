@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.9.1</title>
+            <pubDate>Fri, 18 Dec 2026 19:21:47 +0100</pubDate>
+            <sparkle:version>200</sparkle:version>
+            <sparkle:shortVersionString>1.9.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Angeheftete Geräte zeigen nach dem Aufwachen des Macs wieder ihr eigenes Symbol statt des Bluetooth-Symbols</li>
+                <li>Mögliche Abstürze nach dem Aufwachen behoben</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.9.1/MorpheusBattery-1.9.1.zip" sparkle:edSignature="5nhRGqoyYkcKbspKxeu1PPyyt98u8UU+dexGLMt6HhvagIOLfXd9pUzxp96C4xfvV1zuKVMBrlCJg2ri3n5qAg==" length="11974889" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.9.0</title>
             <pubDate>Sun, 13 Dec 2026 14:03:44 +0100</pubDate>
             <sparkle:version>199</sparkle:version>
