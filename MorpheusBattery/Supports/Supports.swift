@@ -50,16 +50,16 @@ class LogReader {
         lock.unlock()
 
         let args: [String]
+        var env = ["START_TS": ""]
         if let start = computeStart(trigger) {
-            setenv("START_TS", start, 1)
+            env["START_TS"] = start
             args = ["\(Bundle.main.resourcePath!)/logReader.sh", "mac", "10m"]
         } else {
-            unsetenv("START_TS")
             let win = (trigger == .bootstrap) ? "20m" : (trigger == .wake ? "3m" : "2m")
             args = ["\(Bundle.main.resourcePath!)/logReader.sh", "mac", win]
         }
 
-        let out = process(path: "/bin/bash", arguments: args, timeout: 5)
+        let out = process(path: "/bin/bash", arguments: args, timeout: 5, environment: env)
         parseAndUpdate(output: out)
         advanceLastTS()
 
@@ -149,10 +149,15 @@ extension Data {
     }
 }
 
-public func process(path: String, arguments: [String], timeout: Int = 0) -> String? {
+public func process(path: String, arguments: [String], timeout: Int = 0, environment: [String: String]? = nil) -> String? {
     let task = Process()
     task.launchPath = path
     task.arguments = arguments
+    // Zusätzliche Umgebungsvariablen nur für diesen Aufruf; setenv() während andere Threads Programme starten,
+    // kann den Speicher beschädigen
+    if let environment = environment {
+        task.environment = ProcessInfo.processInfo.environment.merging(environment) { _, new in new }
+    }
     task.standardError = FileHandle.nullDevice
 
     let outputPipe = Pipe()

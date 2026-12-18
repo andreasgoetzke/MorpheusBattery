@@ -326,6 +326,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
     }
     
+    private let btConnectQueue = DispatchQueue(label: "de.morpheusbattery.btconnect", qos: .utility)
+
     @objc func deviceIsConnected(notification: IOBluetoothUserNotification, fromDevice device: IOBluetoothDevice) {
         if readBTHID {
             let now = Date()
@@ -333,7 +335,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 if let name = device.name, let macAdd = device.addressString {
                     if MorpheusBatteryModel.checkIfBlocked(name: name) { return }
                         print("ℹ️ \(name) (\(macAdd)) connected")
-                        DispatchQueue.global(qos: .background).async {
+                        // Nacheinander statt parallel: Nach dem Aufwachen verbinden sich oft mehrere Geräte zugleich
+                        btConnectQueue.async {
                             usleep(2500000)
                             if !device.isAppleDevice {
                                 SPBluetoothDataModel.shared.refeshData { _ in
