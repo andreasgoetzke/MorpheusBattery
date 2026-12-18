@@ -3,6 +3,19 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.9.2</title>
+            <pubDate>Fri, 18 Dec 2026 19:32:10 +0100</pubDate>
+            <sparkle:version>201</sparkle:version>
+            <sparkle:shortVersionString>1.9.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Weitere Absicherung gegen Abstürze, wenn sich nach dem Aufwachen mehrere Bluetooth-Geräte gleichzeitig verbinden</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.9.2/MorpheusBattery-1.9.2.zip" sparkle:edSignature="sTX6blpNApticeSCGyErkoj70f6Uug5lxTj1+o7LrvBnHYS/8MZZXjxmSr5o3/btdZ/q9MMHNQapWMHE2XK8BA==" length="11985103" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.9.1</title>
             <pubDate>Fri, 18 Dec 2026 19:21:47 +0100</pubDate>
             <sparkle:version>200</sparkle:version>
