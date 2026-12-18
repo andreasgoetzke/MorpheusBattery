@@ -10,7 +10,14 @@ import IOBluetooth
 
 class SPBluetoothDataModel {
     static var shared: SPBluetoothDataModel = SPBluetoothDataModel()
-    var data: String = "{}"
+    /// Wird von mehreren Threads gelesen und geschrieben (Bluetooth-Verbindungen, Aufwachen, Suchläufe);
+    /// ungeschützte gleichzeitige Zugriffe auf einen String können die App beenden.
+    private let lock = NSLock()
+    private var _data: String = "{}"
+    var data: String {
+        get { lock.lock(); defer { lock.unlock() }; return _data }
+        set { lock.lock(); _data = newValue; lock.unlock() }
+    }
     
     func refeshData(completion: (String) -> Void, error: (() -> Void)? = nil) {
         if let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) {

@@ -315,6 +315,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     }
     
     @objc func onDisplayWake() {
+        // Bluetooth-Liste von macOS neu einlesen: Die vor dem Ruhezustand gelesene kennt frisch verbundene Geräte nicht
+        DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + 8) { SPBluetoothDataModel.shared.refeshData { _ in } }
         // Logitech-Geräte melden sich nach dem Aufwachen erst wieder beim Empfänger an
         DispatchQueue.main.asyncAfter(deadline: .now() + 10) { LogitechBattery.shared.scanDevices() }
         if readBTHID {
@@ -442,6 +444,16 @@ final class PinnedItemMenu: NSObject {
     }
 }
 
+/// Zuletzt gesetztes Symbol je angeheftetem Gerät
+var pinnedIcons: [String: String] = [:]
+
+private func pinnedImage(_ icon: String) -> NSImage? {
+    guard let image = NSImage(named: icon) ?? NSImage(named: "questionmark.circle.fill") else { return nil }
+    let resized = image.resized(to: NSSize(width: 17, height: 17))
+    resized.isTemplate = true
+    return resized
+}
+
 func refeshPinnedBar(unpin: String? = nil) {
     var pinnedList = (ud.object(forKey: "pinnedList") as? [String]) ?? []
     if let unpin = unpin { pinnedList.removeAll(where: { $0 == unpin }) }
@@ -458,15 +470,19 @@ func refeshPinnedBar(unpin: String? = nil) {
     let pinnedDevices = allDevices.filter({ pinnedList.contains($0.deviceName) })
     let deviceNames = pinnedDevices.map({ $0.deviceName })
     for device in pinnedDevices {
+        let icon = getDeviceIcon(device)
         if let index = pinnedItems.firstIndex(where: { $0.button?.toolTip == device.deviceName }) {
             pinnedItems[index].button?.title = "\(device.batteryLevel)\(device.isCharging != 0  ? "⚡︎" : "%")"
+            // Symbol nachziehen, wenn sich der Gerätetyp geändert hat (z. B. nach dem Aufwachen erst „Bluetooth“)
+            if pinnedIcons[device.deviceName] != icon, let button = pinnedItems[index].button {
+                button.image = pinnedImage(icon)
+                pinnedIcons[device.deviceName] = icon
+            }
         } else {
             let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
             if let button = statusItem.button {
-                let icon = getDeviceIcon(device)
-                let image = NSImage(named: icon)!.resized(to: NSSize(width: 17, height: 17))
-                image.isTemplate = true
-                button.image = image
+                button.image = pinnedImage(icon)
+                pinnedIcons[device.deviceName] = icon
                 button.title = "\(device.batteryLevel)\(device.isCharging != 0  ? "⚡︎" : "%")"
                 button.toolTip = device.deviceName
                 button.target = PinnedItemMenu.shared

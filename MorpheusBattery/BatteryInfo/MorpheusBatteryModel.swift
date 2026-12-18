@@ -70,6 +70,14 @@ class MorpheusBatteryModel {
     static func updateDevice(_ device: Device) {
         devicesLock.lock(); defer { devicesLock.unlock() }
         if let index = devices.firstIndex(where: { $0.deviceName == device.deviceName }) {
+            var device = device
+            // Nach dem Aufwachen meldet sich ein Gerät oft wieder, bevor macOS seinen Typ kennt („general_bt“).
+            // Den bekannten Typ behalten, sonst erscheint es mit dem allgemeinen Bluetooth-Symbol.
+            let old = devices[index]
+            if device.deviceType == "general_bt" && old.deviceType != "general_bt" {
+                device.deviceType = old.deviceType
+                if device.deviceModel == nil { device.deviceModel = old.deviceModel }
+            }
             devices[index] = device
         } else {
             devices.append(device)

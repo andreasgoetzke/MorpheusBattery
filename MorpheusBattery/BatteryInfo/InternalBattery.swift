@@ -106,7 +106,8 @@ class InternalFinder {
 
         for ps in sources {
             // Fetch the information for a given power source out of our snapshot
-            let info = IOPSGetPowerSourceDescription(snapshot, ps).takeUnretainedValue() as! Dictionary<String, Any>
+            guard let desc = IOPSGetPowerSourceDescription(snapshot, ps),
+                  let info = desc.takeUnretainedValue() as? Dictionary<String, Any> else { continue }
 
             // Pull out the name and capacity
             battery.name = info[kIOPSNameKey] as? String
@@ -177,7 +178,8 @@ class InternalFinder {
 
     fileprivate func getTemperature() -> Double? {
         if let value = IORegistryEntryCreateCFProperty(self.serviceInternal, "Temperature" as CFString, kCFAllocatorDefault, 0) {
-            return value.takeRetainedValue() as! Double / 100.0
+            guard let t = value.takeRetainedValue() as? Double else { return nil }
+            return t / 100.0
         }
 
         return nil
@@ -201,7 +203,7 @@ class InternalFinder {
 
     fileprivate func getManufactureDate() -> Date? {
         if let value = IORegistryEntryCreateCFProperty(self.serviceInternal, "ManufactureDate" as CFString, kCFAllocatorDefault, 0) {
-            let date = value.takeRetainedValue() as! Int
+            guard let date = value.takeRetainedValue() as? Int else { return nil }
 
             let day = date & 31
             let month = (date >> 5) & 15
