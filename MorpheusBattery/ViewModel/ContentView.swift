@@ -197,7 +197,8 @@ struct MultiBatteryView: View {
         .onReceive(nearCastTimer) {_ in
             if nearCast && ncGroupID != ""{
                 var allDevices = MorpheusBatteryModel.getAll()
-                allDevices.insert(ib2ab(InternalBattery.status), at: 0)
+                // Ausgeblendete Geräte teilt Nearcast nicht – auch diesen Mac nicht
+                if !thisMacHidden() { allDevices.insert(ib2ab(InternalBattery.status), at: 0) }
                 do {
                     let jsonData = try JSONEncoder().encode(allDevices)
                     guard let jsonString = String(data: jsonData, encoding: .utf8) else { return }

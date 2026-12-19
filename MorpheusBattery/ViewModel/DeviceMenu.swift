@@ -24,7 +24,7 @@ let mobileTypes: Set<String> = ["iPhone", "iPad", "iPod", "Watch", "RealityDevic
 func deviceGroups(includeRemote: Bool = true) -> [DeviceGroup] {
     var groups = [DeviceGroup]()
     let ibStatus = InternalBattery.status
-    if ibStatus.hasBattery {
+    if ibStatus.hasBattery && !thisMacHidden() {
         groups.append(DeviceGroup(title: "This Mac".local, devices: [ib2ab(ibStatus)], isRemote: false))
     }
     let local = MorpheusBatteryModel.getAll()
@@ -287,7 +287,7 @@ final class DeviceMenuController: NSObject, NSMenuDelegate {
             submenu.addItem(pinItem)
         }
         submenu.addItem(ActionMenuItem(title: "Copy Device Name".local) { copyToClipboard(d.deviceName) })
-        if !remote && d.deviceID != "@MacInternalBattery" {
+        if !remote {
             submenu.addItem(.separator())
             submenu.addItem(ActionMenuItem(title: "Hide From List".local) { DeviceActions.hide(d) })
         }

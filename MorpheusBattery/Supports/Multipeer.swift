@@ -36,7 +36,7 @@ class MultipeerService: ObservableObject {
                 switch message.command {
                 case "resend":
                     var allDevices = MorpheusBatteryModel.getAll()
-                    allDevices.insert(ib2ab(InternalBattery.status), at: 0)
+                    if !thisMacHidden() { allDevices.insert(ib2ab(InternalBattery.status), at: 0) }
                     do {
                         let jsonData = try JSONEncoder().encode(allDevices)
                         guard let jsonString = String(data: jsonData, encoding: .utf8) else { return }

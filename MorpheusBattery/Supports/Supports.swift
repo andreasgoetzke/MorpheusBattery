@@ -309,6 +309,13 @@ func ib2ab(_ ib: iBattery) -> Device {
     return Device(hasBattery: ib.hasBattery, deviceID: "@MacInternalBattery", deviceType: machineType, deviceName: deviceName, deviceModel: macID, batteryLevel: ib.batteryLevel, isCharging: ib.isCharging ? 1 : 0, isCharged: ib.isCharged, acPowered: ib.acPowered, lowPower: ib.lowPower, lastUpdate: Double(Date().timeIntervalSince1970))
 }
 
+/// Hat der Nutzer diesen Mac per „Aus der Liste ausblenden“ aus Menü und Widgets genommen?
+/// Gleiche Ausblende-Liste wie bei allen Geräten (nach Namen), zurückholen unter „Ausgeblendete Geräte“.
+func thisMacHidden() -> Bool {
+    let name = ud.string(forKey: "deviceName") ?? "Mac"
+    return ((ud.object(forKey: "blackList") as? [String]) ?? []).contains(name)
+}
+
 func sliceList(data: [Device], length: Int, count: Int) -> [Device] {
     let totalLength = length * count
     if totalLength <= data.count { return Array(data[totalLength-length..<totalLength]) }

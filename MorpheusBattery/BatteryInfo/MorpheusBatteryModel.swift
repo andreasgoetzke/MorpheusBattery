@@ -152,7 +152,7 @@ class MorpheusBatteryModel {
         
         var devices = getAll(reverse: revList)
         let ibStatus = InternalBattery.status
-        if ibStatus.hasBattery { devices.insert(ib2ab(ibStatus), at: 0) }
+        if ibStatus.hasBattery && !thisMacHidden() { devices.insert(ib2ab(ibStatus), at: 0) }
         do {
             let jsonData = try JSONEncoder().encode(devices)
             // Atomar: Das Widget liest die Datei jederzeit und soll nie eine halb geschriebene sehen
