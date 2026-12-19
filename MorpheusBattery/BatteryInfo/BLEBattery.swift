@@ -98,6 +98,12 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     var otherAppleDevices: [String] = []
     var bleDevicesLevel: [String:UInt8] = [:]
     var bleDevicesVendor: [String:String] = [:]
+    /// Geräte ohne Akkustand (kein Merkmal 2A19). Sie werden bis zum Beenden der App nicht mehr verbunden,
+    /// sonst verbindet sich MorpheusBattery bei jedem Suchlauf neu mit ihnen.
+    var noBatteryPeripherals: Set<UUID> = []
+    /// Je Gerät: wie viele Dienste (180F/180A) noch auf ihre Merkmale warten, ob 2A19 dabei war, ob ein Fehler kam
+    var pendingServices: [UUID: (remaining: Int, hasBattery: Bool, failed: Bool)] = [:]
+    private let batteryServiceUUIDs = [CBUUID(string: "180F"), CBUUID(string: "180A")]
     var scanTimer: Timer?
     
     override init() {
@@ -142,7 +148,8 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         peripheral.delegate = self
-        peripheral.discoverServices(nil)
+        // Nur Akku (180F) und Geräteinformation (180A) – die übrigen Dienste braucht MorpheusBattery nicht
+        peripheral.discoverServices(batteryServiceUUIDs)
     }
     
     func centralManager(_ central: CBCentralManager, didDiscover peripheral: CBPeripheral, advertisementData: [String : Any], rssi RSSI: NSNumber) {
@@ -153,7 +160,7 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
             if let data = advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data, data.count > 0 {
                 if data[0] != 76 {
                     //获取非Apple的普通BLE设备数据
-                    if readBLEDevice {
+                    if readBLEDevice && !noBatteryPeripherals.contains(peripheral.identifier) {
                         if let device = MorpheusBatteryModel.getByName(deviceName) {
                             if now - device.lastUpdate > Double(60 * updateInterval) { get = true } } else { get = true }
                     }
@@ -182,32 +189,59 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     /// Verbindung trennen: Akkustand und Modell sind dann gelesen. Offen gelassene Verbindungen kosten
     /// das Gerät Akku, und die Liste wuchs bei jedem Abruf.
     private func finish(_ peripheral: CBPeripheral) {
+        pendingServices[peripheral.identifier] = nil
         guard let index = peripherals.firstIndex(of: peripheral) else { return }
         peripherals.remove(at: index)
         centralManager.cancelPeripheralConnection(peripheral)
     }
 
+    /// Alle Dienste eines Geräts sind abgefragt. Ohne Akkustand gleich trennen und vormerken,
+    /// sonst kurz warten, bis die Antworten auf readValue da sind (kommen asynchron).
+    private func doneDiscovering(_ peripheral: CBPeripheral, hasBattery: Bool, failed: Bool) {
+        pendingServices[peripheral.identifier] = nil
+        if hasBattery {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.finish(peripheral) }
+        } else {
+            // Bei einem Fehler war die Liste vielleicht unvollständig: dann nicht vormerken
+            if !failed { noBatteryPeripherals.insert(peripheral.identifier) }
+            finish(peripheral)
+        }
+    }
+
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
+        pendingServices[peripheral.identifier] = nil
         if let index = peripherals.firstIndex(of: peripheral) { peripherals.remove(at: index) }
     }
     
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        guard let services = peripheral.services else { return }
+        let services = (peripheral.services ?? []).filter { batteryServiceUUIDs.contains($0.uuid) }
+        if services.isEmpty {
+            doneDiscovering(peripheral, hasBattery: false, failed: error != nil)
+            return
+        }
+        pendingServices[peripheral.identifier] = (services.count, false, error != nil)
         for service in services {
             peripheral.discoverCharacteristics(nil, for: service)
         }
     }
     
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
-        guard let characteristics = service.characteristics else { return }
-        if service.uuid == CBUUID(string: "180F") || service.uuid == CBUUID(string: "180A") {
-            for characteristic in characteristics {
+        var hasBattery = false
+        if batteryServiceUUIDs.contains(service.uuid) {
+            for characteristic in service.characteristics ?? [] {
+                if characteristic.uuid == CBUUID(string: "2A19") { hasBattery = true }
                 if characteristic.uuid == CBUUID(string: "2A19") || characteristic.uuid == CBUUID(string: "2A24") || characteristic.uuid == CBUUID(string: "2A29") {
                     peripheral.readValue(for: characteristic)
                 }
             }
         }
-
+        let id = peripheral.identifier
+        guard var state = pendingServices[id] else { return }
+        state.remaining -= 1
+        state.hasBattery = state.hasBattery || hasBattery
+        state.failed = state.failed || error != nil
+        pendingServices[id] = state
+        if state.remaining <= 0 { doneDiscovering(peripheral, hasBattery: state.hasBattery, failed: state.failed) }
     }
     
     //电量信息

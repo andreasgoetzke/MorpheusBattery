@@ -65,7 +65,8 @@ class InternalBattery {
 }
 
 class InternalFinder {
-    private var serviceInternal: io_connect_t = 0 // io_object_t
+    // Dienstobjekt von IOServiceGetMatchingService, keine Verbindung aus IOServiceOpen
+    private var serviceInternal: io_service_t = 0
 
     public init() { }
 
@@ -78,7 +79,8 @@ class InternalFinder {
     }
 
     fileprivate func close() {
-        IOServiceClose(self.serviceInternal)
+        // Kein IOServiceClose: Auf ein Dienstobjekt angewandt schreibt der Kernel bei jedem Aufruf
+        // eine EXC_GUARD-Meldung ins Systemprotokoll (auf MacBooks einmal pro Sekunde).
         IOObjectRelease(self.serviceInternal)
 
         self.serviceInternal = 0
