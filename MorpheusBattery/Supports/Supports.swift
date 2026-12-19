@@ -452,9 +452,10 @@ func getHeadphoneModel(_ model: String) -> String {
         return "Airpods"
     case "200e":
         return "Airpods Pro"
-    case "200a", "201f":
+    case "200a", "201f", "202d":
         ///200a: Lightning
         ///201f: USB-C
+        ///202d: AirPods Max 2 (Device1,8237)
         return "Airpods Max"
     case "200f":
         return "Airpods 2"
@@ -468,6 +469,9 @@ func getHeadphoneModel(_ model: String) -> String {
         ///2014: Lightning Case
         ///2024: USB-C Case
         return "Airpods Pro 2"
+    case "2027", "2028":
+        ///Device1,8231 / Device1,8232
+        return "Airpods Pro 3"
     case "2003":
         return "PowerBeats 3"
     case "200d":
@@ -561,7 +565,7 @@ func getDeviceIcon(_ d: Device) -> String {
                 return "airpod3.right"
             case "Airpods 4":
                 return "airpod4.right"
-            case "Airpods Pro 2":
+            case "Airpods Pro 2", "Airpods Pro 3":
                 return "airpodpro.right"
             case "PowerBeats 3":
                 return "beats.powerbeats3.right"
@@ -607,7 +611,7 @@ func getDeviceIcon(_ d: Device) -> String {
                 return "airpod3.left"
             case "Airpods 4":
                 return "airpod4.left"
-            case "Airpods Pro 2":
+            case "Airpods Pro 2", "Airpods Pro 3":
                 return "airpodpro.left"
             case "PowerBeats 3":
                 return "beats.powerbeats3.left"
@@ -653,7 +657,7 @@ func getDeviceIcon(_ d: Device) -> String {
                 return "airpods3"
             case "Airpods 4":
                 return "airpods4"
-            case "Airpods Pro 2":
+            case "Airpods Pro 2", "Airpods Pro 3":
                 return "airpodspro"
             case "PowerBeats 3":
                 return "beats.powerbeats3"
@@ -699,7 +703,7 @@ func getDeviceIcon(_ d: Device) -> String {
                 return "airpods3.case.fill"
             case "Airpods 4":
                 return "airpods4.case.fill"
-            case "Airpods Pro 2":
+            case "Airpods Pro 2", "Airpods Pro 3":
                 return "airpodspro.case.fill"
             case "PowerBeats 3":
                 return "beats.powerbeatspro.case.fill"
