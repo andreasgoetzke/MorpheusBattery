@@ -3,6 +3,23 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.10.0</title>
+            <pubDate>Sat, 19 Dec 2026 19:34:14 +0100</pubDate>
+            <sparkle:version>202</sparkle:version>
+            <sparkle:shortVersionString>1.10.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Akkustand von Bluetooth-Mäusen und -Tastaturen anderer Hersteller (z. B. Mi Mouse, Keychron) unter neueren macOS-Versionen</li>
+                <li>AirPods Max 2 und AirPods Pro 3 werden erkannt</li>
+                <li>„Dieser Mac“ lässt sich aus der Liste ausblenden</li>
+                <li>Die Suche nach iPhone und iPad per Bluetooth verbindet sich nur noch mit eigenen Geräten</li>
+                <li>Sparsamere Abfrage von Bluetooth-Geräten, keine Fehlermeldungen mehr im Systemprotokoll von MacBooks, Symbol für das MacBook Neo</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.10.0/MorpheusBattery-1.10.0.zip" sparkle:edSignature="x7vErNWIKpRn1TMFQ67OFP7GTASCISI3eaAuPhUz1QMOl9vyag783spygUTSN6qGmZ7NCYw1V4gCF6T8vzZ3BQ==" length="12009050" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.9.2</title>
             <pubDate>Fri, 18 Dec 2026 19:32:10 +0100</pubDate>
             <sparkle:version>201</sparkle:version>
