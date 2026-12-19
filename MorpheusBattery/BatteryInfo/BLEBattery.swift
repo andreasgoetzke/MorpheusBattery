@@ -98,6 +98,8 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
     var otherAppleDevices: [String] = []
     var bleDevicesLevel: [String:UInt8] = [:]
     var bleDevicesVendor: [String:String] = [:]
+    /// Modell (2A24) bis der Hersteller (2A29) da ist – beide kommen in beliebiger Reihenfolge an
+    var bleDevicesModel: [String:String] = [:]
     /// Geräte ohne Akkustand (kein Merkmal 2A19). Sie werden bis zum Beenden der App nicht mehr verbunden,
     /// sonst verbindet sich MorpheusBattery bei jedem Suchlauf neu mit ihnen.
     var noBatteryPeripherals: Set<UUID> = []
@@ -272,18 +274,9 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
         
         //设备型号
         if characteristic.uuid == CBUUID(string: "2A24") {
-            if let data = characteristic.value, let model = data.ascii(), let deviceName = peripheral.name, let vendor = bleDevicesVendor[deviceName] {
-                if vendor == "Apple Inc." && model.contains("Watch") { otherAppleDevices.append(deviceName); return }
-                if var device = MorpheusBatteryModel.getByName(deviceName), device.deviceModel != model{
-                    if vendor == "Apple Inc." {
-                        device.deviceType = model.replacingOccurrences(of: ",", with: "").replacingOccurrences(of: "\\d", with: "", options: .regularExpression, range: nil)
-                        device.deviceModel = model
-                    } else {
-                        device.deviceType = getType(deviceName)
-                    }
-                    device.lastUpdate = Date().timeIntervalSince1970
-                    MorpheusBatteryModel.updateDevice(device)
-                }
+            if let data = characteristic.value, let model = data.ascii(), let deviceName = peripheral.name {
+                bleDevicesModel[deviceName] = model
+                applyModel(deviceName)
             }
         }
         
@@ -291,8 +284,30 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
         if characteristic.uuid == CBUUID(string: "2A29") {
             if let deviceName = peripheral.name {
                 //Apple = Apple Inc.
-                if let data = characteristic.value, let vendor = data.ascii() { bleDevicesVendor[deviceName] = vendor }
+                if let data = characteristic.value, let vendor = data.ascii() {
+                    bleDevicesVendor[deviceName] = vendor
+                    applyModel(deviceName)
+                }
             }
+        }
+    }
+
+    /// Gerätetyp und Modell setzen, sobald Modell und Hersteller beide bekannt sind
+    private func applyModel(_ deviceName: String) {
+        guard let model = bleDevicesModel[deviceName], let vendor = bleDevicesVendor[deviceName] else { return }
+        if vendor == "Apple Inc." && model.contains("Watch") {
+            if !otherAppleDevices.contains(deviceName) { otherAppleDevices.append(deviceName) }
+            return
+        }
+        if var device = MorpheusBatteryModel.getByName(deviceName), device.deviceModel != model {
+            if vendor == "Apple Inc." {
+                device.deviceType = model.replacingOccurrences(of: ",", with: "").replacingOccurrences(of: "\\d", with: "", options: .regularExpression, range: nil)
+                device.deviceModel = model
+            } else {
+                device.deviceType = getType(deviceName)
+            }
+            device.lastUpdate = Date().timeIntervalSince1970
+            MorpheusBatteryModel.updateDevice(device)
         }
     }
     

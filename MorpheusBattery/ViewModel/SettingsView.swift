@@ -191,9 +191,16 @@ struct DevicesView: View {
                     Text("Discover iOS devices via Network")
                     Text("Your iPhone and iPad must trust this Mac.")
                 }
+                .onChange(of: readIDevice) { newValue in
+                    // Nicht bis zum nächsten Suchlauf warten
+                    if newValue { IDeviceBattery.shared.scanDevices() }
+                }
                 Toggle(isOn: $ideviceOverBLE) {
                     Text("Discover iOS devices via Bluetooth")
                     Text("Only iPhone and iPad with cellular.")
+                }
+                .onChange(of: ideviceOverBLE) { newValue in
+                    if newValue { bleBattery.scan(longScan: true) }
                 }
                 Toggle(isOn: $readBTDevice) {
                     Text("Discover BT and BLE devices")
