@@ -335,10 +335,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 if let name = device.name, let macAdd = device.addressString {
                     if MorpheusBatteryModel.checkIfBlocked(name: name) { return }
                         print("ℹ️ \(name) (\(macAdd)) connected")
+                        // IOBluetoothDevice ist nicht threadsicher: hier auf dem aufrufenden Thread lesen und nur
+                        // das Ergebnis mitnehmen, damit das Gerät nicht im Hintergrund freigegeben wird
+                        let isAppleDevice = device.isAppleDevice
                         // Nacheinander statt parallel: Nach dem Aufwachen verbinden sich oft mehrere Geräte zugleich
                         btConnectQueue.async {
                             usleep(2500000)
-                            if !device.isAppleDevice {
+                            if !isAppleDevice {
                                 SPBluetoothDataModel.shared.refeshData { _ in
                                     LogReader.shared.run(.connect)
                                     MagicBattery.shared.getIOBTBattery()
