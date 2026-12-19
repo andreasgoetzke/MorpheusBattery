@@ -725,7 +725,8 @@ func getDeviceIcon(_ d: Device) -> String {
         return "airpodspro.case.fill"
     case "mac", "applevirtualmachine1":
         return "display"
-    case "macbook", "macbookpro", "macbookair":
+    // Alle MacBook-Reihen (Pro, Air, Neo und künftige): system_profiler liefert z. B. „MacBook Neo“ → „macbookneo“
+    case let type where type.hasPrefix("macbook"):
         if let icon = macBookList[macID] { return icon }
         return "macbook"
     case "macmini":
