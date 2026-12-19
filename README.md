@@ -18,7 +18,7 @@ Ein Fork von <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> vo
 
 ## Neu in 1.8: Akku-Verlauf
 
-MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als Diagramm, wahlweise für 24 Stunden, 7 oder 30 Tage. Ladephasen sind grün hinterlegt, und mit der Maus liest du jeden Wert mit Uhrzeit ab. Aus der aktuellen Entladephase schätzt die App, wie lange der Akku noch reicht: beim iPhone in Stunden, bei Maus und Tastatur oft in Wochen.
+MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als Diagramm, wahlweise für 24 Stunden, 7 oder 30 Tage. Ladephasen sind grün hinterlegt und mit der Maus liest du jeden Wert mit Uhrzeit ab. Aus der aktuellen Entladephase schätzt die App, wie lange der Akku noch reicht: beim iPhone in Stunden, bei Maus und Tastatur oft in Wochen.
 
 <p align="center">
 <img src="./img/history-week.png" width="440" alt="Akku-Verlauf des iPhone über 7 Tage: tägliche Ladephasen grün hinterlegt, eine Nacht im Ruhezustand als graues Band, lädt gerade" />
@@ -111,6 +111,8 @@ Die Eingabeüberwachung verlangt macOS für jedes Programm, das eine Tastatur ö
 
 **Mein iPhone oder iPad fehlt.**
 Prüfe, ob das Gerät diesem Mac vertraut und im selben Netzwerk ist (siehe oben). iPhone und iPad mit Mobilfunk lassen sich zusätzlich per Bluetooth finden: Dafür unter Einstellungen › Geräte „iPhone und iPad per Bluetooth suchen“ einschalten.
+
+In Netzen von Universitäten, Firmen oder Hotels sehen sich die Geräte oft nicht, weil das Netz sie voneinander abschottet. Dort erscheinen iPhone, iPad und Apple Watch nur, solange das iPhone oder iPad per Kabel am Mac hängt. Die Apple Watch selbst lässt sich nicht über ihr Ladekabel verbinden; ihr Akkustand kommt immer über das gekoppelte iPhone.
 
 **Ein Gerät zeigt „Vor 12 Min. aktualisiert“.**
 Der letzte Wert ist mindestens zehn Minuten alt. Das Gerät ist dann meist ausgeschaltet, schläft oder ist außer Reichweite.
@@ -290,6 +292,8 @@ macOS requires Input Monitoring for any app that opens a keyboard. MorpheusBatte
 
 **My iPhone or iPad is missing.**
 Check that the device trusts this Mac and is on the same network (see above). iPhone and iPad with cellular can also be found via Bluetooth: turn on "Discover iOS devices via Bluetooth" under Settings › Devices.
+
+In university, company or hotel networks the devices often can't see each other because the network isolates them. There, iPhone, iPad and Apple Watch only appear while the iPhone or iPad is connected to the Mac with a cable. The Apple Watch itself can't connect through its charging cable; its battery level always comes through the paired iPhone.
 
 **A device shows "Updated 12 min ago".**
 The last value is at least ten minutes old. The device is usually switched off, asleep or out of range.
