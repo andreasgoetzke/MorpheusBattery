@@ -169,7 +169,9 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 } else {
                     if data.count > 2 {
                         //获取ios个人热点广播数据
-                        if [16, 12].contains(data[2]) && !otherAppleDevices.contains(deviceName) && ideviceOverBLE {
+                        // Nur eigene Geräte: Jedes iPhone in der Nähe sendet dieses Signal, und eine Verbindung
+                        // zu einem fremden iPhone lässt dort immer wieder ein Fenster mit Bestätigungscode erscheinen
+                        if [16, 12].contains(data[2]) && !otherAppleDevices.contains(deviceName) && ideviceOverBLE && isOwnDevice(deviceName) {
                             if let device = MorpheusBatteryModel.getByName(deviceName), let _ = device.deviceModel { if now - device.lastUpdate > Double(60 * updateInterval) { get = true } } else { get = true }
                         }
                         //获取Airpods合盖状态消息
@@ -290,6 +292,12 @@ class BLEBattery: NSObject, CBCentralManagerDelegate, CBPeripheralDelegate {
                 }
             }
         }
+    }
+
+    /// Gehört das Gerät zu diesem Mac? Es ist hier per Bluetooth gekoppelt oder vertraut dem Mac (Netzwerk-Suche).
+    private func isOwnDevice(_ name: String) -> Bool {
+        let key = name.bluetoothNameKey
+        return SPBluetoothDataModel.shared.knownNames.contains(key) || IDeviceBattery.shared.trustedNames.contains(key)
     }
 
     /// Gerätetyp und Modell setzen, sobald Modell und Hersteller beide bekannt sind

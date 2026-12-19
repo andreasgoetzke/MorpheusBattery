@@ -14,9 +14,32 @@ class SPBluetoothDataModel {
     /// ungeschützte gleichzeitige Zugriffe auf einen String können die App beenden.
     private let lock = NSLock()
     private var _data: String = "{}"
+    private var _knownNames: Set<String> = []
     var data: String {
         get { lock.lock(); defer { lock.unlock() }; return _data }
-        set { lock.lock(); _data = newValue; lock.unlock() }
+        set {
+            let names = Self.deviceNames(in: newValue)
+            lock.lock(); _data = newValue; _knownNames = names; lock.unlock()
+        }
+    }
+
+    /// Namen aller Geräte, die mit diesem Mac per Bluetooth gekoppelt sind (verbunden oder nicht),
+    /// vereinheitlicht mit `bluetoothNameKey`
+    var knownNames: Set<String> {
+        lock.lock(); defer { lock.unlock() }
+        return _knownNames
+    }
+
+    private static func deviceNames(in json: String) -> Set<String> {
+        guard let root = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any],
+              let info = (root["SPBluetoothDataType"] as? [Any])?.first as? [String: Any] else { return [] }
+        var names: Set<String> = []
+        for key in ["device_connected", "device_not_connected"] {
+            for entry in info[key] as? [Any] ?? [] {
+                if let d = entry as? [String: Any] { d.keys.forEach { names.insert($0.bluetoothNameKey) } }
+            }
+        }
+        return names
     }
     
     func refeshData(completion: (String) -> Void, error: (() -> Void)? = nil) {

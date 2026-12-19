@@ -25,6 +25,14 @@ class IDeviceBattery {
     /// sollen sich nicht Threads und Prozesse stapeln.
     private let scanLock = NSLock()
 
+    /// Namen der iPhones/iPads, die diesem Mac vertrauen (über libimobiledevice gefunden)
+    private let namesLock = NSLock()
+    private var _trustedNames: Set<String> = []
+    var trustedNames: Set<String> {
+        namesLock.lock(); defer { namesLock.unlock() }
+        return _trustedNames
+    }
+
     @objc func scanDevices() {
         guard readIDevice else { return }
         Thread.detachNewThread {
@@ -126,6 +134,7 @@ class IDeviceBattery {
         let b = batteryInfo.components(separatedBy: .newlines)
         guard let level = Self.value("BatteryCurrentCapacity", in: b).flatMap({ Int($0) }), (0...100).contains(level) else { return }
         let charging = Self.value("BatteryIsCharging", in: b) == "true"
+        namesLock.lock(); _trustedNames.insert(deviceName.bluetoothNameKey); namesLock.unlock()
         MorpheusBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: deviceName, deviceModel: model, batteryLevel: level, isCharging: charging ? 1 : 0, lastUpdate: lastUpdate))
         // Gekoppelte Apple Watches; eine, die gerade nicht antwortet, liefert keine Werte und wird übersprungen
         guard let watchInfo = tool("comptest", [id], timeout: 20) else { return }

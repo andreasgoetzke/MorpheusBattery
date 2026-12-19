@@ -114,7 +114,11 @@ extension String {
     var displayName: String { hasSuffix(caseSuffix) ? String(dropLast(caseSuffix.count)) + caseSuffix.local : self }
     /// Akkustand aus „100%“, „85 %“ oder „100\u{a0}%“ (macOS 27 setzt ein geschütztes Leerzeichen).
     /// Nur ASCII-Ziffern zählen; nil, wenn keine Zahl von 0 bis 100 drinsteht.
-    var percentLevel: Int? {
+    /// Gerätename für Vergleiche: system_profiler schreibt z. B. „Apple\u{a0}Watch“ mit geschütztem Leerzeichen
+    var bluetoothNameKey: String {
+        replacingOccurrences(of: "\u{a0}", with: " ").trimmingCharacters(in: .whitespaces).lowercased()
+    }
+        var percentLevel: Int? {
         guard let value = Int(String(unicodeScalars.filter { ("0"..."9").contains($0) })), (0...100).contains(value) else { return nil }
         return value
     }
