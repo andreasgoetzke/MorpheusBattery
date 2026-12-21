@@ -194,6 +194,33 @@
 		D0A1C0DE0000000000010208 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000010109 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000010209 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010110 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010111 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010112 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010113 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010114 /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010115 /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010116 /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010117 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010118 /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010210 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010211 /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010212 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010213 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010214 /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010215 /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010216 /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010217 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000010218 /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D0A1C0DE000000000002010E /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE000000000002010F /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020110 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020111 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020112 /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020113 /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020114 /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020115 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		D0A1C0DE0000000000020116 /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		D0A1C0DE0000000000020001 /* BatteryIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryIntents.swift; sourceTree = "<group>"; };
 		D0A1C0DE0000000000020100 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "en"; path = "en.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
 		D0A1C0DE0000000000020101 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "de"; path = "de.lproj/AppShortcuts.strings"; sourceTree = "<group>"; };
@@ -520,6 +547,15 @@
 				sv,
 				es,
 				tr,
+				cs,
+				el,
+				fi,
+				hr,
+				hu,
+				ro,
+				sk,
+				sl,
+				bg,
 			);
 			mainGroup = 1841D4422AA6071C0022A1BE;
 			packageReferences = (
@@ -668,6 +704,15 @@
 				D0A1C0DE0000000000010107 /* sv */,
 				D0A1C0DE0000000000010108 /* es */,
 				D0A1C0DE0000000000010109 /* tr */,
+				D0A1C0DE0000000000010110 /* cs */,
+				D0A1C0DE0000000000010111 /* el */,
+				D0A1C0DE0000000000010112 /* fi */,
+				D0A1C0DE0000000000010113 /* hr */,
+				D0A1C0DE0000000000010114 /* hu */,
+				D0A1C0DE0000000000010115 /* ro */,
+				D0A1C0DE0000000000010116 /* sk */,
+				D0A1C0DE0000000000010117 /* sl */,
+				D0A1C0DE0000000000010118 /* bg */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -688,6 +733,15 @@
 				D0A1C0DE0000000000010207 /* sv */,
 				D0A1C0DE0000000000010208 /* es */,
 				D0A1C0DE0000000000010209 /* tr */,
+				D0A1C0DE0000000000010210 /* cs */,
+				D0A1C0DE0000000000010211 /* el */,
+				D0A1C0DE0000000000010212 /* fi */,
+				D0A1C0DE0000000000010213 /* hr */,
+				D0A1C0DE0000000000010214 /* hu */,
+				D0A1C0DE0000000000010215 /* ro */,
+				D0A1C0DE0000000000010216 /* sk */,
+				D0A1C0DE0000000000010217 /* sl */,
+				D0A1C0DE0000000000010218 /* bg */,
 			);
 			name = InfoPlist.strings;
 			path = MorpheusBattery;
@@ -710,6 +764,15 @@
 				D0A1C0DE000000000002010B /* tr */,
 				D0A1C0DE000000000002010C /* zh-Hans */,
 				D0A1C0DE000000000002010D /* zh-Hant */,
+				D0A1C0DE000000000002010E /* cs */,
+				D0A1C0DE000000000002010F /* el */,
+				D0A1C0DE0000000000020110 /* fi */,
+				D0A1C0DE0000000000020111 /* hr */,
+				D0A1C0DE0000000000020112 /* hu */,
+				D0A1C0DE0000000000020113 /* ro */,
+				D0A1C0DE0000000000020114 /* sk */,
+				D0A1C0DE0000000000020115 /* sl */,
+				D0A1C0DE0000000000020116 /* bg */,
 			);
 			name = AppShortcuts.strings;
 			sourceTree = "<group>";

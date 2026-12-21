@@ -1,0 +1,7 @@
+/*
+  InfoPlist.strings
+  MorpheusBattery
+*/
+"NSBluetoothAlwaysUsageDescription" = "MorpheusBattery koristi Bluetooth za očitavanje razine baterije uređaja u blizini.";
+"NSLocalNetworkUsageDescription" = "MorpheusBattery koristi lokalnu mrežu za očitavanje razine baterije vaših uređaja.";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. Temeljeno na AirBattery © 2024–2025 lihaoyun6. Licenca: AGPL-3.0.";

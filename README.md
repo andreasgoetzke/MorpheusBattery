@@ -52,7 +52,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Akku-Verlauf** (neu in 1.8): Diagramm über 24 Stunden, 7 oder 30 Tage, mit Ladephasen und geschätzter Restlaufzeit („Reicht noch etwa 5 Tage“). Doppelklick auf ein Gerät im Fenster „Geräte“ oder „Akku-Verlauf…“ im Menü der Menüleiste. Die Werte bleiben auf diesem Mac.
 - **Andere Macs:** Mit Nearcast siehst du auch die Geräte anderer Macs im lokalen Netzwerk.
 - **Terminal:** Der Befehl `morpheusbattery` listet alle Geräte, auf Wunsch als JSON oder CSV.
-- **14 Sprachen:** Deutsch, Dänisch, Englisch, Französisch, Italienisch, Niederländisch, Norwegisch (Bokmål), Polnisch, Portugiesisch, Schwedisch, Spanisch, Türkisch sowie Chinesisch (vereinfacht und traditionell). Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
+- **23 Sprachen:** alle großen Amtssprachen der EU (Bulgarisch, Dänisch, Deutsch, Englisch, Finnisch, Französisch, Griechisch, Italienisch, Kroatisch, Niederländisch, Polnisch, Portugiesisch, Rumänisch, Schwedisch, Slowakisch, Slowenisch, Spanisch, Tschechisch, Ungarisch), dazu Norwegisch (Bokmål), Türkisch sowie Chinesisch (vereinfacht und traditionell). Die Sprache lässt sich in den Einstellungen unabhängig von macOS wählen.
 
 <p align="center">
 <img src="./img/settings-general.png" width="400" alt="Einstellungen, Bereich Allgemein" />
@@ -205,7 +205,7 @@ Veröffentlicht unter der [GNU Affero General Public License 3.0](LICENSE).
 
 The battery level of all your devices at a glance: in the menu bar, in the Dock and in widgets. A fork of [AirBattery](https://github.com/lihaoyun6/AirBattery) by lihaoyun6.
 
-The screenshots above show the German interface. MorpheusBattery is available in 14 languages.
+The screenshots above show the German interface. MorpheusBattery is available in 23 languages.
 
 ## New in 1.8: battery history
 
@@ -238,7 +238,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **Battery history** (new in 1.8): a chart over 24 hours, 7 or 30 days, with charging periods and the estimated time left ("about 5 days left"). Double-click a device in the "Devices" window or choose "Battery History…" in the menu bar menu. The data stays on this Mac.
 - **Other Macs:** with Nearcast you also see the devices of other Macs on your local network.
 - **Terminal:** the `morpheusbattery` command lists all devices, as JSON or CSV if you like.
-- **14 languages:** English, Danish, Dutch, French, German, Italian, Norwegian (Bokmål), Polish, Portuguese, Spanish, Swedish, Turkish and Chinese (Simplified and Traditional). You can choose the language in Settings, independently of macOS.
+- **23 languages:** all major official languages of the EU (Bulgarian, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hungarian, Italian, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish, Swedish), plus Norwegian (Bokmål), Turkish and Chinese (Simplified and Traditional). You can choose the language in Settings, independently of macOS.
 
 ## Requirements
 

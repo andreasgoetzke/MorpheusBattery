@@ -1,0 +1,4 @@
+"Battery levels in ${applicationName}" = "${applicationName}: akkutasot";
+"Show my batteries in ${applicationName}" = "${applicationName}: näytä akkuni";
+"Lowest battery in ${applicationName}" = "${applicationName}: alhaisin akku";
+"Which device needs charging in ${applicationName}" = "${applicationName}: mikä laite pitää ladata";

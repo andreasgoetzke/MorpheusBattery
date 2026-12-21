@@ -1,0 +1,4 @@
+"Battery levels in ${applicationName}" = "Στάθμες μπαταρίας στο ${applicationName}";
+"Show my batteries in ${applicationName}" = "Εμφάνιση των μπαταριών μου στο ${applicationName}";
+"Lowest battery in ${applicationName}" = "Χαμηλότερη μπαταρία στο ${applicationName}";
+"Which device needs charging in ${applicationName}" = "Ποια συσκευή χρειάζεται φόρτιση στο ${applicationName}";

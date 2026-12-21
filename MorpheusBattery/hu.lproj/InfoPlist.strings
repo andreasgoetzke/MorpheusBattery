@@ -1,0 +1,7 @@
+/*
+  InfoPlist.strings
+  MorpheusBattery
+*/
+"NSBluetoothAlwaysUsageDescription" = "A MorpheusBattery a Bluetooth segítségével olvassa ki a közeli eszközök akkumulátorszintjét.";
+"NSLocalNetworkUsageDescription" = "A MorpheusBattery a helyi hálózaton olvassa ki az eszközeid akkumulátorszintjét.";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. Az AirBattery alapján © 2024–2025 lihaoyun6. Licenc: AGPL-3.0.";

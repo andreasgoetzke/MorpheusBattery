@@ -1,0 +1,7 @@
+/*
+  InfoPlist.strings
+  MorpheusBattery
+*/
+"NSBluetoothAlwaysUsageDescription" = "MorpheusBattery käyttää Bluetoothia lähellä olevien laitteiden akkutason lukemiseen.";
+"NSLocalNetworkUsageDescription" = "MorpheusBattery käyttää lähiverkkoa laitteidesi akkutason lukemiseen.";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. Perustuu AirBatteryyn © 2024–2025 lihaoyun6. Lisenssi: AGPL-3.0.";

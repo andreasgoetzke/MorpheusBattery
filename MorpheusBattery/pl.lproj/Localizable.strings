@@ -16,10 +16,10 @@
 "Device Icon" = "Ikona urządzenia";
 "Built-in Battery Style" = "Styl baterii wewnętrznej";
 "Quit MorpheusBattery" = "Zakończ MorpheusBattery";
-"Show MorpheusBattery" = "Pokazuj MorpheusBattery w";
-"Dock" = "Docku";
-"Menu Bar" = "Pasku menu";
-"Both" = "Obu";
+"Show MorpheusBattery" = "Gdzie pokazywać MorpheusBattery";
+"Dock" = "Dock";
+"Menu Bar" = "Pasek menu";
+"Both" = "Oba";
 "None" = "Nigdzie";
 "Carousel Mode" = "Karuzela";
 "Discover iOS devices via Network" = "Szukaj iPhone’a i iPada w sieci";

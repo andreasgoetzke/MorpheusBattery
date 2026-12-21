@@ -1,0 +1,7 @@
+/*
+  InfoPlist.strings
+  MorpheusBattery
+*/
+"NSBluetoothAlwaysUsageDescription" = "MorpheusBattery използва Bluetooth, за да чете нивото на батерията на устройства наблизо.";
+"NSLocalNetworkUsageDescription" = "MorpheusBattery използва локалната мрежа, за да чете нивото на батерията на вашите устройства.";
+"NSHumanReadableCopyright" = "© 2026 Andreas Goetzke. Базирано на AirBattery © 2024–2025 lihaoyun6. Лиценз: AGPL-3.0.";
