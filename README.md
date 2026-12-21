@@ -36,7 +36,7 @@ MorpheusBattery zeichnet jetzt den Ladestand aller Geräte auf und zeigt ihn als
 - **Privat:** Die Werte bleiben 30 Tage lang auf diesem Mac. Unter Einstellungen › Geräte lässt sich die Aufzeichnung abschalten oder der Verlauf löschen.
 - **Seit 1.8.0:** Die Aufzeichnung beginnt mit Version 1.8.0. Nach dem Update füllt sich das Diagramm also erst in den folgenden Stunden und Tagen.
 
-**Zuletzt neu in 1.10.0:** Akkustand von Bluetooth-Mäusen und -Tastaturen anderer Hersteller wie Mi Mouse oder Keychron unter neueren macOS-Versionen, AirPods Max 2 und AirPods Pro 3, „Dieser Mac“ lässt sich ausblenden, die Bluetooth-Suche nach iPhone und iPad verbindet sich nur noch mit eigenen Geräten. Alle Versionen stehen im [Änderungsprotokoll](CHANGELOG.md#deutsch).
+**Zuletzt neu in 1.11.0:** Neun weitere Sprachen (Bulgarisch, Finnisch, Griechisch, Kroatisch, Rumänisch, Slowakisch, Slowenisch, Tschechisch und Ungarisch). MorpheusBattery spricht damit 23 Sprachen, darunter alle großen Amtssprachen der EU. Alle Versionen stehen im [Änderungsprotokoll](CHANGELOG.md#deutsch).
 
 ## Was MorpheusBattery kann
 
@@ -222,7 +222,7 @@ MorpheusBattery now records the battery level of all your devices and shows it a
 - **Private:** the data stays on this Mac for 30 days. Under Settings › Devices you can turn recording off or delete the history.
 - **Since 1.8.0:** recording started with version 1.8.0, so after updating, the chart fills up over the following hours and days.
 
-**Latest in 1.10.0:** Battery level of third-party Bluetooth mice and keyboards such as Mi Mouse or Keychron on newer macOS versions, AirPods Max 2 and AirPods Pro 3, "This Mac" can be hidden, Bluetooth discovery of iPhone and iPad only connects to your own devices. All versions are listed in the [changelog](CHANGELOG.md#english).
+**Latest in 1.11.0:** Nine more languages (Bulgarian, Croatian, Czech, Finnish, Greek, Hungarian, Romanian, Slovak and Slovenian). MorpheusBattery now speaks 23 languages, including all major official languages of the EU. All versions are listed in the [changelog](CHANGELOG.md#english).
 
 ## What MorpheusBattery does
 

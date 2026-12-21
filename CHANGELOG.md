@@ -10,6 +10,7 @@ Ausführliche Hinweise zu jeder Version stehen bei den [Releases auf GitHub](htt
 
 | Version | Neu |
 |---|---|
+| 1.11.0 | Neun weitere Sprachen: Bulgarisch, Finnisch, Griechisch, Kroatisch, Rumänisch, Slowakisch, Slowenisch, Tschechisch und Ungarisch – damit 23 Sprachen; Auswahl „MorpheusBattery zeigen in“ auf Polnisch korrigiert |
 | 1.10.0 | Akkustand von Bluetooth-Mäusen und -Tastaturen anderer Hersteller (z. B. Mi Mouse, Keychron) unter neueren macOS-Versionen; AirPods Max 2 und AirPods Pro 3 werden erkannt; „Dieser Mac“ lässt sich aus der Liste ausblenden; die Suche nach iPhone und iPad per Bluetooth verbindet sich nur noch mit eigenen Geräten; sparsamere Abfrage von Bluetooth-Geräten; Symbol für das MacBook Neo; keine Fehlermeldungen mehr im Systemprotokoll von MacBooks |
 | 1.9.2 | Weitere Absicherung gegen Abstürze, wenn sich nach dem Aufwachen mehrere Bluetooth-Geräte gleichzeitig verbinden |
 | 1.9.1 | Angeheftete Geräte zeigen nach dem Aufwachen des Macs wieder ihr eigenes Symbol statt des Bluetooth-Symbols; mögliche Abstürze nach dem Aufwachen behoben |
@@ -40,6 +41,7 @@ Detailed notes for every version are in the [GitHub releases](https://github.com
 
 | Version | What's new |
 |---|---|
+| 1.11.0 | Nine more languages: Bulgarian, Croatian, Czech, Finnish, Greek, Hungarian, Romanian, Slovak and Slovenian – 23 languages in total; fixed the "Show MorpheusBattery" option in Polish |
 | 1.10.0 | Battery level of third-party Bluetooth mice and keyboards (e.g. Mi Mouse, Keychron) on newer macOS versions; AirPods Max 2 and AirPods Pro 3 are recognised; "This Mac" can be hidden from the list; discovering iPhone and iPad via Bluetooth only connects to your own devices; lighter polling of Bluetooth devices; icon for the MacBook Neo; no more error messages in the system log on MacBooks |
 | 1.9.2 | Further protection against crashes when several Bluetooth devices reconnect at the same time after waking up |
 | 1.9.1 | Pinned devices show their own icon again after the Mac wakes up instead of the Bluetooth icon; fixed possible crashes after waking up |
