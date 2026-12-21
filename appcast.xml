@@ -3,6 +3,20 @@
     <channel>
         <title>MorpheusBattery</title>
         <item>
+            <title>Version 1.11.0</title>
+            <pubDate>Mon, 21 Dec 2026 14:15:34 +0100</pubDate>
+            <sparkle:version>203</sparkle:version>
+            <sparkle:shortVersionString>1.11.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <ul>
+                <li>Neun weitere Sprachen: Bulgarisch, Finnisch, Griechisch, Kroatisch, Rumänisch, Slowakisch, Slowenisch, Tschechisch und Ungarisch – damit 23 Sprachen</li>
+                <li>Polnisch: Auswahl „MorpheusBattery zeigen in“ korrigiert</li>
+                </ul>
+            ]]></description>
+            <enclosure url="https://github.com/andreasgoetzke/MorpheusBattery/releases/download/v1.11.0/MorpheusBattery-1.11.0.zip" sparkle:edSignature="uKWErz2BjIGqAGu+lWeNUF2E/QoHDP2n5IRzm0ul5TAbyhz7rEdTxgMNNI+YZPGckx6DV2UEub9OZVcwZA/rBg==" length="12155430" type="application/octet-stream"/>
+        </item>
+        <item>
             <title>Version 1.10.0</title>
             <pubDate>Sat, 19 Dec 2026 19:34:14 +0100</pubDate>
             <sparkle:version>202</sparkle:version>
